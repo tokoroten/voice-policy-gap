@@ -1,0 +1,17 @@
+# 声と、声から作ったもの（配布しない）
+data/local/
+agent/voice_unprocessed/*
+agent/voice_processed/*
+agent/voice_result/*
+!agent/voice_*/.gitkeep
+# 利用条件のある原本や外部データ
+data/external/
+# 作り直せるもの
+agent/policy_wiki_vectors/*
+!agent/policy_wiki_vectors/.gitkeep
+# 認証情報
+.env
+.env.*
+!.env.example
+# 依存パッケージ
+node_modules/

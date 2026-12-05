@@ -1,0 +1,49 @@
+{
+  "$comment": "クラスタの照合（guide/bulk.md）の設定の見本。写して bulk.config.json にし、現場に合わせて書き換える。パスはこのファイルからの相対。run（途中の結果）には声が入るので、配布物の外（../data/local/ の下）に置く。$comment で始まる欄は読まれない",
+  "name": "市民アンケートの自由記述と、子育て支援の案内",
+  "run": "../data/local/bulk/example",
+  "seed": 20261202,
+
+  "$comment_voices": "声のファイル。CSV（1行目が列名。無ければ header:false にして列を番号で書く）か JSONL。sample は all（全件）か、層別の標本 {n, perAuthor（1人あたりの上限）, strata: year|none}",
+  "voices": [
+    { "name": "survey", "file": "../data/local/voices/survey.csv",
+      "columns": { "text": "自由記述", "id": "回答ID", "author": "回答者ID", "date": "回答日" },
+      "prefix": "a", "sample": { "n": 5000, "perAuthor": 2, "strata": "year" } }
+  ],
+  "clean": { "minChars": 10, "minJapaneseRatio": 0.3, "minUniqueRatio": 0.15, "dropUrl": true },
+
+  "$comment_extract": "抽出（原文を読むのはこの段だけ）。backend：agent（サブエージェント。API キー不要）か batch（Anthropic の一括処理。.env に ANTHROPIC_API_KEY）。context は、誰がどこに書いた声か、何のための作業かを現場の言葉で。flags は声ごとに付ける印で、現場が決める（無くてもよい）",
+  "extract": {
+    "backend": "agent",
+    "model": "claude-haiku-5-5",
+    "context": "これは、市の子育て支援の案内を見直すための作業です。声は、市民アンケートの自由記述欄に保護者が書いたものです。",
+    "rules": [],
+    "skip": ["市政への一般的な意見・感想だけで、書き手本人の困りごとが読み取れないもの"],
+    "examples": ["保育園に入れず、仕事に戻れない", "子どもの発達が気になるが、どこに相談すればよいか分からない"],
+    "flags": [
+      { "key": "urgent", "label": "急ぎの手当て", "type": "bool", "criteria": "生活が立ち行かない、安全が脅かされているなど、すぐに手当てが要る状況が本人について書かれているときだけ 1。不満や将来の不安だけなら 0" },
+      { "key": "barrier", "label": "使いにくさ", "type": "text", "criteria": "制度や相談を使うことについての事情（知らなかった、手続きが難しい、相談しても無駄だった、知られたくない、時間が合わない など）が書かれているときだけ書く。困りごとそのものの言い換えは書かない" }
+    ]
+  },
+
+  "$comment_documents": "照らす文書。file は文字のファイル（PDF は文字にしてから）。項目の分け方：split.headings（見出しの正規表現を上の階層から順に。from〜to の範囲だけ）、split.paragraphs（段落）、または手で分けた items（[{id,title,text}] の JSON）",
+  "documents": [
+    { "key": "guide", "name": "子育て支援ガイド", "short": "ガイド", "file": "../data/local/policy/kosodate-guide.txt",
+      "split": { "headings": ["^第[0-9０-９]+章", "^[0-9０-９]{1,2}[．.]", "^（[0-9０-９]{1,2}）"], "from": "^第1章", "to": "^付録" } },
+    { "key": "faq", "name": "よくある質問", "short": "FAQ", "file": "../data/local/policy/faq.txt", "split": { "paragraphs": true, "maxChars": 600 } }
+  ],
+  "documentsContext": "市の子育て支援の制度の説明、窓口の案内、よくある質問",
+
+  "rhyde": { "backend": "agent", "n": 4, "writer": "その項目が届けば助かるはずの保護者", "style": "アンケートの自由記述に書きそうな短い声" },
+  "cluster": { "k": 40, "top": 5, "rrf": 60 },
+
+  "$comment_rag": "クラスタごとの Agentic RAG（サブエージェント）。criteria で、あり／一部／なしの線引きを現場に合わせて書き換えられる（省くと既定の文）",
+  "rag": { "criteria": {} },
+  "embedding": { "model": "Xenova/bge-m3", "dtype": "q8", "pooling": "cls" },
+
+  "$comment_funnel": "声ごとの照合（tools/bulk-funnel.ts、guide/bulk.md 4.7）。cheapModel は判定・当てはめ・確かめ（--model で変えられる）、strongModel は話題づくりと要約。minSupport・minShare は話題の件数の下限（低めに）",
+  "$comment_llm": "LLM の呼び先（初回の対話で利用者と決める。guide/setup.md 4.5、guide/bulk.md 4.6.2）。anthropic（既定）／openai／openrouter（既定でデータを保存しない提供者だけに送る）／local（手元の LLM。contextTokens が要る）／openai-compatible（Azure、Gemini など。baseURL と apiKeyEnv を書く）。Anthropic 以外では、extract.model・funnel のモデル名も書く。openai・openai-compatible は prices（100万トークンあたりの USD）も書く",
+  "llm": { "provider": "anthropic" },
+
+  "funnel": { "cheapModel": "claude-sonnet-5-5", "strongModel": "claude-opus-5-5", "judgePerFile": 20, "roundSize": 600, "maxRounds": 6, "minSupport": 10, "minShare": 0.004, "mergeOverlap": 0.6, "maxTopics": 100 }
+}

@@ -1,0 +1,1882 @@
+{
+ "name": "voice-policy-gap",
+ "version": "0.2.0",
+ "build": "voice-policy-gap-0.2.0-20261205",
+ "createdAt": "2026-12-05T11:29:27.298Z",
+ "node": "v22.15.0",
+ "example": {
+  "dir": "examples/policy-wiki-national",
+  "excludedSources": 21
+ },
+ "files": 373,
+ "bytes": 4491808,
+ "contentSha256": "62bc31db646b708d",
+ "scanWarnings": [],
+ "list": [
+  {
+   "path": ".env.example",
+   "bytes": 690,
+   "sha256": "0c466be326f91e234fb4d897390a0ab63ab82632e81c3746e4a75342bedb4257"
+  },
+  {
+   "path": ".github/workflows/ci.yml",
+   "bytes": 370,
+   "sha256": "47f52334721c881f4104ec8b0248d5e989242dacaadc6706ff4cfc2be96e2e40"
+  },
+  {
+   "path": ".gitignore",
+   "bytes": 394,
+   "sha256": "00b15d98a2e7af56bee16fbd565884ff99346b6cb79eeee97d7b9fb3bf840cad"
+  },
+  {
+   "path": "agent/.agents/skills/vpg-report/SKILL.md",
+   "bytes": 19427,
+   "sha256": "fddfd78599f0ac780e7d5f3ced4424ea9460e63c32b55723d544babef18a5d14"
+  },
+  {
+   "path": "agent/.claude/skills/vpg-report/SKILL.md",
+   "bytes": 19427,
+   "sha256": "fddfd78599f0ac780e7d5f3ced4424ea9460e63c32b55723d544babef18a5d14"
+  },
+  {
+   "path": "agent/AGENTS.md",
+   "bytes": 17256,
+   "sha256": "35f8b337ed9c699b3eec306f380f9cdc792f7f6d550804f36bfa964fb3029424"
+  },
+  {
+   "path": "agent/bulk.config.example.json",
+   "bytes": 5253,
+   "sha256": "a0674ccb5aa3c8d69b5397c7ffa7005de20a7f2e500172274e1da496235acb57"
+  },
+  {
+   "path": "agent/CLAUDE.md",
+   "bytes": 11,
+   "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  {
+   "path": "agent/eval/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/guide/bulk.md",
+   "bytes": 26156,
+   "sha256": "49fb5b4800b37c398e8112c4f8af187dd260ae17bc066526e1599c54dc2d274b"
+  },
+  {
+   "path": "agent/guide/history.md",
+   "bytes": 3088,
+   "sha256": "6977ac50a4454622c1b08dace90d9dd97dfa750a12f0213a5c2dce472b51b655"
+  },
+  {
+   "path": "agent/guide/knowhow.md",
+   "bytes": 21235,
+   "sha256": "9e777d71f9213c295d434ddaceea6352d1fd303c18eaf665ebd2cfdc1c3357e4"
+  },
+  {
+   "path": "agent/guide/procedures.md",
+   "bytes": 19762,
+   "sha256": "ed6515be0b7b634f8b9778f94309cc0de9cc56d1dfdef506e8b513e83d03f71e"
+  },
+  {
+   "path": "agent/guide/setup.md",
+   "bytes": 16149,
+   "sha256": "05eaedc8247596e04d767990d5e89fdf5771d02971228f7d7c805c9fc836e1ee"
+  },
+  {
+   "path": "agent/guide/tools.md",
+   "bytes": 30195,
+   "sha256": "1fd54bab7f56ecd787bf192b03695cedadf4b76eea36858dcd9c6db82b880b32"
+  },
+  {
+   "path": "agent/guide/wiki-format.md",
+   "bytes": 10806,
+   "sha256": "977b7c6451aec95747ed2256ba3940cc196bca7ae64933e6a6d15943eb67d25b"
+  },
+  {
+   "path": "agent/history/journal/README.md",
+   "bytes": 169,
+   "sha256": "4797c1ae463f3a345b83d5ed3097f2b7846d29ec03b6ce41c7bde94e465be694"
+  },
+  {
+   "path": "agent/history/versions/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_processed/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_requests.md",
+   "bytes": 384,
+   "sha256": "d2a6c82e61db81dd5985f928b684695de72bc0cd01071ca8d0ddd458cfc4a5f5"
+  },
+  {
+   "path": "agent/policy_research/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_unprocessed/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki_snapshots/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki_vectors/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki/concepts/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki/index.md",
+   "bytes": 171,
+   "sha256": "8455453c10c3a2d0c21f45552530b14854597b9a130ffc4968619e5c0925eeee"
+  },
+  {
+   "path": "agent/policy_wiki/log.md",
+   "bytes": 129,
+   "sha256": "0dc6a11cf4c3dc109c5db5ec6ee98e99e8b8f948bae56f1ebdf7a8068779ce73"
+  },
+  {
+   "path": "agent/policy_wiki/programs/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki/situations/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/policy_wiki/views/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/SITE.md",
+   "bytes": 4756,
+   "sha256": "aa566f75f2ba33c54bd5cb07d5266b6567a1e6cc5f12d37aaaf8c860815a7e03"
+  },
+  {
+   "path": "agent/source-licenses.json",
+   "bytes": 433,
+   "sha256": "e21b0349212d55184359a9754de00768e143c9dc3dc1c2bb32415846e59f4d17"
+  },
+  {
+   "path": "agent/tools/bulk-batch.ts",
+   "bytes": 31464,
+   "sha256": "05775118d4929f023769de9ad69aa5f9249a4919f5324a70049cc20a06b380de"
+  },
+  {
+   "path": "agent/tools/bulk-funnel.ts",
+   "bytes": 69803,
+   "sha256": "637c6e93fec76978c40974d708018139b63b0a805bb90d532ae73a54b83789f2"
+  },
+  {
+   "path": "agent/tools/bulk-lib.ts",
+   "bytes": 10399,
+   "sha256": "38347237948925eea38b08a4674bd4b4e565121e63c2572a0b321704e21d7624"
+  },
+  {
+   "path": "agent/tools/bulk-prompts.ts",
+   "bytes": 10605,
+   "sha256": "794f6af3d93dd4366124bbcfe17315277b5e946b831e32ba5ad5b7ffb7a31d8d"
+  },
+  {
+   "path": "agent/tools/bulk-report.ts",
+   "bytes": 30603,
+   "sha256": "531f372a92a132cec6162ff77d9049414b473d0e1d99c82df5a12fac122fe2ac"
+  },
+  {
+   "path": "agent/tools/bulk.ts",
+   "bytes": 32024,
+   "sha256": "9a2ed170e54dad17de66bac4ee3c9ed50a0f40868bc2566e6041cdf66a66e236"
+  },
+  {
+   "path": "agent/tools/export-raw.ts",
+   "bytes": 1494,
+   "sha256": "59c072cc7c26bb0e50baf32b7671ec21d0a3ea02bd9b0265da64bbdb8df839b9"
+  },
+  {
+   "path": "agent/tools/history.ts",
+   "bytes": 8772,
+   "sha256": "11e238aaedd5e65a1739cca25918dd563d29f95fbea738369b84c35a8e480cad"
+  },
+  {
+   "path": "agent/tools/source-license.ts",
+   "bytes": 5091,
+   "sha256": "0971bdd2129b30a92ca66c565d38c4e57c27158c7495822e16940ea36aa3010e"
+  },
+  {
+   "path": "agent/tools/wiki-check.ts",
+   "bytes": 9711,
+   "sha256": "3873e01b2d740cf4a30739782f52cfa9575bdb7918bbf361137233ec7bd2ba5b"
+  },
+  {
+   "path": "agent/tools/wiki-digest.ts",
+   "bytes": 1627,
+   "sha256": "530231576ce3daffad99c3c88c0357e342077ae78f394c448e84f8eee087a15f"
+  },
+  {
+   "path": "agent/tools/wiki-embed.ts",
+   "bytes": 1624,
+   "sha256": "46628e03534906378dd0dfc526f15dfe32200e4805b7fa70e0890815c4ba63ad"
+  },
+  {
+   "path": "agent/tools/wiki-from-example.ts",
+   "bytes": 5746,
+   "sha256": "52aaae8388d4ca2b536f590e72ee19e44321dc0a99c26ba18db4f52e56efd92c"
+  },
+  {
+   "path": "agent/tools/wiki-gaps.ts",
+   "bytes": 2912,
+   "sha256": "2ec3e864cbeaa5b39c61927308f1fd9783985c447b5461fb6928e9b273d84a39"
+  },
+  {
+   "path": "agent/tools/wiki-index.ts",
+   "bytes": 2518,
+   "sha256": "014975e1436c2354b3e6f5004d4234e551905a1333f21c786933729f028311d3"
+  },
+  {
+   "path": "agent/tools/wiki-search.ts",
+   "bytes": 2847,
+   "sha256": "09bd37bc3205b766d2afc23861471a2a7c6ffe7c47b3fac8d2ae2e6e67258438"
+  },
+  {
+   "path": "agent/tools/wiki-snapshot.ts",
+   "bytes": 2522,
+   "sha256": "5e507b6b60cd92c8205e581dd7aa46953a047fcec147da89d86820979d181856"
+  },
+  {
+   "path": "agent/tools/wiki-to-programs.ts",
+   "bytes": 5766,
+   "sha256": "f1a33cc68c6e61f6daf6514c6f2955de2cf2edb2ea9d1760eebd42a8992f8a80"
+  },
+  {
+   "path": "agent/tools/wiki-vectors.ts",
+   "bytes": 12047,
+   "sha256": "d22db2c775ad5441f5f6266d60c05bde421fbb5d0746fa095f83368a8f838ebe"
+  },
+  {
+   "path": "agent/tools/wiki-views.ts",
+   "bytes": 7034,
+   "sha256": "5321002a4f65df10fc23f969b2915fe4985c46292a9ad2463e36d84187e5f364"
+  },
+  {
+   "path": "agent/tools/wiki-vocab.ts",
+   "bytes": 1098,
+   "sha256": "6f8b58baec18bf9c0582df76cff439c84c3278ffd0b57765028fa7788c1f0498"
+  },
+  {
+   "path": "agent/tools/wiki.ts",
+   "bytes": 4740,
+   "sha256": "10ae781214f04441a27131330117ad3e7ae2b7da114621908ad350e5a0975daf"
+  },
+  {
+   "path": "agent/voice_processed/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/voice_result/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "agent/voice_unprocessed/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "config/personas.ja.json",
+   "bytes": 3442,
+   "sha256": "2576d288aef1298482c0313059659edaf8c902b01b3c20f55ead0c2ff25e8220"
+  },
+  {
+   "path": "data/local/cache/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "data/local/funnel/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "data/local/runs/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "data/local/units/.gitkeep",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "docs/design.md",
+   "bytes": 35219,
+   "sha256": "7451355a2d63fba9534d12cce16a27b89e33e135622770271268f2031e98dd74"
+  },
+  {
+   "path": "docs/figures/proposal-overview.brief.md",
+   "bytes": 1982,
+   "sha256": "57c3a0144bad46a1e0ca2878f6e3def0ea439da9d889bba3fd4e05be203e59fd"
+  },
+  {
+   "path": "docs/figures/proposal-overview.png",
+   "bytes": 1786212,
+   "sha256": "5bf1f51344cbb9f5617d7dd43165d109265a42cbefc1c10c8b2a251eb70cae7e"
+  },
+  {
+   "path": "docs/kami.md",
+   "bytes": 18083,
+   "sha256": "f0dabd8bbb5b6e28bc3ada51d32b40dc8d9c3ac20448444c048b1350c4819c65"
+  },
+  {
+   "path": "docs/research-design.md",
+   "bytes": 14936,
+   "sha256": "63a2e4c590ee349f9607d676abd2d2c509db725d45c2f1de6a45efa1718b8c50"
+  },
+  {
+   "path": "docs/wiki-design.md",
+   "bytes": 7291,
+   "sha256": "962e0b7213918b92a09aafa300b23858775aaba327ff11620b161d1867eed433"
+  },
+  {
+   "path": "examples/policy-wiki-national/EXCLUDED_SOURCES.md",
+   "bytes": 4976,
+   "sha256": "6f3e1b24d79eb824cdfc8b3d26a616010ca24d3a8aafd09bbe0d6f09d71a2a4c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/.not-distributed.txt",
+   "bytes": 772,
+   "sha256": "0f9a90fecce2633ffe4b17fdaff304552654dc6d0098b9c517e74bd19280bdec"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/caa-shohisha-hotline-188.md",
+   "bytes": 2620,
+   "sha256": "e00e456ad95664d9d5e7cf90cb6ff78d2f003c247244ca9480f20e23d6184bb0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/cao-kodoku-koritsu-soudan-dial.md",
+   "bytes": 4081,
+   "sha256": "0cab846b42e4262f4b97bbdecb08b1cd498567d248dd8afda69822a58f50a44a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/cfa-jido-fuyo-teate.md",
+   "bytes": 5323,
+   "sha256": "7b746eb381b30c6462ba7f04779e075bbdbb66975181ab4cccca0e18f7383396"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/cfa-jidou-soudanjo-189.md",
+   "bytes": 5414,
+   "sha256": "311cf3ee496a4eafbd1a6db25940c3034e05abd1715c3c8cb5dcddf6fea24af1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/cfa-kodomo-katei-center.md",
+   "bytes": 3623,
+   "sha256": "07d00803278a97d851b39cc7e28aabb5c6f896460480eecddc4ef50c6bd9fe0f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/fsa-tajuu-saimu-soudan.md",
+   "bytes": 2860,
+   "sha256": "d182d9e836a1140df4a1c5664168bd7272dc772362a82c51fed2d501ae09dd84"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/gender-dv-soudan-plus.md",
+   "bytes": 2124,
+   "sha256": "a54008f26a625cd1c7c093f3314f3584025f750909dbfb5ea7bddff8e6dba7bc"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/gender-haiguusha-bouryoku-soudan-center.md",
+   "bytes": 5536,
+   "sha256": "c706dabcb93572fcaa2cc6a823616b5e31147a5106e23501f5934e981a616a30"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/gender-josei-soudan-shien-center.md",
+   "bytes": 4439,
+   "sha256": "c17eb061df68cb44404ce0c19574eaabb1fc0351866331917be5292d42704c0f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/gender-onestop-8891.md",
+   "bytes": 2846,
+   "sha256": "9382d9ddfd7c3abfadcffd7033fcb16f14383aadfbfd842b061a0ec50a8228d0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/houterasu-minji-houritsu-fujo.md",
+   "bytes": 5513,
+   "sha256": "7f0e5ddca673ff4925660d38bd2739156e76b2328773a14221375d581e622c6a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/houterasu-support-dial.md",
+   "bytes": 2505,
+   "sha256": "f80d98e4a50216348117c7ee42423ab787d29dfd4c6653e561038ef7fad41710"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mext-24h-kodomo-sos.md",
+   "bytes": 3066,
+   "sha256": "8cd5082f54358b399606902ed369b1195fca99645d50db8a94520f4f08f10b0a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mext-futoko-kyoiku-shien-center.md",
+   "bytes": 4666,
+   "sha256": "ef9b6e7b72e985a32941c235864bda95af68aaf5168eb29f7ca43cb10d6fb135"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mext-koto-kyoiku-shugaku-shien.md",
+   "bytes": 5625,
+   "sha256": "a3216633b2a3fb9ae0b6daf88d52b3bf7a9b863527757e3e881d1997d0b48c9c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mext-sc-ssw.md",
+   "bytes": 4457,
+   "sha256": "cf82ef4804af189e35dbdba25ead12307906015fc2711d0279f636e6ef034fa8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-chiiki-iko-shien.md",
+   "bytes": 4445,
+   "sha256": "3154ceef060ac7f13deaddf47a38550b6c9c5cb6576c48336782773b933b916d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-chiiki-teichaku-shien.md",
+   "bytes": 4699,
+   "sha256": "cfd0428164fcc5ba57f70be677aec4c4c2baddcd11b7527042e1da212c0ae808"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-hellowork-shokugyou-soudan.md",
+   "bytes": 2849,
+   "sha256": "2bc96bd2075d5d3333015a67f342c038ba5b3ce4abbf5db5f08b95013a79f621"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-hikikomori-chiiki-shien-center.md",
+   "bytes": 4389,
+   "sha256": "912b1a9b342995465b043e1631df51ddc83891f9c8762d24b3a0628992730208"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-hokenjo-shichoson-seishin-hoken-soudan.md",
+   "bytes": 4322,
+   "sha256": "4a7677af71b7f32b2bd2b1924f4d741a917e4cabc6aba266e52c8f58f1422c8a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-jiritsu-shien-iryo-seishin.md",
+   "bytes": 8054,
+   "sha256": "ec89c1b8c7a3b439d40c209a04e4a6897d821eaf5c93b7c833cb735933fd71e0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-jisatsu-taisaku-denwa-soudan.md",
+   "bytes": 3789,
+   "sha256": "dcf803096aecd74489efe5ee9ded8f7a4f978edd5af4097078909038eb319547"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-jisatsu-taisaku-sns-soudan.md",
+   "bytes": 3911,
+   "sha256": "619d30469dd107f2b542a82e57add1eabe1931d0aaf9fcdefd36bfe66412e196"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-jukyo-kakuho-kyufukin.md",
+   "bytes": 4813,
+   "sha256": "15e1a4c81320840318598a8e5695e73374fd5fc851f4b54e652b97213b7b2734"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-kogaku-ryoyohi.md",
+   "bytes": 3528,
+   "sha256": "52a34d6c4f3c4a33df215ab8620a07ed0ddb9098fa0f8848fdb9f8d39e7a2232"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-kokoro-no-kenko-soudan-touitsu-dial.md",
+   "bytes": 3811,
+   "sha256": "538dd325cf3b5331f5041239c0bc5d103ae7e59bca4ddb4b439697e6e47af3d3"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-kokuho-hokenryo-keigen.md",
+   "bytes": 3925,
+   "sha256": "0058a3a0ebd54197ced48fcd7be6c8a7bf890cf03eade20954d9762e2d76ffd1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-koyou-hoken-kihon-teate.md",
+   "bytes": 5735,
+   "sha256": "f2c044733b4c8f890b17a323656a61230ffc1dfc976f2941db1dd25274d2738e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-koyoukintou-harassment-funsou-enjo.md",
+   "bytes": 4725,
+   "sha256": "d8d4a56ef2c795cd31170ddd1efeaeb9bb9d144bd5fa54975a2a0ed7653e74f6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-kyuushokusha-shien-seido.md",
+   "bytes": 4615,
+   "sha256": "ba4a2cfc1b5b7ddadfb4a9b7486f5941ee6e9b2f574bba813cc2c08c8ed700c7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-muryo-teigaku-shinryo.md",
+   "bytes": 4108,
+   "sha256": "b6dcd8c2ab53b06d5b81673260529125b3cc84fcabb710af76d70e7ab24cb041"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-nanbyo-iryohi-josei.md",
+   "bytes": 4907,
+   "sha256": "0936473b7a98cf8a42d4dbabbeaac5dc3a4d6ffcd46fe39782077b4149bf6c78"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-rousai-seishin-shougai-nintei.md",
+   "bytes": 4624,
+   "sha256": "c55578648aab10a900cb8ef91643b2a5416a08ab731454d3ed9c9c56f0c6435b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-seikatsu-fukushi-shikin.md",
+   "bytes": 4733,
+   "sha256": "28fa7359e8b8a77143313580234ac9c7f76811f47a1b8db898f8fc5e8ed18c32"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-seikatsu-hogo.md",
+   "bytes": 5658,
+   "sha256": "2a5a67c7f34651bcce592e7e6390a2ee5645f9628cc3a2a0f3775e3c45eb8828"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-seikatsu-konkyusha-jiritsu-soudan.md",
+   "bytes": 3444,
+   "sha256": "c2be6d43ad7c002f591d07d9d0636a490ad654ffe44e84f6fdf76b485cef8e17"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-seishin-hoken-fukushi-center.md",
+   "bytes": 5126,
+   "sha256": "b7d8e86a017b79cc9f13aa2697749f808282e5a7748b32d01a9651eb96b66bd7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-seishin-shogaisha-hoken-fukushi-techo.md",
+   "bytes": 5542,
+   "sha256": "92ad9cfff876177521225f12a920ca1c14b6dee87bc6a8f77e2d2419f765d01d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-shoubyou-teate-kenkou-hoken.md",
+   "bytes": 5980,
+   "sha256": "90a82ae55cda2385cc47389dfeb10a2dd158f4ad7be494f86aed52a7b82ea151"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-shuurou-ikou-shien.md",
+   "bytes": 3753,
+   "sha256": "7682ce637565aa1912a2244651d639ef565b5863c46c9c7fcb956986b3acc8fd"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mhlw-sogo-roudou-soudan-corner.md",
+   "bytes": 4797,
+   "sha256": "2074ae621114c2f6ee80694f6bd5d90f468b55dc8b486ec88aec0361befd9aa8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/mlit-koei-jutaku.md",
+   "bytes": 3445,
+   "sha256": "26cc12bf7087715283a7c8dd4aa13924dcd202a6de438066588204c4450010c8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/moj-kodomo-jinken-110.md",
+   "bytes": 3546,
+   "sha256": "0fc77caafb27ad6df3cb679b75752bdcc6be1b50fd2c0c291baf9791bbbfd6dd"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/nenkin-kokumin-nenkin-menjo.md",
+   "bytes": 4314,
+   "sha256": "64ce0ff806724c16a77a85ccb4ecbfd3b37354a26c0ff4fd3aa4a45b19307617"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/nenkin-shogai-kiso-nenkin-seishin.md",
+   "bytes": 6769,
+   "sha256": "6a122c08035256180d9b68cfbabb97cb82caf2e45c4b1a6c4adeff68106278e6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/nenkin-shogai-kosei-nenkin-seishin.md",
+   "bytes": 4801,
+   "sha256": "8a185102d9b72e5dc215706a56e58aeaf1c96f5c54d6379ea800249781931844"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/npa-stalker-soudan.md",
+   "bytes": 5227,
+   "sha256": "66078f2bc5a55df863cab228ebc0b8902d776d090f29251054f7496493be39ea"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-001_seikatsu-hogo-shogaisha-kasan-techo.md",
+   "bytes": 5022,
+   "sha256": "ce7d7c26f2605539d00917bf5d988735d10f3e7e8c0071860bfae7c8e70f7ab5"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-001_shogai-teatekin.md",
+   "bytes": 863,
+   "sha256": "2e6f56c2ee45ae77796dc2e9b69bc6195cab2da44e15f844db9492ec0c5e6c07"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-001_tokubetsu-shogai-kyufukin.md",
+   "bytes": 6380,
+   "sha256": "5dd750a10beb30d8381b4c4efa25eed5e608bada54edead0892f2825c612369f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-001_tokubetsu-shogaisha-teate.md",
+   "bytes": 2584,
+   "sha256": "3a74ea1d206dca2d5ab6263fe6e34e132c20bcbea1781779fc75e544d941fdad"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-002_egov-koyou-hoken-hou-20-37.md",
+   "bytes": 7567,
+   "sha256": "59036ee04885628c3dcb71116054f74b4ef820433faa6fa23ae7e121a36bdfa2"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-002_hellowork-kihon-teate.md",
+   "bytes": 5560,
+   "sha256": "2038c25af43085ee66b5c40fa1087e019207a1c1c9da764d3e157bb96b549623"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-002_mhlw-koyou-hoken-qa.md",
+   "bytes": 7041,
+   "sha256": "c8c29614288f9a17695dae0968966409e792a1d771badf5f8eac28676cba0219"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-002_mhlw-shoubyou-teate-shougai-nenkin.md",
+   "bytes": 4520,
+   "sha256": "6254707e0f988802258d3979454a825acb302ff67dc08c8fbf0a24d807cfaad4"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-004_egov-shougaisha-sogo-shien-hou-sekou-kisoku.md",
+   "bytes": 7415,
+   "sha256": "ffc0235af2646e878a6d620c613aa73a95be51d6a217164764a3460b011f06e0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-004_egov-shougaisha-sogo-shien-hou.md",
+   "bytes": 6197,
+   "sha256": "fc3ca95d5e30530cc7ff0564389550abaa26a3004e53dc49b8270757260bbe5c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-004_mhlw-nanbyo-376-shippei-leaflet.md",
+   "bytes": 2505,
+   "sha256": "5a8c95c532a8cc3451fc3fa018fde79b5b1bf3507b3fcfb5133d8d8d2b9a163a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-004_mhlw-shougai-fukushi-service-naiyou.md",
+   "bytes": 6947,
+   "sha256": "abe74fb98902a1821192196dbfb65b35b33f6955a75c3a373cb48d14b266dfa1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-004_mhlw-shuurou-shien-taisaku.md",
+   "bytes": 2032,
+   "sha256": "b2103af0753b2a496da79ebe957d1219a2c3152a95ec2110f9d53d0cf21cbe8e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-005_seishin-hoken-fukushi-hou-sochi-nyuin-hiyou.md",
+   "bytes": 4232,
+   "sha256": "a79a0d41347eb56befbc790eee20aa73cf113236c0d31bf28611fbeb604bd0db"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-006_cfa-jidouteate-bekkyo-qa.md",
+   "bytes": 10916,
+   "sha256": "5a96b947cfd3532b9f16b07a754366be77e6dbdbde78b9a34e43b23b0b338ee1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-006_cfa-jidouteate-qa.md",
+   "bytes": 3670,
+   "sha256": "cc215bc8a1612c5a0130c1705c9b397a26fc775c19538b09bd148a20fd688378"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-006_cfa-rikon-zengo-katei-shien-yoko.md",
+   "bytes": 5530,
+   "sha256": "288c5f9a049a6afd2e4a7b7d507558ec7ac22211a465b403eb8283fa23f5e20b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-006_cfa-satooya-seido-gaiyou.md",
+   "bytes": 2126,
+   "sha256": "adf9073408d0f7881d7fa6e8b04264548d1fac0612f5aca62941b3cabd9ed5f6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-006_egov-jidou-fukushi-hou-38.md",
+   "bytes": 885,
+   "sha256": "87f0008e633807fd21ae4ba99096d0106d9c6c8ffaa9c0b4f88961e8f72d1c9a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-007_egov-sogo-shien-hou-sekou-kisoku-kyushoku-fukushoku.md",
+   "bytes": 3117,
+   "sha256": "b655fa20fb0e5bbe0a5bb59bfd840167ee24f7289b0f2c42271254e408d9af8f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-008_egov-seikatsu-konkyusha-jiritsu-shien-hou-sekou-kisoku.md",
+   "bytes": 13829,
+   "sha256": "70264689aa92ab50faa76aa0efe63836ce4cbb07badcb23dbdeb478013ad17a6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-008_egov-seikatsu-konkyusha-jiritsu-shien-hou.md",
+   "bytes": 5992,
+   "sha256": "989223eed503a1db91a96845a6e6fb19e72a60845d6795f9b5c463679c947c39"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-008_mhlw-rinji-tokurei-tsunagi-shikin.md",
+   "bytes": 1350,
+   "sha256": "72d242b102bd6ffb1e9a5b6168f7e27dd55a8374bf7c0632517afcc08dcf33d2"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-008_mhlw-seikatsu-konkyusha-jiritsu-shien-seido.md",
+   "bytes": 4002,
+   "sha256": "f6e294758bb173c7e56ad220cfd2eb89278afda22052873db04e4953973d1a5c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_gender-onestop-8891_koufukin.md",
+   "bytes": 3135,
+   "sha256": "d6ab3376c86429dbcb80f6d9bcd3164b2c7357006a0620734f56b50ed0e876c0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_houterasu-minji-houritsu-fujo_sougou-houritsu-shien-hou.md",
+   "bytes": 6275,
+   "sha256": "3adcec500ab2ef96ceb96223a53a5a37c0b26726f493e684d0967dd4fcdd8a7a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_jeed-rework-shokuba-fukki-shien_shougaisha-koyou-hou-kisoku.md",
+   "bytes": 1293,
+   "sha256": "887cb9cc4eae19b45b82f98601879b36c7005ed44d12c49e58956ee561268d77"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_jeed-rework-shokuba-fukki-shien_shougaisha-koyou-hou.md",
+   "bytes": 3774,
+   "sha256": "5997541915ca9878e8d2fc9fd2097a90950e98e417b7f35046c8da3cf02cd48c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mext-koto-kyoiku-shugaku-shien_jasso-hou.md",
+   "bytes": 2546,
+   "sha256": "3a17a38c92168443d5cbbea0fe7ade712c7a79b810e8a92f51bd09e6adeef00a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mext-koto-kyoiku-shugaku-shien_shugaku-shien-hou.md",
+   "bytes": 4304,
+   "sha256": "812bfa2430fe7390eb0b3e7f122f639da022a256f4b19f2d37db12c7cbc32334"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-chiiki-wakamono-support-station_wakamono-koyou-hou.md",
+   "bytes": 2072,
+   "sha256": "11b8a2d73c60c21273089e101751963689debdde338f2c115449fa269c8111ae"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-hellowork-shokugyou-soudan_shokugyou-antei-hou.md",
+   "bytes": 3525,
+   "sha256": "a711e866749a885e900170475735b97d8d4a8b33eddb4e8dbad92b8c7b8ce54f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-jukyo-kakuho-kyufukin_shikou-kisoku.md",
+   "bytes": 10643,
+   "sha256": "bcddc913d495abfdae639558f6bf5660e33bdaacfdf9e76e43d8813a881dbaec"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-seikatsu-fukushi-shikin_youkou.md",
+   "bytes": 18665,
+   "sha256": "f019219cdd4e05486d0d6c3ae538a67c3f4b6d6854c846654db4c9ade0d32f6c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-shuurou-ikou-shien_shougaisha-sougou-shien-hou.md",
+   "bytes": 6654,
+   "sha256": "e7a3a84366fee000e293046b6e1959b419870bc70a02956313fe6bc4b77c6781"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-shuurou-ikou-shien_sougou-shien-hou-kisoku.md",
+   "bytes": 2932,
+   "sha256": "02b8b5f9b218f4cec12ab25fe3e28d0eba6833a1cb7eff362e5f13b65a55e8ca"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-009_npa-stalker-soudan_stalker-kisei-hou.md",
+   "bytes": 18152,
+   "sha256": "566723b889a5aaa4e0cf2be2958a22fe1251a9bb9a3e1d4a2f596ffd27a00a28"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_egov-rousai-hou-33-kisoku-46-17.md",
+   "bytes": 5148,
+   "sha256": "8021c3a5a0ae33cb3f279eb7709f7c2459e8ced5303d5231661ffe12185026d0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_mhlw-freelance-hou-moushide.md",
+   "bytes": 8773,
+   "sha256": "d447cc801cf9e96db8da7b3737edc4b6ac5662696a5a8002f2e205138ee1dbe0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_mhlw-kaji-shiyounin.md",
+   "bytes": 6469,
+   "sha256": "fe40c1559d4b91d69cddc5876952daa1e45beb8c3a3cf47a0bb19eb01f64bf7d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_mhlw-rousai-tokubetsu-kanyu-faq.md",
+   "bytes": 2971,
+   "sha256": "6a86bf54955e28968557a9417e553a93288b491714915dc9ad3cbabf81786349"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_mhlw-rousai-tokubetsu-kanyu-freelance.md",
+   "bytes": 2569,
+   "sha256": "302deb85804808d4b8f9968edd88e75c8b0ae558d47cc34fd381d18c2b54f3db"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_processed/REQ-010_mlit-senin-roudou-sougou-soudan.md",
+   "bytes": 2758,
+   "sha256": "7412a624ff0a40701d60cb8bbccceac93a7e6490715d31340f6eba174025d7a6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_requests.md",
+   "bytes": 52749,
+   "sha256": "8ebe0d8b56e3cefa7354758db38e569b9dbffc6e774bbe870faf266e28e8f2e5"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-001_調査.md",
+   "bytes": 10077,
+   "sha256": "90cdd4625bdb73d372f2f3ecb95c51c364175673deca9862924b41f777704d7d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-002_調査.md",
+   "bytes": 11084,
+   "sha256": "6a0c51b9b49fcec6d2099a05f720297110ce26fe490142949a3a28c6b16fde9e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-003_調査.md",
+   "bytes": 8486,
+   "sha256": "72ece3cf5801c159437d9f1f0a302c5faf78443a19fe6d6e75fa72fdf8631250"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-004_調査.md",
+   "bytes": 11893,
+   "sha256": "f9faf81b27fc745b535aa371a58b601acbecf5848da263e69d5acc0a8c968f6c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-005_調査.md",
+   "bytes": 8046,
+   "sha256": "6e633dc9cafbabdbb12339b210269587e8877d61776e1c9da5f6af7fa0b7800e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-006_調査.md",
+   "bytes": 8361,
+   "sha256": "72823cdcc901e704d92a5576cb3bac8a2de669cf8e9f8fd6563805ee7ed363b9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-007_調査.md",
+   "bytes": 13617,
+   "sha256": "47230f4cc87c834275f6d0109a542543b0058beb83a84a4b3fe42b6774fab525"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-008_調査.md",
+   "bytes": 10739,
+   "sha256": "8bd28b6a9bbac16786e33a8a7c21eecfab5e4a06efe87630e553264fe5a5b932"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-009_調査.md",
+   "bytes": 18974,
+   "sha256": "22626a9251382a3a8f7dfb16be6a8474052201d1ebd5964bc7596dab1e2dda1b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_research/REQ-010_調査.md",
+   "bytes": 14741,
+   "sha256": "4e5eb46b99aa4adc6a2db5f0bb11bac6d1d59ecae3ec69a5d6b9bf57b16fd6b6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/ひとり親.md",
+   "bytes": 7311,
+   "sha256": "c8fcb900eec1e999c73d59546277e15d5cccf29b55a8cb4847e7c044bd577baf"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/外国人.md",
+   "bytes": 5469,
+   "sha256": "ab4a9c7039f1b4e93ea035ac099c6d623959848fd3f40feae758e5b1e3880882"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/学生.md",
+   "bytes": 9988,
+   "sha256": "b4de9dbf64e4c632ce9dae5b3a21008e795b9b38520f76683c2337afe5e3c430"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/雇われて働く人.md",
+   "bytes": 10035,
+   "sha256": "403000ad8b391b36dea0f92190bf02ed6739c25256aa2c6ea2d828d41a08eed9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/公務員.md",
+   "bytes": 4938,
+   "sha256": "917043e41a65ab1971fc664523a84c6a65b547db47f128d451e553493fac7292"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/高齢者.md",
+   "bytes": 6846,
+   "sha256": "8ac9c3db88bce841096380e4a19fc27f52597fbbe0eba599bcbc26838279788c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/子ども（18歳未満）.md",
+   "bytes": 5448,
+   "sha256": "565ed69ecf3407fda92530644e609365c0929f62ee8d4fe56b11e85e0bfa1ec7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/自営業・フリーランス.md",
+   "bytes": 11356,
+   "sha256": "5dd4a666e0c5f992faee7f5151e7d8f62c9dbc57ec1101380b3db5561a72fb62"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/若者.md",
+   "bytes": 5393,
+   "sha256": "ecf20ca3d4f600a7b17dd5c99e41b5da0dc599d82b30b7a746f3e220f6cbdf3c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/住まいの無い人.md",
+   "bytes": 4660,
+   "sha256": "ca2b1cf19ece5814ab7ea033ca7fb16ad3627a7603e7b1e0ed610c9beb56f13a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/女性.md",
+   "bytes": 3399,
+   "sha256": "f8b1ba83d639b4b037486e233113aa8bd5240c4a50cdf0d6d4676025116eab1b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/障害のある人.md",
+   "bytes": 19500,
+   "sha256": "8dc94fb151ffcf6cebe094d57f862949240e420f436431a348c2db532d136dc6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/低所得の人.md",
+   "bytes": 8270,
+   "sha256": "8adbac5a5b2dd2155550dc3d909506310ffb80384f25a3bc71cb41df49cfa4b7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/働いていない人.md",
+   "bytes": 8753,
+   "sha256": "01a777102051afb8778e49f5df9748c5fb9fb4ba321dcc38b9da17f31c59187d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/難病の人.md",
+   "bytes": 3909,
+   "sha256": "dc917f082a3a702e308d84b514817482a5bbabf728b99ab2986f39831b5a4dc9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/妊産婦.md",
+   "bytes": 2405,
+   "sha256": "52c0bd96f384e99a6bb62c75b7637433f69c58cf1ff36821498b17155b5e7414"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/targets/離職者.md",
+   "bytes": 11320,
+   "sha256": "84d29128ae50e7961b36c42418a8868845441eef940ebfac01fa076d44307684"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/学業・学修意欲.md",
+   "bytes": 2894,
+   "sha256": "2af436a8a99267d88cebd1a776431f45898148b2fe0e6680d60d7731ddfbeb25"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/学校の段階.md",
+   "bytes": 5413,
+   "sha256": "7870f952b75a33eaea420c9b9b372815ff71e1ef897414ca6fb20514fdca4c00"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/期間.md",
+   "bytes": 18208,
+   "sha256": "f5e3fe47154f4487f801f02394c752e8a4c24d1a1909c1d7ab101965eaa24c7d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/機関の判断.md",
+   "bytes": 9425,
+   "sha256": "7a144f8c84f882f44f21941c3f307039d800fc37da510cdeabdfc008a1e960f9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/求職活動・出席.md",
+   "bytes": 4353,
+   "sha256": "e3cc213da1c44c765082471cd9c54e38d9adb35d8d4599d3824433e0abd82226"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/居住・地域.md",
+   "bytes": 6297,
+   "sha256": "a76db71de2ab0bb922f36e7f594b780e76472dacd879a0781ec66d185eef9796"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/原因・事由.md",
+   "bytes": 34810,
+   "sha256": "f441a98946e37a89a54031b8aee7d3d16baf0f16c70490274e616cabf11828d7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/雇用形態.md",
+   "bytes": 9120,
+   "sha256": "94f776b7324c52c31da0fe1b8087251153fc73ab88d225c6338510b19056981c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/国籍・在留資格.md",
+   "bytes": 2967,
+   "sha256": "5acc26f4bc71eb4d475fa916e7733ca46a49f96c4cb65a3b5c12e6ed6bd0576f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/就労の有無.md",
+   "bytes": 6044,
+   "sha256": "90033eed143101741e3265683258516ffe8fd299b5656b5c82a7cdbd14149b4f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/所得・資産.md",
+   "bytes": 18523,
+   "sha256": "9450d57f9aac061b5e80a11d558088b47e8d7108402807db3b5027addff7bb9e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/障害の認定.md",
+   "bytes": 12320,
+   "sha256": "22f8f61224ef849cc99ff2ca398fa4f640c04f4e41ba8d2be324b8478a8386a2"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/世帯.md",
+   "bytes": 11056,
+   "sha256": "8bd06eb763e05a64bcba5ff75a1628c46eebb054425fd41b57d5fb520027001f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/性別.md",
+   "bytes": 1776,
+   "sha256": "279c2a079fc536cb5c6a14dd34f4cbf6675e66a753d62fce6a7f1af7d61542cf"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/他の制度の優先.md",
+   "bytes": 5318,
+   "sha256": "92aa0fdcf9f5c0f88d1117a8a1121ea094e10c3908bc52bf3ee2004825acdf53"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/当事者・手続き.md",
+   "bytes": 6497,
+   "sha256": "4535fc0cd97569254629b69be0b8feb0f715a576137a8de3a87837afefb0970b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/入院・入所.md",
+   "bytes": 3076,
+   "sha256": "eda56a097992afa79d40138e7554d2d7061393d53c0d4419d742efb9fddb9a54"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/年齢.md",
+   "bytes": 9295,
+   "sha256": "b85059b1262ff43e6175eac7f45d7d890177b86c4226143485ae247258f5c7d1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/病名・病状.md",
+   "bytes": 1916,
+   "sha256": "821aaa9cb6787fc2224edd9e1f2ec144a6452e48d2b167826ad314a2adc8a443"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/保険の加入・納付.md",
+   "bytes": 7336,
+   "sha256": "52b304ae054d1cadf8146c28a5e565b7b93103c499bfc6af2f4b390b3955f3b3"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/利用の手段.md",
+   "bytes": 11657,
+   "sha256": "fe124eb22572817b9054f4f2b762492c9faf331d4e6352ee7f2bb353ef06ce86"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/concepts/walls/利用先の限定.md",
+   "bytes": 2847,
+   "sha256": "27273cbf63c0ecc8c62b9d9e6f4dbe8397238da146eca1aa359b8bfb9d4059f9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/index.md",
+   "bytes": 58703,
+   "sha256": "3f950b38e90dba92f818efce39549c82f3884e34905b0eaabefc8551c0c0e59a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/caa-shohisha-hotline-188.md",
+   "bytes": 3989,
+   "sha256": "ad223d8a56aada60958d8f8d1cdb8a76a9784de149da7c7170621810b90771a4"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cao-kodoku-koritsu-soudan-dial.md",
+   "bytes": 4455,
+   "sha256": "08caf657ec6cd407cf90c95db56a3878988d4074fc8c38bb17f03610a233042d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-boshi-seikatsu-shien-shisetsu.md",
+   "bytes": 4751,
+   "sha256": "f345645137b89464437bb1d078bea12905b4fc5f33d666aa4c2691b2becff57b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-jido-fuyo-teate.md",
+   "bytes": 9551,
+   "sha256": "e54c6037c154707ee18244a82baaa2abb4ba196f65b7846852d276d1062fbc99"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-jidou-soudanjo-189.md",
+   "bytes": 6430,
+   "sha256": "58378b5d92955ce4287655005d88ef8ce2c1d3fc9383e5538fac87c62e933b96"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-jidou-teate.md",
+   "bytes": 12358,
+   "sha256": "c236683a64bb833f8e951c6acd0dceae3645026dbb2f557ab0c6f27e3fbcbc78"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-kodomo-katei-center.md",
+   "bytes": 5235,
+   "sha256": "63d76dafb035f71bf151276d89564729237cb141ea32d7be38dd769c26605753"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-rikon-zengo-katei-shien.md",
+   "bytes": 7180,
+   "sha256": "3081302bf5e95bb4147a2cf5f5ee96fc0871b287ef6a0f5d750a78fb5921bd38"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-satooya-seido.md",
+   "bytes": 5360,
+   "sha256": "574a1a727283aa31dd5358c01a3137ebae20d537a107d0ccddb50828c883c4ac"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/cfa-young-carer.md",
+   "bytes": 6874,
+   "sha256": "ad11be3ee8fdb954a340e55480a4cda3df34e0636b3cec5d0942f13b754e508e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/courts-konin-hiyou-chotei.md",
+   "bytes": 5614,
+   "sha256": "85d69256e31bf65327ba284aaba1e53d2af46e0f3121b5173daeda65d638c875"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/fsa-tajuu-saimu-soudan.md",
+   "bytes": 5460,
+   "sha256": "fad80e1fd7b810b0a617487f6e352fb00a3ba9e3fe30abac3535092b3a6b5960"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/gender-dv-soudan-plus.md",
+   "bytes": 2762,
+   "sha256": "2a68c6ae3f4975e441090e8cf65a44e2f31afe7f1c8d5b6a1142c7b5fb63e538"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/gender-haiguusha-bouryoku-soudan-center.md",
+   "bytes": 7494,
+   "sha256": "22900c5b6eb33763d3bc4ab7a031809ec43f78775dad71d327e1cbd995d1dbf2"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/gender-josei-soudan-shien-center.md",
+   "bytes": 6194,
+   "sha256": "509e49fe3f7756a9cd7e9462b37caa1aa8af7d3ff7b9799c650cd2b02e95566b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/gender-onestop-8891.md",
+   "bytes": 6935,
+   "sha256": "635524115e1d24a148172bf311700673ef5a24f70a8f1005febe2c01cadf518a"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/houterasu-minji-houritsu-fujo.md",
+   "bytes": 16649,
+   "sha256": "bfc1b9831cca90c4dae3b22d2e430dd5a247cdc0f17b7f5b109bdf4e31ffa3ef"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/houterasu-support-dial.md",
+   "bytes": 4532,
+   "sha256": "76342f39a6b05b553f326568afe96c4ec7dcd22d34f8f8ca7a08bff2ee14fcc8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/jasso-taiyo-shogakukin.md",
+   "bytes": 13128,
+   "sha256": "9d465fe0c2952dbd8409741b40097452f4fa716f8b634e0b8ac3fc65bdbb92cd"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/jeed-rework-shokuba-fukki-shien.md",
+   "bytes": 12144,
+   "sha256": "8f50fbb6eb22bdf9236a5fab3b76684f8df8a821ac429bf2b5faa674969738e8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/jeed-shokugyo-junbi-shien.md",
+   "bytes": 8525,
+   "sha256": "6ecd5091e537da4176ddf46737fbc9bfd1d361bb649154e9a6b07bfcd9a4da80"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mext-24h-kodomo-sos.md",
+   "bytes": 3609,
+   "sha256": "65b47da65bfe01bbfcf854269ca6d844368afc8dc5a0fd956aee8edac29544d5"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mext-futoko-kyoiku-shien-center.md",
+   "bytes": 8600,
+   "sha256": "f4c0eab8f9e107f7670f887ccaee34ffcac89a83fc7a2697d42e0c887e4d513d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mext-koto-kyoiku-shugaku-shien.md",
+   "bytes": 14417,
+   "sha256": "7de2d40d826bb45a8a839e1b67b62d91fda8e71eae25aa3f0c939956d9397996"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mext-sc-ssw.md",
+   "bytes": 6499,
+   "sha256": "cfc64b27f4a3fe9873f0fd95db3185d72423b7f955b26d7ea6674de81f1e910b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-chiiki-iko-shien.md",
+   "bytes": 5809,
+   "sha256": "70af51a0ea1751f44804329a78f4084bef033f00d3fe6ed788cddf8de514ecd0"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-chiiki-teichaku-shien.md",
+   "bytes": 6888,
+   "sha256": "737f92568a62f8627d80040513d1fd19458e5b04c84a9d2eaf125a28d25b0396"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-chiiki-wakamono-support-station.md",
+   "bytes": 6171,
+   "sha256": "7d4899fdc39e0f045153146baaf6320bf8b93aa3b4cf829c89bd6fcf0e2b4206"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-freelance-hou-moushide.md",
+   "bytes": 10261,
+   "sha256": "4d40495b7199d3aff249d089e7f1b79411cebf3f91b2bd0390d9410c6f121dee"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-freelance-trouble-110.md",
+   "bytes": 7537,
+   "sha256": "4195de360774600bd2da2d5ad5d5b44f94222aed3a0546d43b235a6a071c09bf"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-hellowork-shokugyou-soudan.md",
+   "bytes": 7572,
+   "sha256": "0aef11ea4e5e30a3e6d41b5cec7eaaa7212215bee7ca0612a760d880df3ef7d5"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-hikikomori-chiiki-shien-center.md",
+   "bytes": 5056,
+   "sha256": "0d7c2ac2f0085c6c2aa14fc9a7b24a777a5c1f9985bcea2d8f16561f8cc0aa42"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-hokenjo-shichoson-seishin-hoken-soudan.md",
+   "bytes": 5783,
+   "sha256": "d8f899486fbd17e618aab68662a573efd91ecea312892d1d9d41382d68e493f3"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-jiritsu-shien-iryo-seishin.md",
+   "bytes": 10906,
+   "sha256": "a7e189d9d10e3993a300b06ae055a2cc8bd50dcfe501391ed47aa5770eff5543"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-jisatsu-taisaku-denwa-soudan.md",
+   "bytes": 6465,
+   "sha256": "06f825edaa0cb066123811f91ee87d785f043d08d1f2778b67cc1f97e357460d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-jisatsu-taisaku-sns-soudan.md",
+   "bytes": 7232,
+   "sha256": "b6e6325629bdc55e86d1348c97d0b1866a60993fc5eba4af37da01bd51a7445e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-jukyo-kakuho-kyufukin.md",
+   "bytes": 20226,
+   "sha256": "9bc50c5e29717a11c73cfc298c9748ef8b5c396cbdb8a0a843f9fe3a2cfa3345"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kogaku-ryoyohi.md",
+   "bytes": 4929,
+   "sha256": "93cc61efc40bae602a6c605f8baf64b97e75858af4e7f2acc8a4ce8264c70fcb"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kokoro-no-kenko-soudan-touitsu-dial.md",
+   "bytes": 4933,
+   "sha256": "c2bf6a26965f4ebaf60008cfa45ad14ac61c359e3d94b801b7d5dab26528ca28"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kokoro-no-mimi-soudan.md",
+   "bytes": 6206,
+   "sha256": "600fff7abb3440a577cd01010a8d6e02370f273272724292a3a4daecef445edd"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kokuho-hokenryo-keigen.md",
+   "bytes": 5733,
+   "sha256": "5c96c6eee82e4bb1dcd306a97408528678069093decc4e1a2879c9f0f21dc1a1"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-koyou-hoken-kihon-teate.md",
+   "bytes": 16312,
+   "sha256": "27942c61d3cf55e17802a41d67ba9344c1a38a40cca8a76fb465072723496917"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-koyou-hoken-shoubyou-teate.md",
+   "bytes": 10474,
+   "sha256": "2b2e5d931ddf49659e252116ac57c1b7f56f214e468e4f3f62e62223782a9fa8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-koyoukintou-harassment-funsou-enjo.md",
+   "bytes": 8755,
+   "sha256": "d939747ec2f31fb3ecba35816706d2f5dc805915db6652b2f1400c5bdd24f1b6"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kyugyo-teate.md",
+   "bytes": 6514,
+   "sha256": "0af1cf1b8685265bf12c88b00e779cc1b2e7eda395ef24fd559961d4f7959e0d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-kyuushokusha-shien-seido.md",
+   "bytes": 9149,
+   "sha256": "f1904521fcc81e5c8abf7be6b688b8929457c0709b08417e8473961b7460f2c3"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-muryo-teigaku-shinryo.md",
+   "bytes": 4353,
+   "sha256": "157bef20634c9fc6696d3d2701cc688a62f86e5becd38cf66daff4bc437080f8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-nanbyo-iryohi-josei.md",
+   "bytes": 5974,
+   "sha256": "933458eada6f861f684e4f9703669c3eaac29ad38d0a4057f0d54bbc4c015da2"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-roudou-jouken-soudan-hotline.md",
+   "bytes": 4256,
+   "sha256": "7477655d8b832f17bb09540b28fdd6fa622d4252131b4f4fc2d6dffebdcc5a9e"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-roudou-kijun-kantokusho-shinkoku.md",
+   "bytes": 7596,
+   "sha256": "76bc9ac4ec3abca717a4617546a4b3038925a4a549401acaf07126bb12e90fa7"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-rousai-seishin-shougai-nintei.md",
+   "bytes": 9401,
+   "sha256": "42763faba3608b6c7166f0b66dae7c35efdc31bb5110f76c6b1bb35d3547c47f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-rousai-tokubetsu-kanyu.md",
+   "bytes": 15339,
+   "sha256": "32998ce95d0720de789ac2f0f03bf014de99b01baf24b891ea032401402164de"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seikatsu-fukushi-shikin.md",
+   "bytes": 23750,
+   "sha256": "98fb84519dc63ebb41c75f1ca932b46555d3a6a6c91bbdf77a03019cb392b06d"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seikatsu-hogo.md",
+   "bytes": 12591,
+   "sha256": "2054ee875136ca7cd82aa1db8f8bd692fdb82d3c7e2c108ce9db4382c91a1fd9"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seikatsu-konkyusha-jiritsu-soudan.md",
+   "bytes": 13027,
+   "sha256": "08be68e339b53744cb12deb91d2dd9282fd04ded00d32dc507786219ed433028"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seishin-hoken-fukushi-center.md",
+   "bytes": 6201,
+   "sha256": "6d5f592f96c52405ec54e6772d166e7321a8e034585d9424c98a343279d595b8"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seishin-shogaisha-hoken-fukushi-techo.md",
+   "bytes": 7769,
+   "sha256": "d3406dcd1371975743a6079858421965b976ceaa8890bb6aeafeb308fb1076eb"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-seishin-sochi-nyuin-hiyou.md",
+   "bytes": 6542,
+   "sha256": "138867374ea34f39158e0dbf34e83b2b8cd0854535edac7f82a2a569142d745c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-shoubyou-teate-kenkou-hoken.md",
+   "bytes": 11421,
+   "sha256": "f9281ff7ce5c15d755334785debcc5ac3a0a5825aa294aeaf118ec746a4c4736"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-shuurou-ikou-shien.md",
+   "bytes": 13280,
+   "sha256": "e89a0002d718ebf796eb1d6712ce0933216eff161fb6b04df5c669fd5ff2c039"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-shuurou-keizoku-shien.md",
+   "bytes": 14550,
+   "sha256": "89c66df46b411674dfd560249ae458f65951c904ac371d25c44a1eb5119d395c"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-shuurou-teichaku-shien.md",
+   "bytes": 8267,
+   "sha256": "5e2e5d8226c62d82d21fb00fa9fe73f30254e252acd2cf8d29c4ecc6162e1cae"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-sogo-roudou-soudan-corner.md",
+   "bytes": 6541,
+   "sha256": "9b058e93ca8d95ecbb73def991ea7c830d25b5ddf0ea436d2052c699e611049b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mhlw-tokubetsu-shogaisha-teate.md",
+   "bytes": 6454,
+   "sha256": "379510c4a8b14c529f413fe37020fcfba70869fcb9f01eba500bd91789dbe2cd"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mlit-koei-jutaku.md",
+   "bytes": 5120,
+   "sha256": "73ee51f9211352cfade95d42f795f661e6f2664819695dfe966c3e12ee44ae5f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/mlit-senin-roudou-soudan.md",
+   "bytes": 4354,
+   "sha256": "f6fd09d3685462bda3d94d26d0a6cc9dda9fdf5762171fb051e0419c4382feaa"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/moj-kodomo-jinken-110.md",
+   "bytes": 4787,
+   "sha256": "3bd60694a76d0e16b9d003b87923a1d2980c381860505ba394c40f58253c3fad"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/nenkin-kokumin-nenkin-menjo.md",
+   "bytes": 7320,
+   "sha256": "7cf66906f740c7dd37a525a1afd4de0e9e4939205d27333a8aea8b25f4d57ced"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/nenkin-shogai-kiso-nenkin-seishin.md",
+   "bytes": 14007,
+   "sha256": "19100e20edcbc9a8dfc87e56d6e9c4c7e584e8c33ae98963911e5bc5711898db"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/nenkin-shogai-kosei-nenkin-seishin.md",
+   "bytes": 10125,
+   "sha256": "79ef0e8c1ccb5041b229bbf16fb28da017f02d1fa436e6e71c314cd54607ac62"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/nenkin-shogai-teatekin.md",
+   "bytes": 4473,
+   "sha256": "62abb416835a6eb3538d3b314cbcb4880446d569c54fea0632074a004e91f65f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/nenkin-tokubetsu-shogai-kyufukin.md",
+   "bytes": 9922,
+   "sha256": "af39462144016b206e74b2d2ccfe64b92a591190369917a89ddae00eb17a4642"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/programs/npa-stalker-soudan.md",
+   "bytes": 13866,
+   "sha256": "a7cd57d80ff0e1baa4e29e5143fa3f37346d889b67c908959903d52c02b115fb"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/依存症.md",
+   "bytes": 2181,
+   "sha256": "77276e8003ab2ffaa02c332eeabc67d138c3d29a221c1ef8bc30cdebecf73345"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/家族の暴力（DV）.md",
+   "bytes": 4540,
+   "sha256": "5d6216f3c7356e5202e5a059f3dc17d7273f04628787428a62fcdc0a7d8ffa77"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/家賃・住まい.md",
+   "bytes": 5541,
+   "sha256": "6c36c287bafb53de0dbeaf9e7ca6715d0d7fcd6012215327e873d16521748779"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/介護.md",
+   "bytes": 3592,
+   "sha256": "28cc74232e1b6c1983e65282abfa503a6bf6295cbfa055086e95b4c5047a2caf"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/学費・進学.md",
+   "bytes": 3592,
+   "sha256": "9a42eb422ba5ef01d9bffc82802475bd30d94407b3becb73cde3bc207ef7c92f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/孤独・孤立.md",
+   "bytes": 3876,
+   "sha256": "ea6ff42bb0e1b207093e9ebd817ed82b2f1972483fd6e7328c35021140312cbc"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/子どもの虐待.md",
+   "bytes": 2955,
+   "sha256": "889965c26c11047e05412498fa29f216ebeb1e1a4b2c95cf004ed7cb987bf1ae"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/子育て・ひとり親.md",
+   "bytes": 5705,
+   "sha256": "173629230d62598a0a469ec68eb6ceca9af5de9885e8565ba2555a8793926eac"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/死にたい気持ち.md",
+   "bytes": 3810,
+   "sha256": "ddc2a7742aec6c0e6fdb82beb032fc312903fed9e52704db67de6601a84d6988"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/失業・仕事探し.md",
+   "bytes": 7591,
+   "sha256": "aff49164180aae60d8d3d904de51503a1e4e0decf1e8b615137194a05d5ba76f"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/借金.md",
+   "bytes": 3067,
+   "sha256": "b137b3ac22c2f7374a5483700c52be1a7d35d124a4846280666b59d9bcd7b651"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/消費者トラブル.md",
+   "bytes": 1992,
+   "sha256": "22910b00be8532aad8bc889b5299be5e956b344e0b816f1e05a4cfff2f405096"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/障害.md",
+   "bytes": 9081,
+   "sha256": "2850f48e51c23ec06860536f0e1c3a0820397eafd671f821acac590ff4d6ded4"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/職場の人間関係・ハラスメント.md",
+   "bytes": 5314,
+   "sha256": "73f6d6c3b9b2b16b5aa8b281ea4a38d504402fa386d507193812464472781072"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/心の不調.md",
+   "bytes": 9155,
+   "sha256": "9d89d384bfea749f5c6c1a9d6ea28c68bfaf7766f66bd41aa1bc1ce0410a28c4"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/生活費が足りない.md",
+   "bytes": 8499,
+   "sha256": "a443db54910a447a32dc2eed3b8b4b19f688493c979b4c46544abae8e186eefe"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/賃金・解雇・労働条件.md",
+   "bytes": 6438,
+   "sha256": "850067401003d3af2a639549f3e0b71e4e147ceab16a500711d9556e7174466b"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/犯罪被害・法律の困りごと.md",
+   "bytes": 6068,
+   "sha256": "8b52ab610779f670e8f0404e0f38c98bf24a01ebcede5570c7390a6ab1f52035"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/病気・医療費.md",
+   "bytes": 5475,
+   "sha256": "e876e6f0e6b952d817861be79a8d3f1b62fd23d912d1587a01dd3282f3b778bf"
+  },
+  {
+   "path": "examples/policy-wiki-national/policy_wiki/situations/不登校・学校.md",
+   "bytes": 3034,
+   "sha256": "0c6f7dab2ec961d5c981aea9258300c9a5b44f19e8b08635868a6341791d298e"
+  },
+  {
+   "path": "examples/policy-wiki-national/README.md",
+   "bytes": 1471,
+   "sha256": "30fde718dd61dbf1686c7886aa8080f896dabb74304aadba9b331441347175c4"
+  },
+  {
+   "path": "examples/policy-wiki-national/source-licenses.json",
+   "bytes": 9271,
+   "sha256": "efebe02a2af246adfebcbf90bdd164fae38b2de276121820c798ae091db625b5"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 1336,
+   "sha256": "ebef53afb4afb1e688ae085b977c1f4a56a862774333f3d653d3e5341c86c9fb"
+  },
+  {
+   "path": "package-lock.json",
+   "bytes": 65324,
+   "sha256": "5cb52b9a66e4eb3cb29290177382d84839cd6b2effccfdf840de3b91fc17d9fb"
+  },
+  {
+   "path": "package.json",
+   "bytes": 2735,
+   "sha256": "04ff07e3df7de0b56637823288deb8d53326ff0b96c18e43a333d15ec6c8eee1"
+  },
+  {
+   "path": "prompts/chunk_program.txt",
+   "bytes": 1825,
+   "sha256": "3b4a6e18c145f294bdb86d797daf3696092940b664c6b3fac2b59ee20b402a2c"
+  },
+  {
+   "path": "prompts/fit_criteria.md",
+   "bytes": 1469,
+   "sha256": "a6319f4ad72ead31ce0d8e640b4ed9692ff8486af6b9d4457793a96c80cc2641"
+  },
+  {
+   "path": "prompts/gold_brief.md",
+   "bytes": 6524,
+   "sha256": "d5fd083cea64a7fe3e1950d331e9cf952cd75e3248480556d15e90799aaac760"
+  },
+  {
+   "path": "prompts/hyde_multi.txt",
+   "bytes": 1161,
+   "sha256": "4ba7c394cb1d5cd4f8257ef6fbb7e61240b9498b226c6078c5df6b30e82671bd"
+  },
+  {
+   "path": "prompts/hyde.txt",
+   "bytes": 619,
+   "sha256": "2aab76e4c0d4f00046463ff98140066cf381e0a64f1b01f6a9e0245fbc9ba908"
+  },
+  {
+   "path": "prompts/judge_v8h.txt",
+   "bytes": 6204,
+   "sha256": "1c5aeddf524a3806e30a99499bda4501b2fa055bda84ec15abd685c17d4a0b9b"
+  },
+  {
+   "path": "prompts/judge_v9.txt",
+   "bytes": 6067,
+   "sha256": "f839f3126d1681ea464bc1bd4f8c89407192be9d4099418879e73a443e07a86b"
+  },
+  {
+   "path": "prompts/judge_v9h.txt",
+   "bytes": 6627,
+   "sha256": "01a2f05cbdbf9f770fbc7245468d3956c2c7aa0726cf69edafa9bb538cffd92c"
+  },
+  {
+   "path": "prompts/judge.txt",
+   "bytes": 2819,
+   "sha256": "76454a0ae82771df710300282d607a07e4202468aecfcc0aa27416a6922d331e"
+  },
+  {
+   "path": "prompts/reverse_hyde_chunk.txt",
+   "bytes": 770,
+   "sha256": "d5af5f9054d178f0afdd76fb9cb733a4967386511efefd2ec7ddd0284c99e44f"
+  },
+  {
+   "path": "prompts/reverse_hyde_persona.txt",
+   "bytes": 1544,
+   "sha256": "1c44996d8b11c07eb27d59725dc5472a9188fe57b0ef0ce0e21cb4f87d17a5ea"
+  },
+  {
+   "path": "prompts/reverse_hyde_plain.txt",
+   "bytes": 345,
+   "sha256": "97ba724bdc036f3562f968d0ec7616540078886c7c72f435d02981aa4737c270"
+  },
+  {
+   "path": "prompts/split_v2.txt",
+   "bytes": 3114,
+   "sha256": "84a28b84e9bd35a3e278aa4c9ee3729aa3b81284f1ac19b234116579f0228a44"
+  },
+  {
+   "path": "prompts/split.txt",
+   "bytes": 1986,
+   "sha256": "c52189fdd1b48d4c8a0b20c441a28033db9ae2ba225e0142336d1913625e89c0"
+  },
+  {
+   "path": "README.en.md",
+   "bytes": 6455,
+   "sha256": "87c2b37af5a585574b858573ad2cab426d7a714bf666d656d802334e7e4712c4"
+  },
+  {
+   "path": "README.md",
+   "bytes": 6437,
+   "sha256": "dab2badbd660f9ecb96218e0e72e147325b09cb6a8f249aba7ec6a015126b435"
+  },
+  {
+   "path": "scripts/check-sheet.ts",
+   "bytes": 7338,
+   "sha256": "0850b09a22f8592c757b0ee378926ac07e26e108bc461ab177ba32a545f17465"
+  },
+  {
+   "path": "scripts/d-clusters.ts",
+   "bytes": 8668,
+   "sha256": "d802dd8eee03e3329b2acff03ff2ccae512e5961379388ab937de733a547a14a"
+  },
+  {
+   "path": "scripts/env-check.ts",
+   "bytes": 14387,
+   "sha256": "a8addff1dd96b28dee13b39d2c7ad3db4833e3d65cd5806ab6d2e7ce903c1554"
+  },
+  {
+   "path": "scripts/estimate.ts",
+   "bytes": 4458,
+   "sha256": "291e44ed9cf4b1846bcd066e48a0612dd30deadc0f01f119dd0338f9c766a6b2"
+  },
+  {
+   "path": "scripts/freeze-hyde.ts",
+   "bytes": 1363,
+   "sha256": "5d620c4f892fb5802cb0cbca14f3e54dd3ac415a444539dd1e716d4e98bf9bd9"
+  },
+  {
+   "path": "scripts/freeze-units.ts",
+   "bytes": 1383,
+   "sha256": "4fc0df79505631ebe58fc392a1a4eaee631609390500ad2638400b146ed3e1ed"
+  },
+  {
+   "path": "scripts/funnel.ts",
+   "bytes": 20666,
+   "sha256": "22a05546b7493c99acc53e86763b68538baf07446b05ab445a1bf3cfa06de66f"
+  },
+  {
+   "path": "scripts/kappa.ts",
+   "bytes": 3930,
+   "sha256": "9166c3bcc74ac26882701ba9508f598a85caab2828866d5719b62f6e4a57880a"
+  },
+  {
+   "path": "scripts/lib/csv.ts",
+   "bytes": 1074,
+   "sha256": "82431f154ad93fb48f5b6488fa57a9885324664daa647d6d1e63f62be34b9be4"
+  },
+  {
+   "path": "scripts/lib/gold.ts",
+   "bytes": 2820,
+   "sha256": "6b4d594316e0a907803925218c08b19d813f41396ec2ea0b0d61f46cd9fd234c"
+  },
+  {
+   "path": "scripts/lib/npm-guard.cjs",
+   "bytes": 2423,
+   "sha256": "34c528809f33e73ec16f7a26eeb84b918ae83024a1b69d1d1485b17d248917f9"
+  },
+  {
+   "path": "scripts/report-check.ts",
+   "bytes": 4005,
+   "sha256": "b7cbf54291fd8d2cf464ad727fb903dd2fd27e72089dabf891aa23e2576264e0"
+  },
+  {
+   "path": "scripts/report-data.ts",
+   "bytes": 12395,
+   "sha256": "0b738dc34f761c87f1ae98afe5eb399a471a0bf3b2662e74ae038eb2fef19aff"
+  },
+  {
+   "path": "scripts/stability.ts",
+   "bytes": 5546,
+   "sha256": "1bc827e12ee1fac1f60606cceeeffd6b20e31700c48c08ecb09adba790ac7482"
+  },
+  {
+   "path": "scripts/voice-check.ts",
+   "bytes": 4950,
+   "sha256": "7f7cfec58e800a2e7c692f7c01eb014a560d42dfdf13a62014a0da3e25b15f39"
+  },
+  {
+   "path": "src/agentQueue.ts",
+   "bytes": 11308,
+   "sha256": "9663812eebc01b70c95c272ea059af8fd6659d17214fb5a97ecb97c3d8619322"
+  },
+  {
+   "path": "src/aggregate.ts",
+   "bytes": 7892,
+   "sha256": "adc5d24f6bf8337e406013603f2de2a98adec1612a5565f6876872009ed6c57e"
+  },
+  {
+   "path": "src/analyze.ts",
+   "bytes": 7133,
+   "sha256": "aa26f41ceb773dc4a980922f6bf07bfc680e80118db91caf60fadd48e893ac1d"
+  },
+  {
+   "path": "src/chunk.ts",
+   "bytes": 6359,
+   "sha256": "c7a3ab7f8761d18a021f2b1ebb1326ff563689546fa6f44e8fc1ec05a5e803fd"
+  },
+  {
+   "path": "src/cli.ts",
+   "bytes": 19107,
+   "sha256": "7d40f8b1f64918fa93b9840a9e04438d29b7dad46d8318be42643b170ac7b889"
+  },
+  {
+   "path": "src/config.ts",
+   "bytes": 7262,
+   "sha256": "dd5f9a91a173f10d0ca58c550fdf6a2eaea4fc0b12605816775a40df56c1f923"
+  },
+  {
+   "path": "src/embed.ts",
+   "bytes": 2459,
+   "sha256": "82ca1712bf272d543330e4451fedb2a23e68c82ec652c20e960561dc7b5a101e"
+  },
+  {
+   "path": "src/evaluate.ts",
+   "bytes": 4960,
+   "sha256": "0373b136fc49ce862dc2c7203b2185efa995353d8f7a545214a24a3b095911ed"
+  },
+  {
+   "path": "src/hyde.ts",
+   "bytes": 3767,
+   "sha256": "14c849e9d86adc96e91338e91a5885145ce7d05d0dc7a8a86d590b2144b64294"
+  },
+  {
+   "path": "src/index.ts",
+   "bytes": 1169,
+   "sha256": "724c5bf6f7ba8441c8bd00de401b5770340be775c96c3e79b2e7725637f54ccb"
+  },
+  {
+   "path": "src/ingest.ts",
+   "bytes": 4894,
+   "sha256": "eee41ceda0107d21ae18c1dd41a9c7452d924169570d0c8fea6b4de8f0d112cd"
+  },
+  {
+   "path": "src/judge.ts",
+   "bytes": 19494,
+   "sha256": "f83566c72ab845c89ad3f62b01ac4b3008f3f3a14fc5930be7a35154d6078a39"
+  },
+  {
+   "path": "src/llm.ts",
+   "bytes": 18502,
+   "sha256": "fb24809afc0904697f092b77403ea1d7b86d22f006b2509167b2e22a600edbf3"
+  },
+  {
+   "path": "src/pricing.ts",
+   "bytes": 2040,
+   "sha256": "90f8973efe48954e23f715f5308b610a2138da84cd4ad004d3e098cd56ea7868"
+  },
+  {
+   "path": "src/programIndex.ts",
+   "bytes": 6022,
+   "sha256": "e056f68a4fee166a90f77a97374a6c313666f8cffc9c1037e86f7ddeb159b037"
+  },
+  {
+   "path": "src/report.ts",
+   "bytes": 22054,
+   "sha256": "e944821e0dcb2b814f611d3c5382115d431bb8052ac818b8ca3b8210a8dbd604"
+  },
+  {
+   "path": "src/reverseHyde.ts",
+   "bytes": 3031,
+   "sha256": "8e8e1b0ad802490479da7972d3936e0d10d51689c35f31a6566e0973e063853f"
+  },
+  {
+   "path": "src/runRecord.ts",
+   "bytes": 6041,
+   "sha256": "71e4f787e528a04099749373baec8e9476ce450eea1d5ffdd87ce3ccc17e0908"
+  },
+  {
+   "path": "src/search.ts",
+   "bytes": 5029,
+   "sha256": "b3d46d7dffe408ead8faa82c0c25b6ca8dc4bab193b2633d45de31d2d02c07f5"
+  },
+  {
+   "path": "src/split.ts",
+   "bytes": 5299,
+   "sha256": "07b3612a622915cdb36c332cb1ed0a20b343f6a274292eb4825f9ee8d495ddfa"
+  },
+  {
+   "path": "src/types.ts",
+   "bytes": 5443,
+   "sha256": "92a0f612935792e5c82c1992c0bc7b7063ab2e3b1a528ef70d76e9dc8740c50b"
+  },
+  {
+   "path": "src/util.ts",
+   "bytes": 2933,
+   "sha256": "2ad138fb7bae7fb1247f15b8fd2be52f180a1a2dc81f0be3a538de45e7466b57"
+  },
+  {
+   "path": "test/agent.test.ts",
+   "bytes": 3646,
+   "sha256": "812b7359d9ba0eee4c51726f2c73e5beee847e7dff9257ff1be783e2e4c243f6"
+  },
+  {
+   "path": "test/bulk-batch.test.ts",
+   "bytes": 14103,
+   "sha256": "1ec1dec6edbd23e6bfbe712d0ec762ab0a3bf8b5a04b64f3815d8a27ebd2508e"
+  },
+  {
+   "path": "test/core.test.ts",
+   "bytes": 14303,
+   "sha256": "919a09b9ec13a9b9bac5e13da5bd497121837d792507a423b6cac522bad6f995"
+  },
+  {
+   "path": "test/llm-provider.test.ts",
+   "bytes": 3417,
+   "sha256": "389728d3f3a5fd7d392ec46959b05d22a574add5c38d365ce06ec395844bc32e"
+  },
+  {
+   "path": "test/report.test.ts",
+   "bytes": 3570,
+   "sha256": "14190f9180ca7bcee0ea7e519cb87752be8fccde9456b3d6dc367f6dd5f14d0b"
+  },
+  {
+   "path": "test/scripts.test.ts",
+   "bytes": 4960,
+   "sha256": "e4e8dd9cb93f7409b27f3df128832d88f290dbbec2b5b7ffb36a57df92fb34f5"
+  },
+  {
+   "path": "tsconfig.json",
+   "bytes": 418,
+   "sha256": "3442dd34201fdab214ed41c5de4101244d3f0f8bc7a250d9d44334f37b8285a6"
+  },
+  {
+   "path": "vpg.candidate-api.config.json",
+   "bytes": 2827,
+   "sha256": "3d04d8401c6dab36f4c1a99774cfe798b807d7a7350524882d3abff9e256414d"
+  },
+  {
+   "path": "vpg.candidate.config.json",
+   "bytes": 3490,
+   "sha256": "a8f1534a254d822787f29f959ff812024d51bab0b6a0b728dcce5d2da29c7793"
+  },
+  {
+   "path": "vpg.config.json",
+   "bytes": 1658,
+   "sha256": "f298628307c1609b92b1d21ee4dde5dfd3e6d6a362c10f5a88b5aec505618ff7"
+  }
+ ]
+}

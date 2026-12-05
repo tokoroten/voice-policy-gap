@@ -1,0 +1,4 @@
+{
+  "_説明": "原本の出典のドメインごとの利用条件（この現場の設定。SITE.md 0章）。区分は 再配布可 / 引用のみ / 不明。道具 tools/source-license.ts が、原本の冒頭の「区分」をこれで決める。ここに無いドメインは「不明」になる。確かめた日と根拠を残す。書き方の見本は examples/policy-wiki-national/source-licenses.json",
+  "hosts": {}
+}

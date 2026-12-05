@@ -1,0 +1,67 @@
+# voice-policy-gap
+
+**A toolkit for measuring the gap between people's voices and policy documents**　｜　[日本語](README.md)
+
+This toolkit compares "voices" (consultation records, posts about everyday troubles) with policy documents (programs, strategies, guides to help lines) to find where they do not meet. An AI coding agent (Claude Code, Codex, OpenCode, ...) does the work by following the playbook in `agent/`; the numbers come from fixed, reproducible tools.
+
+It separates two kinds of gaps:
+
+- **Linguistic gap**: the document that answers a voice exists, but the voice's own words do not reach it by search. Rewriting (HyDE / reverse HyDE) can bridge it.
+- **Content gap**: even after rewriting and reading the documents in full, nothing answers the voice. These are candidates for new or extended policy.
+
+> Status: prototype (v0.2). Judgments are made by LLMs; have people in the field spot-check them before using the results in a report.
+
+**Note:** the playbook, prompts and tool messages are written in Japanese, and the example policy wiki covers Japanese national programs. The method itself is language-independent.
+
+## What it does
+
+| Mode | When to use | Playbook |
+|---|---|---|
+| **Match against a policy wiki** | Tens to hundreds of voices; many programs to check against (national or local programs, service menus) | `agent/guide/procedures.md` 4.2, `agent/guide/tools.md` 5.0 |
+| **Per-voice matching** (recommended) | Thousands to hundreds of thousands of voices; a few long documents (policy plans, guides, teaching material, terms and rules) | `agent/guide/bulk.md` 4.7 |
+| **Cluster matching** | Same as above, for a quick overview (small groups of voices tend to be buried inside clusters) | `agent/guide/bulk.md` 4.6 |
+
+- **Policy wiki**: source documents are rewritten into typed pages (target, requirements, support, exclusions, where to ask), each claim backed by a verbatim quote. The wiki is the single source of truth; search indexes are built from it.
+- **Per-voice matching**: every voice is judged against the full text of every document (answered / partly / not answered). Only the voices no document answers are grouped into topics. Topics carry inclusion and exclusion criteria, are assigned to all voices, selected by support and coverage, and then checked for purity and for whether each summary claim is supported by its cited voices.
+- **Small voices are kept on purpose**: issues raised by many people get noticed anyway; what policies miss are the voices that a count threshold drops at every step. Voices left out of the main topics are re-grouped into small topics with a low threshold, and whatever still remains is re-checked one by one and ranked by an estimated importance (severity, urgency, depth of the gap, specificity) — never by count (`agent/guide/bulk.md` 4.7.5).
+- **Reporting**: numbers are split into three layers — (1) *reach*: does the right document come up in search, (2) *select*: does the judge pick it, (3) *correct*: do people agree — and claims are made at the layer that can be reproduced (`docs/research-design.md`).
+
+## Getting started
+
+1. Install Node.js 22+, then run `npm ci` in this folder (on Windows PowerShell, use `npm.cmd`).
+2. Run `npm run env-check` to collect hints about your LLM environment.
+3. Open `agent/` with your coding agent and ask it to run the first-time environment check (`agent/guide/setup.md`). It will fill in the site settings in `agent/SITE.md` with you.
+4. Prepare what to compare against:
+   - a policy wiki: put source documents in `agent/policy_unprocessed/` and ingest them, or start from the example in `examples/` (`agent/guide/procedures.md` 4.0);
+   - a few long documents: copy `agent/bulk.config.example.json` and describe the documents and where the voices come from (`agent/guide/bulk.md`).
+5. Put voices in `agent/voice_unprocessed/` and ask the agent to analyze them.
+
+- Embeddings are computed locally (bge-m3; about 560 MB is downloaded from Hugging Face on first use). Voices are never sent to an embedding service.
+- Matching against a policy wiki needs no API key: the agent you opened answers the requests the tools write out. Large volumes of voices run through an LLM API: Anthropic (default, Message Batches), OpenAI (Batch API), or any OpenAI-compatible endpoint (Azure OpenAI, Google Gemini, OpenRouter, a local LLM). In the first session the agent checks with you which API keys you have and which provider to use (keys go in `.env`, never into the chat). Estimate the cost from a small trial before running everything.
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `agent/` | The playbook (`AGENTS.md` is read every time; `guide/` has task-specific procedures), site settings (`SITE.md`), tools (`tools/`), and folders for the wiki and voices |
+| `src/`, `scripts/` | Measurement tools (search, HyDE / reverse HyDE, judging, aggregation, agreement) |
+| `prompts/` | Prompts for the measurement layer (`fit_criteria.md` is shared verbatim by the judge and the gold-labeling brief) |
+| `docs/` | Design (`design.md`, `wiki-design.md`), research design (`research-design.md`), notes on making the AI accountable to one site (`kami.md`) |
+| `examples/` | Example: the policy wiki built during the prototype (73 Japanese national programs in welfare, labor, health, child care, education and law) |
+| `test/` | Tests (`npm test`) |
+
+## Handling voices
+
+- Voices and anything derived from them (summaries, embeddings, judgments) are never committed (see `.gitignore`).
+- Voices may only pass through LLM environments the site has approved: enterprise contracts that do not train on inputs, or local models (`agent/AGENTS.md` rule 9, `docs/research-design.md` chapter 8).
+- Reports never quote voices verbatim; only paraphrases are used.
+
+## Acknowledgements
+
+- HyDE (Gao et al., 2022) and reverse HyDE (generating likely questions from documents)
+- Topic discovery and summarization draw on TopicGPT, LLooM, GoalEx, TnT-LLM, Google Jigsaw's Sensemaker, and divcon (`agent/guide/bulk.md` 4.7.1)
+- The policy wiki follows the idea of an LLM-maintained wiki (`docs/wiki-design.md`)
+
+## License
+
+[MIT](LICENSE) for the code and the playbook. The source documents under `examples/*/policy_processed/` are copies of documents published by their issuers and are not covered by the MIT License; each file states its source and terms of use at the top.

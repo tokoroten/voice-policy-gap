@@ -1,0 +1,52 @@
+{
+  "name": "voice-policy-gap",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "相談や投稿などの声を、制度・施策の文書と照らし合わせ、ズレ（届かない言葉、応えていない困りごと）を見つける一式",
+  "license": "MIT",
+  "author": "tokoroten",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tokoroten/voice-policy-gap.git"
+  },
+  "homepage": "https://github.com/tokoroten/voice-policy-gap",
+  "bin": {
+    "vpg": "./src/cli.ts"
+  },
+  "scripts": {
+    "vpg": "tsx --require ./scripts/lib/npm-guard.cjs src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "env-check": "tsx --require ./scripts/lib/npm-guard.cjs scripts/env-check.ts",
+    "voice-check": "tsx --require ./scripts/lib/npm-guard.cjs scripts/voice-check.ts",
+    "freeze-units": "tsx --require ./scripts/lib/npm-guard.cjs scripts/freeze-units.ts",
+    "freeze-hyde": "tsx --require ./scripts/lib/npm-guard.cjs scripts/freeze-hyde.ts",
+    "funnel": "tsx --require ./scripts/lib/npm-guard.cjs scripts/funnel.ts",
+    "stability": "tsx --require ./scripts/lib/npm-guard.cjs scripts/stability.ts",
+    "d-clusters": "tsx --require ./scripts/lib/npm-guard.cjs scripts/d-clusters.ts",
+    "check-sheet": "tsx --require ./scripts/lib/npm-guard.cjs scripts/check-sheet.ts",
+    "kappa": "tsx --require ./scripts/lib/npm-guard.cjs scripts/kappa.ts",
+    "estimate": "tsx --require ./scripts/lib/npm-guard.cjs scripts/estimate.ts",
+    "report-check": "tsx --require ./scripts/lib/npm-guard.cjs scripts/report-check.ts",
+    "report-data": "tsx --require ./scripts/lib/npm-guard.cjs scripts/report-data.ts",
+    "wiki:check": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-check.ts",
+    "wiki:embed": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-embed.ts",
+    "wiki:search": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-search.ts",
+    "wiki:snapshot": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-snapshot.ts",
+    "wiki:to-programs": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-to-programs.ts",
+    "wiki:from-example": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/wiki-from-example.ts",
+    "history": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/history.ts",
+    "bulk": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/bulk.ts",
+    "bulk-funnel": "tsx --require ./scripts/lib/npm-guard.cjs agent/tools/bulk-funnel.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@huggingface/transformers": "4.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
