@@ -42,7 +42,7 @@ flowchart TB
   P1 -. "逆HyDE" .-> PH
   V1 == "① 直接：一件ずつ照らす" ==> P1
   VH -- "② HyDE で比べる：行政の言葉どうし" --> P1
-  V1 -- "② 逆HyDE で比べる：本人の言葉どうし" --> PH
+  PH -- "② 逆HyDE で探す：本人の言葉どうし" --> V1
   V2 == "③ クラスタごとに照らす" ==> P1
   classDef voice fill:#fff4d6,stroke:#b08a2e,color:#222
   classDef policy fill:#dcecff,stroke:#3d6fa8,color:#222

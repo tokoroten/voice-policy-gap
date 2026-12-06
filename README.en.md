@@ -44,7 +44,7 @@ flowchart TB
   P1 -. "reverse HyDE" .-> PH
   V1 == "1. Direct: one by one" ==> P1
   VH -- "2. HyDE match: administrative ↔ administrative" --> P1
-  V1 -- "2. Reverse HyDE match: everyday ↔ everyday" --> PH
+  PH -- "2. Reverse HyDE search: everyday ↔ everyday" --> V1
   V2 == "3. Cluster by cluster" ==> P1
   classDef voice fill:#fff4d6,stroke:#b08a2e,color:#222
   classDef policy fill:#dcecff,stroke:#3d6fa8,color:#222
