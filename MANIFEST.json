@@ -2,15 +2,15 @@
  "name": "voice-policy-gap",
  "version": "0.2.0",
  "build": "voice-policy-gap-0.2.0-20261207",
- "createdAt": "2026-12-06T19:45:15.161Z",
+ "createdAt": "2026-12-06T20:01:13.507Z",
  "node": "v22.15.0",
  "example": {
   "dir": "examples/policy-wiki-national",
   "excludedSources": 21
  },
  "files": 373,
- "bytes": 4496478,
- "contentSha256": "5bc096e18f501a60",
+ "bytes": 4496782,
+ "contentSha256": "6655aa4b73b8b9d6",
  "scanWarnings": [],
  "list": [
   {
@@ -1635,13 +1635,13 @@
   },
   {
    "path": "README.en.md",
-   "bytes": 8705,
-   "sha256": "4624bf58d75c9b2969f15fb0e8f87cc9ff13f44cdfe94da538f13cb13fbaddb5"
+   "bytes": 8856,
+   "sha256": "2e44703cf79df8506268605aaf0a1e549c20de8ae32fe2290db90328bf62bb71"
   },
   {
    "path": "README.md",
-   "bytes": 8857,
-   "sha256": "460a2abc909574f68b24a92a27e3e437ca1cb3f15de0d5936634f104b1e905eb"
+   "bytes": 9010,
+   "sha256": "907a3a82070283d43935f266f69f994fb4470373f91f65e211b2d28b6c69670d"
   },
   {
    "path": "scripts/check-sheet.ts",

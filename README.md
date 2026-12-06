@@ -29,22 +29,27 @@
 声の側と制度の側を、それぞれ照らしやすい形に整えてから、3つの道でぶつけます。
 
 ```mermaid
-flowchart LR
-  subgraph V["声の側"]
-    direction TB
-    V0["声<br/>（相談・投稿・自由記述）"] --> V1["困りごと<br/>（1件の声から1〜3個。本人の言葉を写さない言い換え）"]
-    V1 --> V2["クラスタ<br/>（埋め込みで似た困りごとをまとめる）"]
-    V1 -. "HyDE" .-> VH["想像した制度の文<br/>（行政の言葉）"]
-  end
-  subgraph P["制度の側"]
-    direction TB
-    P0["原本<br/>（制度・計画・案内・規約）"] --> P1["制度の Wiki（多数の制度）<br/>文書の項目（少数の文書）"]
-    P1 -. "逆HyDE" .-> PH["想像した声<br/>（本人の言葉）"]
-  end
+flowchart TB
+  V0["声<br/>（相談・投稿・自由記述）"]
+  V1["困りごと<br/>（1件の声から1〜3個。本人の言葉を写さない言い換え）"]
+  V2["クラスタ<br/>（埋め込みで似た困りごとをまとめる）"]
+  VH["想像した制度の文<br/>（行政の言葉）"]
+  PH["想像した声<br/>（本人の言葉）"]
+  P1["制度の側<br/>制度の Wiki（多数の制度）／文書の項目（少数の文書）"]
+  V0 --> V1
+  V1 --> V2
+  V1 -. "HyDE で作る" .-> VH
+  PH -. "逆HyDE で、制度から作る" .- P1
   V1 == "① 直接：一件ずつ照らす" ==> P1
   VH -- "② HyDE：行政の言葉どうし" --> P1
   V1 -- "② 逆HyDE：本人の言葉どうし" --> PH
   V2 == "③ クラスタごとに照らす" ==> P1
+  classDef voice fill:#fff4d6,stroke:#b08a2e,color:#222
+  classDef policy fill:#dcecff,stroke:#3d6fa8,color:#222
+  classDef made fill:#ffffff,stroke:#888,stroke-dasharray:4 3,color:#222
+  class V0,V1,V2 voice
+  class P1 policy
+  class VH,PH made
 ```
 
 | 道 | 何と何をぶつけるか | 強み | 弱み | 手順書 |

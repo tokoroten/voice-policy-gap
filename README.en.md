@@ -31,22 +31,27 @@ It separates two kinds of gaps:
 Each side is first shaped into a form that is easy to compare, and then the two sides are brought together along three paths.
 
 ```mermaid
-flowchart LR
-  subgraph V["Voice side"]
-    direction TB
-    V0["Voices<br/>(consultations, posts, free-text answers)"] --> V1["Concerns<br/>(1–3 per voice, paraphrased — never the person's own words)"]
-    V1 --> V2["Clusters<br/>(similar concerns grouped by embeddings)"]
-    V1 -. "HyDE" .-> VH["Imagined policy text<br/>(administrative language)"]
-  end
-  subgraph P["Policy side"]
-    direction TB
-    P0["Sources<br/>(programs, plans, guides, rules)"] --> P1["Policy wiki (many programs)<br/>Document items (a few documents)"]
-    P1 -. "reverse HyDE" .-> PH["Imagined voices<br/>(people's own language)"]
-  end
+flowchart TB
+  V0["Voices<br/>(consultations, posts, free-text answers)"]
+  V1["Concerns<br/>(1–3 per voice, paraphrased — never the person's own words)"]
+  V2["Clusters<br/>(similar concerns grouped by embeddings)"]
+  VH["Imagined policy text<br/>(administrative language)"]
+  PH["Imagined voices<br/>(people's own language)"]
+  P1["Policy side<br/>policy wiki (many programs) / document items (a few documents)"]
+  V0 --> V1
+  V1 --> V2
+  V1 -. "made by HyDE" .-> VH
+  PH -. "made from policy by reverse HyDE" .- P1
   V1 == "1. Direct: one by one" ==> P1
   VH -- "2. HyDE: administrative ↔ administrative" --> P1
   V1 -- "2. Reverse HyDE: everyday ↔ everyday" --> PH
   V2 == "3. Cluster by cluster" ==> P1
+  classDef voice fill:#fff4d6,stroke:#b08a2e,color:#222
+  classDef policy fill:#dcecff,stroke:#3d6fa8,color:#222
+  classDef made fill:#ffffff,stroke:#888,stroke-dasharray:4 3,color:#222
+  class V0,V1,V2 voice
+  class P1 policy
+  class VH,PH made
 ```
 
 | Path | What is compared | Strength | Weakness | Playbook |
