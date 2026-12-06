@@ -35,16 +35,16 @@ flowchart TB
   V0["Voices<br/>(consultations, posts, free-text answers)"]
   V1["Concerns<br/>(1–3 per voice, paraphrased — never the person's own words)"]
   V2["Clusters<br/>(similar concerns grouped by embeddings)"]
-  VH["Imagined policy text<br/>(administrative language)"]
-  PH["Imagined voices<br/>(people's own language)"]
+  VH["Imagined policy text<br/>(HyDE: written from a concern; administrative language)"]
+  PH["Imagined voices<br/>(reverse HyDE: written from policy only, no voices used; everyday language)"]
   P1["Policy side<br/>policy wiki (many programs) / document items (a few documents)"]
   V0 --> V1
   V1 --> V2
-  V1 -. "made by HyDE" .-> VH
-  PH -. "made from policy by reverse HyDE" .- P1
+  V1 -. "HyDE" .-> VH
+  P1 -. "reverse HyDE" .-> PH
   V1 == "1. Direct: one by one" ==> P1
-  VH -- "2. HyDE: administrative ↔ administrative" --> P1
-  V1 -- "2. Reverse HyDE: everyday ↔ everyday" --> PH
+  VH -- "2. HyDE match: administrative ↔ administrative" --> P1
+  V1 -- "2. Reverse HyDE match: everyday ↔ everyday" --> PH
   V2 == "3. Cluster by cluster" ==> P1
   classDef voice fill:#fff4d6,stroke:#b08a2e,color:#222
   classDef policy fill:#dcecff,stroke:#3d6fa8,color:#222
