@@ -3,7 +3,7 @@
 // - list：記録の一覧
 // - diff：2つの記録のあいだで、足した・変えた・消したファイル（と、変えた行の数）
 // - restore：ある記録の時点のファイルに戻す（戻す前に、今の状態を save する）
-// 写さないもの：声（voice_*）、版の写し（policy_wiki_snapshots）、Wiki のベクトル（policy_wiki_vectors。wiki-embed.ts で作り直せる）、履歴の写しそのもの（history/versions。作業記録 history/journal は写す）、道具が作る一覧（views、.digest.md、.gaps.md）、配られた見本の Wiki（examples/policy-wiki-*。一式の MANIFEST.json にハッシュがある。現場の Wiki に写したら、写した先で記録される）
+// 写さないもの：声（voice_*）、版の写し（policy_wiki_snapshots）、Wiki のベクトル（policy_wiki_vectors。wiki-embed.ts で作り直せる）、履歴の写しそのもの（history/versions。作業記録 history/journal は写す）、道具が作る一覧（views、.digest.md、.gaps.md）、鍵のファイル（.env、.env.*。.env.example は写す）、配られた見本の Wiki（examples/policy-wiki-*。一式の MANIFEST.json にハッシュがある。現場の Wiki に写したら、写した先で記録される）
 // policy_processed/ の原本は変えない約束なので、一覧（ハッシュ）にだけ載せ、中身は最初に1回だけ写す
 // usage:
 //   npx tsx agent/tools/history.ts save "<何をしたか（短く）>"
@@ -21,7 +21,8 @@ const ROOT = dirname(AGENT_DIR);
 const INCLUDE_DIRS = ["agent", "src", "scripts", "prompts", "docs", "test", "config", "eval", "examples", "pipeline", "release"];
 const INCLUDE_TOP = /^[^/]+\.(json|md)$/;
 const SKIP_DIR = /^agent\/(voice_[^/]*|policy_wiki_snapshots|policy_wiki_vectors|history\/versions)(\/|$)|(^|\/)(node_modules|\.git)(\/|$)|^agent\/policy_wiki\/views(\/|$)|^examples\/policy-wiki-[^/]*(\/|$)|^package-lock\.json$/;
-const SKIP_FILE = /(^|\/)(\.digest\.md|\.gaps\.md)$/;
+// 鍵のファイル（.env、.env.local など）は写さない（履歴から鍵が漏れないように。.env.example は写す）
+const SKIP_FILE = /(^|\/)(\.digest\.md|\.gaps\.md|\.env|\.env\.(?!example$)[^/]+)$/;
 
 type Manifest = { id: string; createdAt: string; note: string; files: Record<string, string> };
 

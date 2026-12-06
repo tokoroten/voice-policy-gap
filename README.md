@@ -65,31 +65,47 @@ flowchart TB
 
 1. Node.js 22 以上を入れ、このフォルダで `npm ci` を回す（Windows の PowerShell では `npm` の代わりに `npm.cmd`）。入れ方が分からなければ、先に 3 を行う。エージェントが Node.js の有無を調べ、無ければ入れるところから、一つずつ聞きながら進めます
 2. `npm run env-check` で、LLM の環境の手がかりを集める
-3. エージェントで `agent/` を開き、「初回の環境確認をして」と頼む（`agent/guide/setup.md`。現場の設定 `agent/SITE.md` を一緒に埋めます）
-4. 照らす側を用意する
-   - 制度の Wiki：資料を `agent/policy_unprocessed/` に置いて取り込むか、見本（`examples/`）から始める（`agent/guide/procedures.md` 4.0）
-   - 少数の文書：`agent/bulk.config.example.json` を写して、文書と声の場の説明を書く（`agent/guide/bulk.md`）
-5. 声を `agent/voice_unprocessed/` に置き、「声を分析して」と頼む
+3. エージェントで**このフォルダ（`README.md` がある、いちばん上のフォルダ）**を開き、「初回の環境確認をして」と頼む。エージェントは、入口の `AGENTS.md` から手順書の本体 `agent/AGENTS.md` を読み、初回の環境確認（`agent/guide/setup.md`）を進めます。現場の設定 `agent/SITE.md` も一緒に埋めます
+4. 使い方に合わせて、照らす側と声を置き、「声を分析して」と頼む（下の表）
+
+| | 制度の Wiki と照らす | 少数の文書に、大量の声を照らす |
+|---|---|---|
+| 照らす側 | 資料を `agent/policy_unprocessed/` に置いて取り込む（`agent/policy_wiki/` ができる）か、見本（`examples/`）から始める（`agent/guide/procedures.md` 4.0） | 文書のファイルを `data/local/` の下に置く |
+| 声 | `agent/voice_unprocessed/` に置く | `data/local/` の下に置く（置くだけでは読まれない。設定に場所を書く） |
+| 設定 | 要らない（測定の設定は一番上の `vpg.candidate.config.json`） | `agent/bulk.config.example.json` を `agent/bulk.config.json` に写し、文書と声の場所、声の場の説明を書く（`agent/guide/bulk.md` 4.6.1） |
+| 結果 | 数字は `data/local/runs/`、利用者に渡すレポートは `agent/voice_result/` | 途中の結果は設定の `run`（`data/local/` の下）、レポートは `agent/voice_result/` |
 
 - 埋め込みは手元で計算します（bge-m3。初回に約 560MB のモデルを Hugging Face から取得します。声は外に送りません）
-- 制度の Wiki との照合は、開いたエージェントが道具の書き出した依頼に答えて進めるので、API の鍵は要りません。大量の声は、LLM の API で回します。呼び先は Anthropic（既定。Message Batches）、OpenAI（Batch API）、OpenAI 互換（Azure OpenAI、Google Gemini、OpenRouter、手元の LLM など）から選べます。どの鍵を使うかは、初回の対話でエージェントが確かめます（鍵の値は `.env` に書き、チャットには貼りません）。費用は、回す前に試しの実測から見積もります
+- 制度の Wiki との照合は、開いたエージェントが道具の書き出した依頼に答えて進めるので、API の鍵は要りません。大量の声は、LLM の API で回します。呼び先は Anthropic（既定。Message Batches）、OpenAI（Batch API）、OpenRouter、手元の LLM、OpenAI 互換（Azure OpenAI、Google Gemini など）から選べます。どの鍵を使うかは、初回の対話でエージェントが確かめます（鍵の値は `.env` に書き、チャットには貼りません）。費用は、回す前に試しの実測から見積もります
 
 ## フォルダ
 
-| フォルダ | 中身 |
+| 場所 | 中身 |
 |---|---|
+| `AGENTS.md`、`CLAUDE.md` | エージェントへの入口。手順書の本体 `agent/AGENTS.md` を読ませる |
+| `.agents/skills/`、`.claude/skills/` | skill（行政に向けたレポートづくり `vpg-report`）。中身は同じで、エージェントごとに読む場所が違う |
 | `agent/` | 手順書（`AGENTS.md` が毎回読む核、`guide/` が作業ごとの手順）、現場の設定（`SITE.md`）、道具（`tools/`）、Wiki と声の置き場 |
+| `data/local/` | 声と、声から作ったもの（途中の結果、測定の数字）。Git に入れない |
+| `vpg.candidate.config.json` | 測定の設定（既定。LLM の仕事は開いたエージェントが答える） |
+| `vpg.candidate-api.config.json` | 測定の設定（LLM の API で一括に回すとき） |
+| `vpg.config.json` | 試作の初めの設定（試験と、比べるときだけ使う） |
+| `config/` | 測定の設定から読む部品（逆HyDE で想像する人の一覧など） |
 | `src/`、`scripts/` | 測定の道具（検索、HyDE・逆HyDE、判定、集計、一致の度合い） |
 | `prompts/` | 測定の層の指示文（判定の基準 `fit_criteria.md` は、判定と正解づけで同じ文を使う） |
 | `docs/` | 設計（`design.md`、`wiki-design.md`）、研究の設計（`research-design.md`）、AI を現場に仕えさせる仕組みの検討（`kami.md`） |
 | `examples/` | 見本：試作で作った国の制度の Wiki（福祉・労働・医療・子育て・教育・法律の 73制度） |
 | `test/` | 試験（`npm test`） |
 
+`agent/` の中の名前：`policy_processed/` は取り込み済みの原本（Wiki の引用を照らす先）、`voice_processed/` は照合を終えた声の入力、`history/journal/` は人が読む作業記録、`history/versions/` は戻すための履歴の写し、`policy_wiki_snapshots/` は測定に使った Wiki の版です。
+
 ## 声の扱い
 
 - 声と、声から作ったもの（要約、埋め込み、判定の結果）は、このリポジトリに入れません（`.gitignore` で外しています）
+- 制度の原本（`agent/policy_unprocessed/`、`agent/policy_processed/`）、履歴の写し（`agent/history/versions/`）、現場の設定（`agent/bulk.config.json`）も、既定で Git から外しています。原本は利用条件を確かめ、公開してよいものだけを追跡してください
+- 作業記録（`agent/history/journal/`）は引き継ぎのために追跡します。現場の事情を書くので、公開するリポジトリでは外してください
 - 声が通る LLM は、現場が認めた環境（入力を学習に使わない契約のエンタープライズの環境か、手元の LLM）だけにします（`agent/AGENTS.md` 規則 9、`docs/research-design.md` 8章）
 - 報告に声の原文を引きません。言い換えた文だけを使います
+- このフォルダを丸ごと ZIP にして渡すと、`.gitignore` は効きません。声や結果が入ったフォルダを渡すときは、`data/local/` と `agent/voice_*/` などを外してください
 
 ## 方法の出どころ
 
