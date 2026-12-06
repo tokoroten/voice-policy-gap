@@ -63,7 +63,7 @@ flowchart TB
 
 ## はじめに
 
-1. Node.js 22 以上を入れ、このフォルダで `npm ci` を回す（Windows の PowerShell では `npm` の代わりに `npm.cmd`）
+1. Node.js 22 以上を入れ、このフォルダで `npm ci` を回す（Windows の PowerShell では `npm` の代わりに `npm.cmd`）。入れ方が分からなければ、先に 3 を行う。エージェントが Node.js の有無を調べ、無ければ入れるところから、一つずつ聞きながら進めます
 2. `npm run env-check` で、LLM の環境の手がかりを集める
 3. エージェントで `agent/` を開き、「初回の環境確認をして」と頼む（`agent/guide/setup.md`。現場の設定 `agent/SITE.md` を一緒に埋めます）
 4. 照らす側を用意する

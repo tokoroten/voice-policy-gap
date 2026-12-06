@@ -2,15 +2,15 @@
  "name": "voice-policy-gap",
  "version": "0.2.0",
  "build": "voice-policy-gap-0.2.0-20261207",
- "createdAt": "2026-12-06T20:03:59.096Z",
+ "createdAt": "2026-12-06T20:15:37.035Z",
  "node": "v22.15.0",
  "example": {
   "dir": "examples/policy-wiki-national",
   "excludedSources": 21
  },
  "files": 373,
- "bytes": 4496931,
- "contentSha256": "c245b62e43910ad9",
+ "bytes": 4500829,
+ "contentSha256": "4c5d8f300cea93ec",
  "scanWarnings": [],
  "list": [
   {
@@ -40,8 +40,8 @@
   },
   {
    "path": "agent/AGENTS.md",
-   "bytes": 17256,
-   "sha256": "35f8b337ed9c699b3eec306f380f9cdc792f7f6d550804f36bfa964fb3029424"
+   "bytes": 17693,
+   "sha256": "79c4736e59eeb53bdd990f4d8ec2ecbf7aee5af916cabe66b9a51b454cdfcd91"
   },
   {
    "path": "agent/bulk.config.example.json",
@@ -80,8 +80,8 @@
   },
   {
    "path": "agent/guide/setup.md",
-   "bytes": 16149,
-   "sha256": "05eaedc8247596e04d767990d5e89fdf5771d02971228f7d7c805c9fc836e1ee"
+   "bytes": 19250,
+   "sha256": "10b75bc41712bf3f8682804c70c56ab157ace549a35e8937dc30b66e40b53078"
   },
   {
    "path": "agent/guide/tools.md",
@@ -1635,13 +1635,13 @@
   },
   {
    "path": "README.en.md",
-   "bytes": 8924,
-   "sha256": "7f2f603c89cd8902009cd900ea82db47619a6bc3e7bf0ad43866a7f59d70678a"
+   "bytes": 9095,
+   "sha256": "d53eb112630ea628919aa2b7a0fc7ad21cf1e7fd02c06f8292b4a889b01010d5"
   },
   {
    "path": "README.md",
-   "bytes": 9091,
-   "sha256": "2c0ab5846a40b1d84d27e39e34824c040c5626b0e52e089d6ff07ddef71d6f2e"
+   "bytes": 9280,
+   "sha256": "202a013001de90dff59255c18a401caf530c0f605326cc95bf4a6de307b97ffb"
   },
   {
    "path": "scripts/check-sheet.ts",

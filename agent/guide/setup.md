@@ -10,8 +10,37 @@
 - `date` で今日の日付を確かめる（モデルは日付を取り違えることがある。guide/knowhow.md 6.5 の 3）
 - 作業のフォルダが `agent/` か、リポジトリの一番上かを確かめる。道具はどちらからでも同じ場所を読み書きする
 
-## 2. 道具が動くか
-- `node --version`（Node.js 22 以上）。無ければ、利用者に入れてよいかを聞く（勝手に入れない）
+## 2. 道具が動くか（無ければ、環境を作るところから始める）
+道具は Node.js で動く。Node.js が無い PC でも、ここから順に進めれば動くようにできる。
+
+### 2.1 Node.js があるか
+- OS を確かめる（Windows なら PowerShell で `[Environment]::OSVersion`、macOS・Linux なら `uname -sm`）
+- `node --version` と `npm --version`（Windows の PowerShell では `npm.cmd --version`）を回す
+  - **22 以上**なら 2.3 へ
+  - 「見つからない」か、22 より古いなら 2.2 へ
+  - Windows で見つからないときは、`C:Program Files
+odejs
+ode.exe` があるかも見る。入れた直後で、エージェントの端末が古い PATH のままのことがある（そのときは 2.2 の「入れた後」へ）
+
+### 2.2 Node.js を入れる（無いか、古いとき）
+**勝手に入れない。** 利用者に、結果と次のことを伝えて聞く。
+- Node.js が無い（または版が古い）ので、道具が動かないこと。入れるのは Node.js の公式の配布物（LTS。22 以上）で、声は送らないこと
+- この PC に、ソフトを入れてよいか。組織の PC なら、入れてよいかの決まり（情報システムの部門の許可）があるか
+- どの方法で入れるか（下の表から、OS に合うものを勧める）
+
+| OS | 勧める方法 | 管理者の権限が無いとき |
+|---|---|---|
+| Windows | `winget install OpenJS.NodeJS.LTS`（winget が無ければ、nodejs.org の LTS のインストーラ `.msi`） | nodejs.org の zip 版を、利用者のフォルダに展開し、そのフォルダを利用者の PATH に足す |
+| macOS | Homebrew があれば `brew install node`。無ければ nodejs.org の LTS のインストーラ `.pkg` | nvm（利用者のフォルダに入る）で `nvm install --lts` |
+| Linux | nvm で `nvm install --lts`（配布元のパッケージは版が古いことが多い。入れたら版を確かめる） | 同左（nvm は管理者の権限が要らない） |
+
+- 利用者が「はい」と言ってから回す。管理者の権限の確認の画面（Windows の UAC、macOS・Linux の sudo のパスワード）は、**利用者が操作する**。エージェントはパスワードを入力しない
+- 取得するのは公式の置き場（nodejs.org、winget、Homebrew、nvm の公式のリポジトリ）からだけにする。ほかのサイトの配布物は使わない
+- 組織の PC で外に出られない、またはプロキシが要るときは、無理に進めない。利用者に、情報システムの部門に聞いてもらう（npm のプロキシの設定も、聞いてから行う）
+- **入れた後**：エージェントの端末は、入れる前の PATH のままのことがある。`node --version` がまだ見つからなければ、利用者に端末（またはエージェント）を開き直してもらう。開き直せないときは、入れた場所のフルパスで `node --version` を回して確かめる
+- 2.1 をやり直し、22 以上になったら 2.3 へ。入れた方法と版を、作業記録と `SITE.md` の「環境」に書く
+
+### 2.3 道具の部品と、動くかの確かめ
 - `node_modules/` が無ければ、リポジトリの一番上で `npm ci` を回してよいかを利用者に聞く（npm の公開の置き場から、このフォルダの中に道具の部品を入れる。声は送らない）。そのあと `npx tsx --version`
 - `npx tsx agent/tools/wiki-check.ts --quiet` が動き、エラー 0 になるか（Wiki が空でも動く。空なら、照合の前に guide/procedures.md 4.0 で初版を作る）
 - **埋め込みのモデル**：初めて埋め込みを計算するとき（`wiki:embed`、`vpg index`、`analyze` など）、設定の `embedding.model`（今は Xenova/bge-m3、約 560MB）を Hugging Face から取得し、手元に置く（`node_modules/@huggingface/transformers/.cache/`）。**取得の前に、利用者に聞く**（外への接続。モデルの重みを受け取るだけで、声も Wiki も送らない）。組織の PC で外に出られないときは、取得したモデルのフォルダを別の PC から写す

@@ -65,7 +65,7 @@ flowchart TB
 
 ## Getting started
 
-1. Install Node.js 22+, then run `npm ci` in this folder (on Windows PowerShell, use `npm.cmd`).
+1. Install Node.js 22+, then run `npm ci` in this folder (on Windows PowerShell, use `npm.cmd`). If you are not sure how to install it, do step 3 first: the agent checks whether Node.js is present and, if not, walks you through installing it, asking before each step.
 2. Run `npm run env-check` to collect hints about your LLM environment.
 3. Open `agent/` with your coding agent and ask it to run the first-time environment check (`agent/guide/setup.md`). It will fill in the site settings in `agent/SITE.md` with you.
 4. Prepare what to compare against:
