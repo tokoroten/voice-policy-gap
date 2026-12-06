@@ -69,7 +69,8 @@
   - 相談員の確認（11・12）の段取り
 - 結果の置き場所
   - 測定の層：`../../data/local/runs/<実行の名前>/`（results.json、summary.json、run.json）。集計の道具の出力は `../../data/local/funnel/`。**どちらも声から作ったものなので、data/local の外に出さない**
-  - `voice_result/`：利用者に渡すもの（`vpg report` の HTML、または集計だけの HTML `--aggregate-only`）と、発見の層の結果（下の 5）
+  - `voice_result/`：利用者に渡すもの（`vpg report` の HTML、または集計だけの HTML `--aggregate-only`）。report-check で確かめた完成版だけを置く
+  - 発見の層の結果（下の 5）は、声ごとの事情や判定の理由を含むので、`../../data/local/discovery/` に置く（利用者に渡すのは、そこからまとめたものだけ）
   - 声のファイル：測定を終えたら、エージェントが `voice_processed/` に移す（移したことを利用者への報告に書く。利用者が置いたままにしたいと言えば移さない）。移したあとで funnel などを回すときは `--voices <移した先>` を付ける（run.json には、測ったときの場所が残っている）
 
 道具が付ける区分（測定の層。`../../src/judge.ts` の categorize が、候補ごとの判定から規則で決める。エージェントは区分を決めない：規則 2）：
@@ -103,7 +104,7 @@
    - `reason`：根拠（どのページのどの単位・要件と比べたか）
    - `read`：読んだページの一覧
    - `layer`：`"discovery"`
-5. `voice_result/<声の id>.json` に書く。**発見の層の結果には区分を付けない**（区分は測定の層の道具だけが決める。上の表）。測定の層を終えていれば、声のファイルを `voice_processed/` に移す
+5. `../../data/local/discovery/<声の id>.json` に書く。**発見の層の結果には区分を付けない**（区分は測定の層の道具だけが決める。上の表）。測定の層を終えていれば、声のファイルを `voice_processed/` に移す
 
 ### 4.3 点検（lint）
 定期的に、または取り込みのあとに：

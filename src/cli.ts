@@ -25,6 +25,7 @@ import type { HydeDoc } from "./hyde.ts";
 import type { ProgramChunk, Sensitivity, VoiceResult, VoiceUnit } from "./types.ts";
 import { AgentPending, log, readJson, writeJson } from "./util.ts";
 import { DEFAULT_QUEUE, queueStatus } from "./agentQueue.ts";
+import { assertPrivateOut } from "./privateOut.ts";
 
 const USAGE = `使い方:
   vpg index   --programs <ファイルかフォルダ> --out <索引のフォルダ>
@@ -151,6 +152,7 @@ async function main() {
     const ix = loadIndex(indexDir);
     const { html, summary } = renderReport(readJson<VoiceResult[]>(join(dir, "results.json")), ix, run, { aggregateOnly: !!a["aggregate-only"], banner: a.banner });
     const out = a.out ?? join(dir, "report.html");
+    assertPrivateOut(out, "--out（レポートの置き場所）", "--out agent/voice_result/report-<名前>.html", ["data/local", "agent/voice_result"]);
     mkdirSync(dirname(resolve(out)), { recursive: true });
     writeFileSync(out, html, "utf-8");
     log(`レポートを書き出しました: ${out}（結果 ${summary.total}件、要件の壁 ${summary.requirementWalls.length}制度${run?.voices && !run.voices.publishable ? "。公開できないデータから作ったので、配布しないでください" : ""}）`);
@@ -231,6 +233,7 @@ async function main() {
       });
       if (a.limit) set.voices = set.voices.slice(0, Number(a.limit));
       const out = need("out");
+      assertPrivateOut(out, "--out（測定の結果の置き場所）", "--out data/local/runs/<名前>");
       if (existsSync(join(out, "results.json"))) log(`上書きします: ${out}`);
       const results: VoiceResult[] = await analyze(set, ix, config, llm, embedder, { searchOnly: a["search-only"], split: a.split ? true : a["no-split"] ? false : undefined, units: a.units ? readJson<VoiceUnit[]>(a.units) : undefined, hyde: a.hyde ? readJson<Record<string, HydeDoc[] | null>>(a.hyde) : undefined });
       const summary = summarize(results, ix, config.search.judgeTopK);

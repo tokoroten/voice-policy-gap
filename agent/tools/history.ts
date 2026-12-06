@@ -18,9 +18,10 @@ import { AGENT_DIR } from "./wiki.ts";
 const HIST = join(AGENT_DIR, "history", "versions");
 /** 記録の対象：リポジトリの一番上から見たパス。agent/ のほか、測定の道具・プロンプト・文書・試験・設定（納品する手法一式）。data/（声や手元のデータ）は入れない */
 const ROOT = dirname(AGENT_DIR);
-const INCLUDE_DIRS = ["agent", "src", "scripts", "prompts", "docs", "test", "config", "eval", "examples", "pipeline", "release"];
+const INCLUDE_DIRS = [".agents", "agent", "src", "scripts", "prompts", "docs", "test", "config", "eval", "examples", "pipeline", "release"];
 const INCLUDE_TOP = /^[^/]+\.(json|md)$/;
-const SKIP_DIR = /^agent\/(voice_[^/]*|policy_wiki_snapshots|policy_wiki_vectors|history\/versions)(\/|$)|(^|\/)(node_modules|\.git)(\/|$)|^agent\/policy_wiki\/views(\/|$)|^examples\/policy-wiki-[^/]*(\/|$)|^package-lock\.json$/;
+// 声と、声から作ったものは写さない：voice_*、agent/data（道具を agent/ から回したときにできる）、どの階層の data/local も
+const SKIP_DIR = /^agent\/(voice_[^/]*|data|policy_wiki_snapshots|policy_wiki_vectors|history\/versions)(\/|$)|(^|\/)data\/local(\/|$)|(^|\/)(node_modules|\.git)(\/|$)|^agent\/policy_wiki\/views(\/|$)|^examples\/policy-wiki-[^/]*(\/|$)|^package-lock\.json$/;
 // 鍵のファイル（.env、.env.local など）は写さない（履歴から鍵が漏れないように。.env.example は写す）
 const SKIP_FILE = /(^|\/)(\.digest\.md|\.gaps\.md|\.env|\.env\.(?!example$)[^/]+)$/;
 
@@ -42,7 +43,7 @@ function walk(dir: string, out: string[] = []): string[] {
 const current = () => {
   const files = [
     ...INCLUDE_DIRS.filter((d) => existsSync(join(ROOT, d))).flatMap((d) => walk(join(ROOT, d))),
-    ...readdirSync(ROOT).filter((f) => INCLUDE_TOP.test(f) && !SKIP_DIR.test(f) && statSync(join(ROOT, f)).isFile()),
+    ...readdirSync(ROOT).filter((f) => INCLUDE_TOP.test(f) && !SKIP_DIR.test(f) && !SKIP_FILE.test(f) && statSync(join(ROOT, f)).isFile()),
   ];
   return Object.fromEntries(files.sort().map((r) => [r, sha(join(ROOT, r))]));
 };

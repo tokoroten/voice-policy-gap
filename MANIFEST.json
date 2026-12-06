@@ -2,15 +2,15 @@
  "name": "voice-policy-gap",
  "version": "0.2.0",
  "build": "voice-policy-gap-0.2.0-20261207",
- "createdAt": "2026-12-06T21:33:46.093Z",
+ "createdAt": "2026-12-06T21:48:18.071Z",
  "node": "v22.15.0",
  "example": {
   "dir": "examples/policy-wiki-national",
   "excludedSources": 21
  },
- "files": 377,
- "bytes": 4549190,
- "contentSha256": "d34ff721ac811058",
+ "files": 376,
+ "bytes": 4517476,
+ "contentSha256": "4485407e78354b28",
  "scanWarnings": [],
  "list": [
   {
@@ -35,33 +35,18 @@
   },
   {
    "path": ".gitignore",
-   "bytes": 1422,
-   "sha256": "85169d0f5ecd7abc631a7cc9582a99b0cc2345ece3c5670076f14f30138b6b6d"
-  },
-  {
-   "path": "agent/.agents/skills/vpg-report/SKILL.md",
-   "bytes": 19427,
-   "sha256": "fddfd78599f0ac780e7d5f3ced4424ea9460e63c32b55723d544babef18a5d14"
-  },
-  {
-   "path": "agent/.claude/skills/vpg-report/SKILL.md",
-   "bytes": 19427,
-   "sha256": "fddfd78599f0ac780e7d5f3ced4424ea9460e63c32b55723d544babef18a5d14"
+   "bytes": 1746,
+   "sha256": "bae4c899b9ae869e304ed57cd8340cad5e29621ef29386bd36214c2531fa2656"
   },
   {
    "path": "agent/AGENTS.md",
-   "bytes": 18210,
-   "sha256": "fdebf774bf6c6f8e8274ec7c3175e58a44e90f57a6caba1b65ac656dda5b6b70"
+   "bytes": 18384,
+   "sha256": "c6d58113fafd28214d9748511744ee64e5f2f84181f7ad6d9adc366c7ee28bb7"
   },
   {
    "path": "agent/bulk.config.example.json",
    "bytes": 5253,
    "sha256": "a0674ccb5aa3c8d69b5397c7ffa7005de20a7f2e500172274e1da496235acb57"
-  },
-  {
-   "path": "agent/CLAUDE.md",
-   "bytes": 11,
-   "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
   },
   {
    "path": "agent/eval/.gitkeep",
@@ -70,8 +55,8 @@
   },
   {
    "path": "agent/guide/bulk.md",
-   "bytes": 26156,
-   "sha256": "49fb5b4800b37c398e8112c4f8af187dd260ae17bc066526e1599c54dc2d274b"
+   "bytes": 26319,
+   "sha256": "460a543332980823137ed118bfc1ec13c14dab21536b4e394c7057808d7b7ee2"
   },
   {
    "path": "agent/guide/history.md",
@@ -80,13 +65,13 @@
   },
   {
    "path": "agent/guide/knowhow.md",
-   "bytes": 21235,
-   "sha256": "9e777d71f9213c295d434ddaceea6352d1fd303c18eaf665ebd2cfdc1c3357e4"
+   "bytes": 21323,
+   "sha256": "c469415385adf3a4a2bf391b782b0bfb9eb1b8303ee8cb35e5b5ac1dd4d03f40"
   },
   {
    "path": "agent/guide/procedures.md",
-   "bytes": 19762,
-   "sha256": "ed6515be0b7b634f8b9778f94309cc0de9cc56d1dfdef506e8b513e83d03f71e"
+   "bytes": 19998,
+   "sha256": "e3d9dc015c6bf6a57356199553253037939131037a1e3f84b48df3f408740874"
   },
   {
    "path": "agent/guide/setup.md",
@@ -95,8 +80,8 @@
   },
   {
    "path": "agent/guide/tools.md",
-   "bytes": 30195,
-   "sha256": "1fd54bab7f56ecd787bf192b03695cedadf4b76eea36858dcd9c6db82b880b32"
+   "bytes": 30291,
+   "sha256": "d51fc8b0e928dda4f338599b65b7e5ff7b3173e2a84f241f67af07567fadd1bd"
   },
   {
    "path": "agent/guide/wiki-format.md",
@@ -190,13 +175,13 @@
   },
   {
    "path": "agent/tools/bulk-funnel.ts",
-   "bytes": 69803,
-   "sha256": "637c6e93fec76978c40974d708018139b63b0a805bb90d532ae73a54b83789f2"
+   "bytes": 69787,
+   "sha256": "30959baf83e62459a6394f0cf1941c49ee082bf5f8edc591f36899e21244064a"
   },
   {
    "path": "agent/tools/bulk-lib.ts",
-   "bytes": 10399,
-   "sha256": "38347237948925eea38b08a4674bd4b4e565121e63c2572a0b321704e21d7624"
+   "bytes": 10951,
+   "sha256": "92acaac5122359f765d7f715ec0c89964a4f98fb340b0aba22e9139b3885cda7"
   },
   {
    "path": "agent/tools/bulk-prompts.ts",
@@ -210,8 +195,8 @@
   },
   {
    "path": "agent/tools/bulk.ts",
-   "bytes": 32024,
-   "sha256": "9a2ed170e54dad17de66bac4ee3c9ed50a0f40868bc2566e6041cdf66a66e236"
+   "bytes": 32090,
+   "sha256": "7ec8c00e685f788ae8215f825342bb09357b8685ddadf949a6c880264bc87800"
   },
   {
    "path": "agent/tools/export-raw.ts",
@@ -220,8 +205,8 @@
   },
   {
    "path": "agent/tools/history.ts",
-   "bytes": 9005,
-   "sha256": "22da7754414ef6c500d94b570d950e0390d68ed6be8e013c17d92f93259bcaa5"
+   "bytes": 9231,
+   "sha256": "d12be075f7cf15eb047c85f6d33f3c68539c6183b5ad8eb715254c73f91b41fd"
   },
   {
    "path": "agent/tools/source-license.ts",
@@ -290,8 +275,8 @@
   },
   {
    "path": "agent/tools/wiki.ts",
-   "bytes": 4740,
-   "sha256": "10ae781214f04441a27131330117ad3e7ae2b7da114621908ad350e5a0975daf"
+   "bytes": 4747,
+   "sha256": "b13f4bfa8c33bd05899b403d9f959c1ccbe61df817b350c486f102b7fa31b021"
   },
   {
    "path": "agent/voice_processed/.gitkeep",
@@ -310,8 +295,8 @@
   },
   {
    "path": "AGENTS.md",
-   "bytes": 1746,
-   "sha256": "b6bbaa06a69c455a27de56e983d60c56b261c727d0f6ca57d9986f13cd4ebd2c"
+   "bytes": 1983,
+   "sha256": "8515247ca978497cd9a2d9cfcf89031c96980db0aa6ab0e6cdd7084d94d622af"
   },
   {
    "path": "CLAUDE.md",
@@ -1655,13 +1640,13 @@
   },
   {
    "path": "README.en.md",
-   "bytes": 11683,
-   "sha256": "18e652e0bad354a46e2e3dbec359dcd45ff250310739c5054f990c4fd34f32e7"
+   "bytes": 12370,
+   "sha256": "6ef3a972a2e3bc9c49c219a1275438a2219775661c35558d3d4979212dd973af"
   },
   {
    "path": "README.md",
-   "bytes": 12022,
-   "sha256": "1d73c5113c6d80573b334280313b9174a251d17afe6ef9c83b306120769da9bf"
+   "bytes": 12849,
+   "sha256": "1155809f7a9bf8e046476bd5ed64809b30614624f3d2adc55839e572dfc17aeb"
   },
   {
    "path": "scripts/check-sheet.ts",
@@ -1760,8 +1745,8 @@
   },
   {
    "path": "src/cli.ts",
-   "bytes": 19107,
-   "sha256": "7d40f8b1f64918fa93b9840a9e04438d29b7dad46d8318be42643b170ac7b889"
+   "bytes": 19423,
+   "sha256": "dae786fbec5f3b2a610e0f624227f0443daf0744c56e3be0d08477671b9c1031"
   },
   {
    "path": "src/config.ts",
@@ -1807,6 +1792,11 @@
    "path": "src/pricing.ts",
    "bytes": 2040,
    "sha256": "90f8973efe48954e23f715f5308b610a2138da84cd4ad004d3e098cd56ea7868"
+  },
+  {
+   "path": "src/privateOut.ts",
+   "bytes": 1867,
+   "sha256": "9cf22d45692b7d611c3312403b04d0807543085cbedbd24f7b4e9edf5781bb44"
   },
   {
    "path": "src/programIndex.ts",
@@ -1867,6 +1857,11 @@
    "path": "test/llm-provider.test.ts",
    "bytes": 3417,
    "sha256": "389728d3f3a5fd7d392ec46959b05d22a574add5c38d365ce06ec395844bc32e"
+  },
+  {
+   "path": "test/privateOut.test.ts",
+   "bytes": 1301,
+   "sha256": "95f950c0faa5514d1bc61ab0c036979037ad4cc931b4932ae80420a98237aca9"
   },
   {
    "path": "test/report.test.ts",

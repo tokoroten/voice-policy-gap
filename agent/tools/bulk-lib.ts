@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { LlmSetting } from "./bulk-batch.ts";
+import { assertPrivateOut, REPO_ROOT } from "../../src/privateOut.ts";
 
 // ---------- 設定 ----------
 /** 抽出のときに、声ごとに付ける印。bool は 0/1、text は短い言い換え（無ければ null） */
@@ -76,8 +77,9 @@ export type BulkConfig = {
 
 export type Ctx = { cfg: BulkConfig; cfgFile: string; base: string; run: string; seed: number };
 
-export function loadConfig(file = "bulk.config.json"): Ctx {
-  const cfgFile = resolve(file);
+/** 設定ファイルを読む。省けば agent/bulk.config.json（README の案内の場所）、無ければ一番上の bulk.config.json */
+export function loadConfig(file?: string): Ctx {
+  const cfgFile = file ? resolve(file) : [join(REPO_ROOT, "agent", "bulk.config.json"), join(REPO_ROOT, "bulk.config.json")].find((f) => existsSync(f)) ?? join(REPO_ROOT, "agent", "bulk.config.json");
   if (!existsSync(cfgFile)) throw new Error(`設定ファイルがありません: ${cfgFile}（agent/bulk.config.example.json を写して書く）`);
   const cfg = JSON.parse(readFileSync(cfgFile, "utf8").replace(/^﻿/, "")) as BulkConfig;
   const base = dirname(cfgFile);
@@ -89,7 +91,9 @@ export function loadConfig(file = "bulk.config.json"): Ctx {
     keys.add(d.key);
   }
   for (const f of cfg.extract.flags ?? []) if (!/^[a-z][a-z0-9_]*$/.test(f.key) || ["sid", "skip", "units"].includes(f.key)) throw new Error(`旗の key が使えません: ${f.key}`);
-  return { cfg, cfgFile, base, run: abs(base, cfg.run), seed: cfg.seed ?? 20261202 };
+  const run = abs(base, cfg.run);
+  assertPrivateOut(run, "設定の run（途中の結果の置き場所）", `設定ファイルが agent/ にあるなら "run": "../data/local/bulk/${cfg.name}"`);
+  return { cfg, cfgFile, base, run, seed: cfg.seed ?? 20261202 };
 }
 export const abs = (base: string, p: string) => (isAbsolute(p) ? p : resolve(base, p));
 export const docShort = (d: Doc) => d.short ?? d.name;

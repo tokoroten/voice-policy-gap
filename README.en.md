@@ -75,7 +75,7 @@ flowchart TB
 | Policy side | Put source documents in `agent/policy_unprocessed/` and ingest them (this builds `agent/policy_wiki/`), or start from the example in `examples/` (`agent/guide/procedures.md` 4.0) | Put the document files under `data/local/` |
 | Voices | Put them in `agent/voice_unprocessed/` | Put them under `data/local/` (they are not picked up automatically; give their path in the settings) |
 | Settings | None needed (measurement settings: `vpg.candidate.config.json` at the top) | Copy `agent/bulk.config.example.json` to `agent/bulk.config.json` and give the paths of the documents and voices, and a description of where the voices come from (`agent/guide/bulk.md` 4.6.1) |
-| Results | Numbers in `data/local/runs/`; the report for users in `agent/voice_result/` | Intermediate results in the settings' `run` folder (under `data/local/`); the report in `agent/voice_result/` |
+| Results | Numbers in `data/local/runs/`. Put only checked, final reports in `agent/voice_result/` | Intermediate results and report drafts in the settings' `run` folder (the tools stop unless it is under `data/local/`). Put the checked final report in `agent/voice_result/` |
 
 - Embeddings are computed locally (bge-m3; about 560 MB is downloaded from Hugging Face on first use). Voices are never sent to an embedding service.
 - Matching against a policy wiki needs no API key: the agent you opened answers the requests the tools write out. Large volumes of voices run through an LLM API: Anthropic (default, Message Batches), OpenAI (Batch API), OpenRouter, a local LLM, or another OpenAI-compatible endpoint (Azure OpenAI, Google Gemini, ...). In the first session the agent checks with you which API keys you have and which provider to use (keys go in `.env`, never into the chat). Estimate the cost from a small trial before running everything.
@@ -87,7 +87,10 @@ flowchart TB
 | `AGENTS.md`, `CLAUDE.md` | Entry points for coding agents; they point to the playbook `agent/AGENTS.md` |
 | `.agents/skills/`, `.claude/skills/` | Skill for writing reports for government (`vpg-report`). Same content; each agent looks in a different place |
 | `agent/` | The playbook (`AGENTS.md` is read every time; `guide/` has task-specific procedures), site settings (`SITE.md`), tools (`tools/`), and folders for the wiki and voices |
-| `data/local/` | Voices and anything derived from them (intermediate results, measurements). Never committed |
+| `data/local/` | Voices and anything derived from them (intermediate results, measurements, discovery results). Never committed. Inside the repository, the tools write voice-derived output only here |
+| `data/work/` | Search indexes and caches built from policy documents (no voices; rebuildable, so not committed) |
+| `data/external/` | External data with terms of use (e.g. public consultation datasets), used locally only |
+| `MANIFEST.json` | List of distributed files with hashes (to check that a copy is complete) |
 | `vpg.candidate.config.json` | Measurement settings (default; the agent you opened answers the LLM requests) |
 | `vpg.candidate-api.config.json` | Measurement settings for running the LLM steps through an API |
 | `vpg.config.json` | The prototype's first settings (only for tests and comparisons) |
@@ -104,10 +107,10 @@ Names inside `agent/`: `policy_processed/` holds ingested source documents (what
 
 - Voices and anything derived from them (summaries, embeddings, judgments) are never committed (see `.gitignore`).
 - Source documents (`agent/policy_unprocessed/`, `agent/policy_processed/`), the file history (`agent/history/versions/`) and site settings (`agent/bulk.config.json`) are also left out of Git by default. Check each source's terms of use and track only those you may publish.
-- The work log (`agent/history/journal/`) is tracked so the next person can pick up the work. It describes the site, so leave it out of any public repository.
+- The work log (`agent/history/journal/`) and site settings (`agent/SITE.md`) are tracked so the next person can pick up the work. They describe the site, so leave them out of any public repository (`.gitignore` has commented-out lines for this).
 - Voices may only pass through LLM environments the site has approved: enterprise contracts that do not train on inputs, or local models (`agent/AGENTS.md` rule 9, `docs/research-design.md` chapter 8).
-- Reports never quote voices verbatim; only paraphrases are used.
-- `.gitignore` does not apply when you zip the whole folder. Before handing over a folder that has voices or results in it, remove `data/local/`, `agent/voice_*/` and the like.
+- Reports carry only topic summaries drawn from several voices, with counts. Neither verbatim voices nor one-by-one paraphrases appear in them.
+- `.gitignore` does not apply when you zip the whole folder. To pass the toolkit on to another site, hand over the original distribution (the ZIP or the release in the repository), not the folder you work in.
 
 ## Acknowledgements
 

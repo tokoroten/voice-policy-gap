@@ -31,7 +31,7 @@
 | 11 | `npm run kappa -- <A の表> <B の表>` | 相談員2人の一致（κ）。0.6 未満の項目は基準を話し合って直す | なし |
 | 12 | `npm run estimate -- <記入した表>` | 相談員の答えを基準にした割合と区間（層別の推定）：判定の適合率、正解の適合率、D の確からしさ | なし |
 | 13 | `npm run vpg -- report --run data/local/runs/<名前>-r1 --out agent/voice_result/report-<名前>.html [--banner "試運転：…"]` → `npm run report-check -- data/local/runs/<名前>-r1 --html agent/voice_result/report-<名前>.html` | 利用者に渡すレポート。見本から始めて未検証のページが残っている、正解が③の前、などのときは `--banner` でページの上に注意を出す（例 `--banner "試運転：見本の Wiki の未検証のページ 38、正解は相談員の確認の前"`）。配るなら `--aggregate-only` で集計だけのページも作る（困りごとごとの行を入れない。確かめるときは report-check にも `--aggregate-only`）。report-check は、声の原文が入っていないかと、区分の件数が summary.json と同じかを確かめる | なし |
-| 13b | （skill vpg-report）`npm run report-data -- --funnel data/local/funnel/funnel-<名前>-k3.json --d-clusters data/local/funnel/d-clusters-<名前>.json --out data/local/report/<名前>` → レポートを書く | 行政に向けたレポート：困りごとを、初めて届いた層（単純マッチ・ベクトルマッチ・言い換えマッチ・エージェントマッチ・抜け落ち）に分け、層ごとの制度と主題、抜け落ちのクラスタ、要件の壁、政策の案、イラスト（`agent/.agents/skills/vpg-report/SKILL.md`） | レポートとイラストの依頼文を書く |
+| 13b | （skill vpg-report）`npm run report-data -- --funnel data/local/funnel/funnel-<名前>-k3.json --d-clusters data/local/funnel/d-clusters-<名前>.json --out data/local/report/<名前>` → レポートを書く | 行政に向けたレポート：困りごとを、初めて届いた層（単純マッチ・ベクトルマッチ・言い換えマッチ・エージェントマッチ・抜け落ち）に分け、層ごとの制度と主題、抜け落ちのクラスタ、要件の壁、政策の案、イラスト（`.agents/skills/vpg-report/SKILL.md`） | レポートとイラストの依頼文を書く |
 | 14 | `npm run build-release -- [--zip] [--force]` | （開発用のリポジトリだけ。この配布物には入っていない）配布物を組み立てる（`release/release.config.json` に従う）。本体は手順書・スクリプト・空のフォルダ（.gitkeep）・SITE.md などのひな形。試作の Wiki は `examples/` に見本として入れる（原本は「再配布可」だけ、ほかは URL の一覧）。声・声から作ったもの・開発中の記録は入れない。鍵・声の id・この PC の場所が紛れ込んでいたら止まる。組み立てたもので型の検査と試験を回し、MANIFEST.json（ファイルとハッシュ）を残す | なし |
 
 #### 5.0.1 エージェントへの依頼に答える
@@ -55,7 +55,7 @@
 - `scripts/` のうち、この表に無いもの（hubness-eval、condition-probe、retrieval-ablation、judge-stability、split-stability など）は、試作の実験に使ったもの。手法の付録の材料として残すが、本番の流れでは使わない（配布物には入っていない）
 
 ### 道具の一覧（Wiki と記録）
-道具は Node.js で動く。`agent/` を開いたときは `npx tsx tools/...`、リポジトリの一番上からは `npx tsx agent/tools/...` で実行する（どちらでも同じ場所を読み書きする）。
+道具は Node.js で動く。リポジトリの一番上で `npx tsx agent/tools/...`（または `npm run …`）として回す（guide/setup.md 1章）。`agent/` から `npx tsx tools/...` と回すと、引数の相対パスの基準がずれ、出力が `agent/data/` にできることがあるので、しない
 
 | コマンド | すること |
 |---|---|

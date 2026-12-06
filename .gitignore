@@ -1,11 +1,12 @@
 # 声と、声から作ったもの（配布しない）
-data/local/
+data/local/**
+!data/local/**/
+!data/local/**/.gitkeep
 # 道具を agent/ などから直接回すと、その下に data/ ができることがある
-**/data/local/
+*/**/data/local/
 agent/data/
-agent/voice_unprocessed/*
-agent/voice_processed/*
-agent/voice_result/*
+# voice_ で始まるフォルダは、すべて声の置き場として外す
+agent/voice_*/*
 !agent/voice_*/.gitkeep
 # 制度の原本（利用条件のあるものを含む）。公開してよいと確かめた原本だけ、ここから外して追跡する
 # 外したままだと、ほかの PC に写したリポジトリでは Wiki の引用を原本と照らせない（wiki-check が「未検証」と数える）
@@ -13,14 +14,19 @@ agent/policy_unprocessed/*
 agent/policy_processed/*
 !agent/policy_unprocessed/.gitkeep
 !agent/policy_processed/.gitkeep
-# 利用条件のある原本や外部データ
+# 利用条件のある外部データ（公開の相談データなど。手元だけで使う）
 data/external/
+# 制度から作る検索の索引やキャッシュ（声は入らないが大きい。作り直せる）
+data/work/
 # 履歴の写し（道具 tools/history.ts。原本の写しを含む。Git を使うなら要らない）
-agent/history/versions/
+agent/history/versions/*
+!agent/history/versions/.gitkeep
 # 現場の設定（声の置き場所や出どころを書く）。見本だけを追跡する
 agent/bulk*.config.json
 !agent/bulk.config.example.json
-# 作業記録（agent/history/journal/）は、引き継ぎのために追跡する。現場の事情を書くので、公開するリポジトリでは外す
+# 作業記録と現場の設定は、引き継ぎのために追跡する。現場の事情を書くので、公開するリポジトリでは、次の行の # を外す
+# agent/history/journal/
+# agent/SITE.md
 # 作り直せるもの
 agent/policy_wiki_vectors/*
 !agent/policy_wiki_vectors/.gitkeep

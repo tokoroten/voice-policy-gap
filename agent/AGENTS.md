@@ -36,7 +36,7 @@
 | 声を受け取ったとき（照合の前） | 規則 10（`npm run voice-check -- <声のファイル>`） |
 | 声を Wiki に照らす（照合）、測定。「声を分析して」と頼まれたとき | guide/procedures.md 4.2（何を出すか、区分の意味）と [guide/tools.md](guide/tools.md) 5.0（コマンドの順番）・5.0.1（道具が書き出した依頼に答える） |
 | 大量の声（数千〜数十万件）を、少数の文書（施策の計画、案内、教材、規約など）に照らす。文書の盲点と更新の案を出す | [guide/bulk.md](guide/bulk.md)。まず 4.6（取り出し・クラスタの照合）、盲点を数えて話題にするのは 4.7（声ごとの照合）、件数で選ばない層は 4.7.5 |
-| 行政に向けたレポートを作る（層ごとに何が対応できたか、抜け落ちた声、政策の案、イラスト） | [.agents/skills/vpg-report/SKILL.md](.agents/skills/vpg-report/SKILL.md)（skill。skill を読めないエージェントも、このファイルを読んで従う） |
+| 行政に向けたレポートを作る（層ごとに何が対応できたか、抜け落ちた声、政策の案、イラスト） | [../.agents/skills/vpg-report/SKILL.md](../.agents/skills/vpg-report/SKILL.md)（skill。一番上の `.agents/skills/` と `.claude/skills/` にある。skill を読めないエージェントも、このファイルを読んで従う） |
 | 点検、不足の台帳、利用者に採否を聞く | guide/procedures.md 4.3・4.4 |
 | 手順書や Wiki の型を変えたあとの評価 | guide/procedures.md 4.5 |
 | 道具の使い方 | [guide/tools.md](guide/tools.md) |
@@ -117,8 +117,8 @@
 | `policy_wiki_vectors/` | Wiki のチャンクのベクトル（手元で作る。Wiki を変えたら `tools/wiki-embed.ts` で作り直す。guide/tools.md 5.3） | 道具 |
 | `voice_unprocessed/` | 声のファイル。投入口 | 人 |
 | `voice_processed/` | 照合を終えた声 | 照合のとき移す |
-| `voice_result/` | 利用者に渡すレポートと、発見の層の結果（測定の層の結果は `../data/local/runs/`。guide/procedures.md 4.2） | エージェントと道具 |
+| `voice_result/` | 利用者に渡すレポート（report-check で確かめた完成版だけ）。測定の層の結果は `../data/local/runs/`、発見の層の結果は `../data/local/discovery/`（guide/procedures.md 4.2） | エージェントと道具 |
 | `history/journal/` | 作業記録（日誌）。1日1ファイル、回ごとに1節 | エージェント（人も書いてよい） |
 | `history/versions/` | ファイルの履歴（Git の代わり）。手で直さない | 道具（`tools/history.ts`） |
 | `tools/` | 検証・目次・検索・レポート・履歴の道具 | 開発者 |
-| `eval/` | ベンチマーク | 開発者 |
+| `eval/` | ベンチマークの置き場（今は空） | 開発者 |

@@ -1,7 +1,7 @@
 // 声ごとの照合（guide/bulk.md 4.7）：クラスタではなく、困りごと一件ずつを文書に照らし、応えられていないものだけで話題を作る。
 // bulk.ts の extract・items・embed（・rhyde・cluster）の後に回す。設定は bulk.config.json の funnel 欄（省けば既定）。
 //
-// 使い方：npx tsx agent/tools/bulk-funnel.ts <段> [サブ] [--config bulk.config.json] [--dir 名前] [--n 件数]
+// 使い方：npx tsx agent/tools/bulk-funnel.ts <段> [サブ] [--config agent/bulk.config.json] [--dir 名前] [--n 件数]
 //   judge prep|run|collect     困りごと × 文書の項目（全部）で、あり／一部／なしを一件ずつ判定（安いモデルの一括処理）
 //   gold prep|check            判定の正しさ：標本を強いエージェントが文書を辿って判定し直し、一致を出す（サブエージェント）
 //   topics                     残り（どの文書にも「あり」が無い困りごと）から、話題の候補を何回かに分けて足していく（強いモデル）
@@ -28,7 +28,7 @@ type Topic = { id: string; name: string; desc: string; include: string; exclude:
 
 const { values: opt, positionals: pos } = parseArgs({ allowPositionals: true, options: { config: { type: "string" }, dir: { type: "string" }, n: { type: "string" }, from: { type: "string" }, model: { type: "string" }, effort: { type: "string" }, per: { type: "string" }, format: { type: "string" }, screen: { type: "string" } } });
 const [step, sub] = pos;
-const ctx = loadConfig(opt.config ?? "bulk.config.json");
+const ctx = loadConfig(opt.config);
 useLlm(ctx.cfg.llm);
 const { cfg } = ctx;
 const F = (...p: string[]) => join(ctx.run, "funnel", ...p);

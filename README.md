@@ -73,7 +73,7 @@ flowchart TB
 | 照らす側 | 資料を `agent/policy_unprocessed/` に置いて取り込む（`agent/policy_wiki/` ができる）か、見本（`examples/`）から始める（`agent/guide/procedures.md` 4.0） | 文書のファイルを `data/local/` の下に置く |
 | 声 | `agent/voice_unprocessed/` に置く | `data/local/` の下に置く（置くだけでは読まれない。設定に場所を書く） |
 | 設定 | 要らない（測定の設定は一番上の `vpg.candidate.config.json`） | `agent/bulk.config.example.json` を `agent/bulk.config.json` に写し、文書と声の場所、声の場の説明を書く（`agent/guide/bulk.md` 4.6.1） |
-| 結果 | 数字は `data/local/runs/`、利用者に渡すレポートは `agent/voice_result/` | 途中の結果は設定の `run`（`data/local/` の下）、レポートは `agent/voice_result/` |
+| 結果 | 数字は `data/local/runs/`。確かめたレポートの完成版だけを `agent/voice_result/` に置く | 途中の結果とレポートの下書きは、設定の `run`（`data/local/` の下でないと道具が止まる）。確かめた完成版を `agent/voice_result/` に置く |
 
 - 埋め込みは手元で計算します（bge-m3。初回に約 560MB のモデルを Hugging Face から取得します。声は外に送りません）
 - 制度の Wiki との照合は、開いたエージェントが道具の書き出した依頼に答えて進めるので、API の鍵は要りません。大量の声は、LLM の API で回します。呼び先は Anthropic（既定。Message Batches）、OpenAI（Batch API）、OpenRouter、手元の LLM、OpenAI 互換（Azure OpenAI、Google Gemini など）から選べます。どの鍵を使うかは、初回の対話でエージェントが確かめます（鍵の値は `.env` に書き、チャットには貼りません）。費用は、回す前に試しの実測から見積もります
@@ -85,7 +85,10 @@ flowchart TB
 | `AGENTS.md`、`CLAUDE.md` | エージェントへの入口。手順書の本体 `agent/AGENTS.md` を読ませる |
 | `.agents/skills/`、`.claude/skills/` | skill（行政に向けたレポートづくり `vpg-report`）。中身は同じで、エージェントごとに読む場所が違う |
 | `agent/` | 手順書（`AGENTS.md` が毎回読む核、`guide/` が作業ごとの手順）、現場の設定（`SITE.md`）、道具（`tools/`）、Wiki と声の置き場 |
-| `data/local/` | 声と、声から作ったもの（途中の結果、測定の数字）。Git に入れない |
+| `data/local/` | 声と、声から作ったもの（途中の結果、測定の数字、発見の層の結果）。Git に入れない。道具は、声を含む出力をリポジトリの中ではここにしか書かない |
+| `data/work/` | 制度から作る検索の索引やキャッシュ（声は入らない。作り直せるので Git に入れない） |
+| `data/external/` | 利用条件のある外部データ（公開の相談データなど。手元だけで使う） |
+| `MANIFEST.json` | 配布物の一覧とハッシュ（受け取った一式が欠けていないかを確かめる） |
 | `vpg.candidate.config.json` | 測定の設定（既定。LLM の仕事は開いたエージェントが答える） |
 | `vpg.candidate-api.config.json` | 測定の設定（LLM の API で一括に回すとき） |
 | `vpg.config.json` | 試作の初めの設定（試験と、比べるときだけ使う） |
@@ -102,10 +105,10 @@ flowchart TB
 
 - 声と、声から作ったもの（要約、埋め込み、判定の結果）は、このリポジトリに入れません（`.gitignore` で外しています）
 - 制度の原本（`agent/policy_unprocessed/`、`agent/policy_processed/`）、履歴の写し（`agent/history/versions/`）、現場の設定（`agent/bulk.config.json`）も、既定で Git から外しています。原本は利用条件を確かめ、公開してよいものだけを追跡してください
-- 作業記録（`agent/history/journal/`）は引き継ぎのために追跡します。現場の事情を書くので、公開するリポジトリでは外してください
+- 作業記録（`agent/history/journal/`）と現場の設定（`agent/SITE.md`）は、引き継ぎのために追跡します。現場の事情を書くので、公開するリポジトリでは外してください（`.gitignore` にコメントにした行があります）
 - 声が通る LLM は、現場が認めた環境（入力を学習に使わない契約のエンタープライズの環境か、手元の LLM）だけにします（`agent/AGENTS.md` 規則 9、`docs/research-design.md` 8章）
-- 報告に声の原文を引きません。言い換えた文だけを使います
-- このフォルダを丸ごと ZIP にして渡すと、`.gitignore` は効きません。声や結果が入ったフォルダを渡すときは、`data/local/` と `agent/voice_*/` などを外してください
+- 報告には、複数の声をまとめた話題の要約と件数だけを載せます。声の原文も、一件ずつの言い換えも載せません
+- このフォルダを丸ごと ZIP にして渡すと、`.gitignore` は効きません。ほかの現場に一式を渡すときは、使っているフォルダではなく、元の配布物（ZIP か、リポジトリの配布の版）から渡してください
 
 ## 方法の出どころ
 

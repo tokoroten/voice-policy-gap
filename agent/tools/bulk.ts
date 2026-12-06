@@ -1,7 +1,7 @@
 // クラスタの照合（guide/bulk.md 4.6）：数千〜数十万件の声を、少数の文書に照らす道具。
 // 分野に依らない。現場ごとのこと（声のファイルの列、文書、旗、指示の前置き）は設定ファイルに書く（agent/bulk.config.example.json）。
 //
-// 使い方：npx tsx agent/tools/bulk.ts <段> [サブ] [--config bulk.config.json]
+// 使い方：npx tsx agent/tools/bulk.ts <段> [サブ] [--config agent/bulk.config.json（省けば agent/bulk.config.json、無ければ一番上の bulk.config.json）]
 //   status                     どの段まで済んだか
 //   prepare                    クレンジングと標本（手元）
 //   extract prep|run|collect   困りごとの取り出し（LLM。原文を読むのはこの段だけ）
@@ -33,7 +33,7 @@ export type Item = { id: string; doc: string; title: string; parent: string | nu
 
 const { values: opt, positionals: pos } = parseArgs({ allowPositionals: true, options: { config: { type: "string" }, only: { type: "string" } } });
 const [step, sub, ...rest] = pos;
-const ctx = loadConfig(opt.config ?? "bulk.config.json");
+const ctx = loadConfig(opt.config);
 useLlm(ctx.cfg.llm);
 const { cfg, run } = ctx;
 const P = (...p: string[]) => join(run, ...p);

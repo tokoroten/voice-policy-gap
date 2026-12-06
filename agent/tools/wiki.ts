@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** agent フォルダ（この道具の1つ上）。どこから実行しても同じ場所を指す（Codex や Claude Code で agent/ だけを開いてもよい） */
+/** agent フォルダ（この道具の1つ上）。どこから実行しても同じ場所を指す（作業はリポジトリの一番上で開く。guide/setup.md 1章） */
 export const AGENT_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 export const WIKI_DIR = join(AGENT_DIR, "policy_wiki");
 

@@ -14,7 +14,7 @@
 
 - 文書の「盲点の発見と更新」を頼まれたとき、声が多すぎて一件ずつ照らせないときに使う
 - 広聴AI・Talk to the City（TTTC）の流れ（意見の抽出 → 埋め込み → クラスタに分ける）の後ろに、クラスタを文書に照らす段（照合と Agentic RAG）を足した形
-- 道具は `tools/bulk.ts`。分野に依らない。現場ごとのこと（声のファイルの列、文書、旗、指示の前置き）は、設定ファイル `bulk.config.json` に書く（見本は [bulk.config.example.json](../bulk.config.example.json)）
+- 道具は `tools/bulk.ts`。分野に依らない。現場ごとのこと（声のファイルの列、文書、旗、指示の前置き）は、設定ファイル `agent/bulk.config.json` に書く（見本は [bulk.config.example.json](../bulk.config.example.json) を写す。道具は `--config` を省くとここを読む。途中の結果の置き場所 `run` は、`data/local/` の下でないと道具が止まる）
 - 道具は、声の文をどの段でも表示しない（数だけ）。エージェントも、声のファイルを開いて中身を表示しない
 
 ### 4.6.1 始める前に、利用者と決める（設定ファイルに書く）
