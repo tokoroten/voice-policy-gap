@@ -26,6 +26,38 @@ It separates two kinds of gaps:
 - **Small voices are kept on purpose**: issues raised by many people get noticed anyway; what policies miss are the voices that a count threshold drops at every step. Voices left out of the main topics are re-grouped into small topics with a low threshold, and whatever still remains is re-checked one by one and ranked by an estimated importance (severity, urgency, depth of the gap, specificity) — never by count (`agent/guide/bulk.md` 4.7.5).
 - **Reporting**: numbers are split into three layers — (1) *reach*: does the right document come up in search, (2) *select*: does the judge pick it, (3) *correct*: do people agree — and claims are made at the layer that can be reproduced (`docs/research-design.md`).
 
+## How voices meet policy
+
+Each side is first shaped into a form that is easy to compare, and then the two sides are brought together along three paths.
+
+```mermaid
+flowchart LR
+  subgraph V["Voice side"]
+    direction TB
+    V0["Voices<br/>(consultations, posts, free-text answers)"] --> V1["Concerns<br/>(1–3 per voice, paraphrased — never the person's own words)"]
+    V1 --> V2["Clusters<br/>(similar concerns grouped by embeddings)"]
+    V1 -. "HyDE" .-> VH["Imagined policy text<br/>(administrative language)"]
+  end
+  subgraph P["Policy side"]
+    direction TB
+    P0["Sources<br/>(programs, plans, guides, rules)"] --> P1["Policy wiki (many programs)<br/>Document items (a few documents)"]
+    P1 -. "reverse HyDE" .-> PH["Imagined voices<br/>(people's own language)"]
+  end
+  V1 == "1. Direct: one by one" ==> P1
+  VH -- "2. HyDE: administrative ↔ administrative" --> P1
+  V1 -- "2. Reverse HyDE: everyday ↔ everyday" --> PH
+  V2 == "3. Cluster by cluster" ==> P1
+```
+
+| Path | What is compared | Strength | Weakness | Playbook |
+|---|---|---|---|---|
+| 1. Direct | concern ↔ wiki page / document item | Finest grain; small voices are not lost | Cost grows with the number of voices; plain search misses when the wording differs | `agent/guide/bulk.md` 4.7, `agent/guide/procedures.md` 4.2 |
+| 2. HyDE / reverse HyDE | imagined policy text ↔ policy; concern ↔ imagined voices | Bridges the vocabulary gap, and measures how much rewriting closes (the linguistic gap) | A search-stage aid; whether a match really fits is judged separately | `agent/guide/procedures.md` 4.2, `agent/guide/bulk.md` 4.6.6 |
+| 3. Clusters | cluster ↔ documents | Cheap; gives a quick map of the whole | Small groups of voices are buried inside clusters | `agent/guide/bulk.md` 4.6 |
+
+- On the policy side, many programs are organized into a wiki (target, requirements, support, where to ask); a few documents are split into paragraph items.
+- Per-voice matching (4.7) uses path 1, and groups into topics only the concerns that no document answers. Voices left out of the topics are re-grouped into small topics, and whatever still remains is re-checked one by one. Use it together with the cluster map from path 3.
+
 ## Getting started
 
 1. Install Node.js 22+, then run `npm ci` in this folder (on Windows PowerShell, use `npm.cmd`).
