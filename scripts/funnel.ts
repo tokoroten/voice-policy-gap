@@ -9,7 +9,7 @@
 //
 // usage: npx tsx scripts/funnel.ts --run <analyze の出力> --gold "data/local/funnel/<名前>/gold-*.json" [--k 3] [--out data/local/funnel/<名前>/funnel-k3.json]
 //          [--config <設定（既定は run.json の設定）>] [--vectors <Wiki のベクトル（既定は run.json の Wiki の版から探す）>] [--no-wiki-vectors]
-//          [--voices <声のファイル（既定は run.json の場所。声を voice_processed/ に移したあとは指定する）>]
+//          [--voices <声のファイル（既定は run.json の場所。声を voice_processed/ に移したあとは指定する）>] [--encoding shift_jis] [--id-col id] [--text-col text]（読み方は既定で run.json の記録）
 // 探し手の材料（Wiki のベクトル、声のファイル）が見つからないときは止める（黙って 0% と出さない）。Wiki の探し手を使わないときは --no-wiki-vectors
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +17,7 @@ import { parseArgs } from "node:util";
 import { loadConfig } from "../src/config.ts";
 import { Embedder } from "../src/embed.ts";
 import { embedHyde, type HydeDoc } from "../src/hyde.ts";
-import { programText } from "../src/ingest.ts";
+import { loadVoices, programText } from "../src/ingest.ts";
 import { loadIndex } from "../src/programIndex.ts";
 import { ROUTES } from "../src/search.ts";
 import { unitText } from "../src/split.ts";
@@ -27,14 +27,14 @@ import { assertPrivateOut } from "../src/privateOut.ts";
 import { findVectors, searchVectors } from "../agent/tools/wiki-vectors.ts";
 import { goldDir, loadGold } from "./lib/gold.ts";
 
-const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, k: { type: "string", default: "3" }, config: { type: "string" }, voices: { type: "string" }, "no-wiki-vectors": { type: "boolean" }, out: { type: "string" }, boot: { type: "string", default: "2000" }, vectors: { type: "string" } } });
+const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, k: { type: "string", default: "3" }, config: { type: "string" }, voices: { type: "string" }, encoding: { type: "string" }, "id-col": { type: "string" }, "text-col": { type: "string" }, "no-wiki-vectors": { type: "boolean" }, out: { type: "string" }, boot: { type: "string", default: "2000" }, vectors: { type: "string" } } });
 if (!o.run || !o.gold) throw new Error("usage: funnel.ts --run <dir> --gold <file or glob>");
 // 既定は正解と同じ回のフォルダ
 o.out ??= `${goldDir(o.gold)}/funnel-k${o.k}.json`;
 assertPrivateOut(o.out!, "--out", "--out data/local/funnel/<案件>/<実行>/funnel.json");
 const K = Number(o.k);
 if (existsSync(".env")) process.loadEnvFile(".env");
-type RunJson = { config?: { path?: string }; index: { dir: string; wiki?: { dir: string; snapshot?: string } }; voices?: { file?: string } };
+type RunJson = { config?: { path?: string }; index: { dir: string; wiki?: { dir: string; snapshot?: string } }; voices?: { file?: string; read?: { encoding?: string; columns?: { id?: string; text?: string } } } };
 const runJson = readJson<RunJson>(join(o.run, "run.json"));
 // 埋め込みは実行と同じ設定で計算する（既定は run.json に残った設定）
 const config = loadConfig(o.config ?? runJson.config?.path ?? "vpg.config.json");
@@ -67,7 +67,9 @@ const qv = await embedder.embed(items.map((x) => x.embedText), "voice", "問い�
 // 分ける前の声そのもの（下ごしらえなし）。分割は LLM が長い声を1〜3文に縮めるので、それ自体が少し橋になる。その分を見るための、いちばん厳しい素
 const voicesFile = o.voices ?? runJson.voices?.file;
 if (!voicesFile || !existsSync(voicesFile)) throw new Error(`声のファイルが見つかりません: ${voicesFile ?? "（run.json に記録なし）"}\n  声を voice_processed/ などに移したときは --voices <声のファイル> で指定してください（「声そのまま」の探し手と、探し手の大小に要る）`);
-const rawVoices = new Map(readFileSync(voicesFile, "utf-8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l) as { id: string; text: string }).map((v) => [v.id, v.text]));
+// 声のファイルは analyze と同じ読み方で読む（jsonl・json・csv・tsv。文字コードと列名は run.json の記録。記録の無い古い実行は --encoding・--id-col・--text-col で指定）
+const rd = runJson.voices?.read;
+const rawVoices = new Map(loadVoices(voicesFile, { sensitivity: "confidential", publishable: false, encoding: o.encoding ?? rd?.encoding, columns: { id: o["id-col"] ?? rd?.columns?.id, text: o["text-col"] ?? rd?.columns?.text } }).voices.map((v) => [v.id, v.text]));
 const rawIds = [...new Set(units.map((r) => r.voiceId ?? r.id.split("#")[0]!))].filter((id) => rawVoices.has(id));
 const rawVec = new Map(rawIds.map((id, i) => [id, i]));
 const rv = rawIds.length ? await embedder.embed(rawIds.map((id) => rawVoices.get(id)!), "voice", "声そのまま") : [];

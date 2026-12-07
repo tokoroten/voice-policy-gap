@@ -38,7 +38,7 @@ const copyTree = (from: string, to: string, skip?: (rel: string) => boolean, rel
   copied++;
 };
 // 目次と一覧は道具で作り直すので、写さない（log.md は現場のものを残す）
-copyTree(join(ex, "policy_wiki"), WIKI_DIR, (r) => r === "log.md" || r.startsWith("views/"));
+copyTree(join(ex, "policy_wiki"), WIKI_DIR, (r) => r === "log.md" || r === "index.md" || r.startsWith("views/"));
 copyTree(join(ex, "policy_processed"), join(AGENT_DIR, "policy_processed"));
 copyTree(join(ex, "policy_research"), join(AGENT_DIR, "policy_research"));
 // 不足の台帳：現場のものがひな形のまま（REQ の行が無い）なら、見本のものに替える

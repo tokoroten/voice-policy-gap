@@ -26,7 +26,7 @@ import type { ProgramChunk, Sensitivity, VoiceResult, VoiceUnit } from "./types.
 import { AgentPending, log, readJson, writeJson } from "./util.ts";
 import { DEFAULT_QUEUE, queueStatus } from "./agentQueue.ts";
 import { assertPrivateOut, isUnderRepo } from "./privateOut.ts";
-import { findLeaks, hasToken } from "./reportGuard.ts";
+import { findLeaks, findWindowLeaks, hasToken, runVoiceTexts } from "./reportGuard.ts";
 
 const USAGE = `使い方:
   vpg index   --programs <ファイルかフォルダ> --out <索引のフォルダ>
@@ -165,10 +165,12 @@ async function main() {
     // 利用者に渡す場所に書く前に、声の原文と id が入っていないかを確かめる（通らなければ書かない）
     if (toResult) {
       const found = findLeaks(html, results);
+      // 元の声と困りごとの文の一部（20字の連なり）も照らす
+      const partial = findWindowLeaks(html, runVoiceTexts(dir, results).texts).filter((id) => !found.leaks.includes(id));
       // 声のファイルの名前（短すぎる名前は、ほかの文と偶然重なるので見ない）
       const name = run?.voices?.name && run.voices.name.length >= 4 && hasToken(html, run.voices.name) ? run.voices.name : undefined;
-      if (found.leaks.length || found.ids.length || name)
-        throw new Error(`レポートに、声の原文 ${found.leaks.length}件、困りごと・声の id ${found.ids.length}件${name ? "、声のファイルの名前" : ""}が入っていたので、${out} には書きませんでした（--banner などに声の文や id を書いていないか確かめる）`);
+      if (found.leaks.length || partial.length || found.ids.length || name)
+        throw new Error(`レポートに、声の原文 ${found.leaks.length + partial.length}件、困りごと・声の id ${found.ids.length}件${name ? "、声のファイルの名前" : ""}が入っていたので、${out} には書きませんでした（--banner などに声の文や id を書いていないか確かめる）`);
     }
     mkdirSync(dirname(resolve(out)), { recursive: true });
     writeFileSync(out, html, "utf-8");
@@ -264,7 +266,7 @@ async function main() {
       writeJson(join(out, "results.json"), results);
       writeJson(join(out, "summary.json"), summary);
       const doSplit = a.split ? true : a["no-split"] ? false : config.split.enabled;
-      writeJson(join(out, "run.json"), buildRunRecord({ config, configPath: a.config, ix, set, voicesFile: a.voices, split: doSplit, searchOnly: !!a["search-only"], results: results.length, llm, batch: !!a.batch, unitsFile: a.units, hydeFile: a.hyde, rep: a.rep, agent: usesAgent ? { model: a["agent-model"], queue: a["agent-queue"]!, answers: llm.agentAnswers } : undefined }));
+      writeJson(join(out, "run.json"), buildRunRecord({ config, configPath: a.config, ix, set, voicesFile: a.voices, voicesRead: { encoding: a.encoding, columns: { id: a["id-col"], text: a["text-col"], topic: a["topic-col"] } }, split: doSplit, searchOnly: !!a["search-only"], results: results.length, llm, batch: !!a.batch, unitsFile: a.units, hydeFile: a.hyde, rep: a.rep, agent: usesAgent ? { model: a["agent-model"], queue: a["agent-queue"]!, answers: llm.agentAnswers } : undefined }));
       const judge = [...llm.byStage.values()].filter((s) => s.stage === "judge").reduce((n, s) => n + s.calls, 0);
       if (a.units && a.hyde && !judge && !a["search-only"]) log("注意: 判定の呼び出しが 0回でした（すべてキャッシュの結果）。同じ入力で判定の揺れを測るなら、回ごとに --rep を変えてください");
       console.log(printSummary(summary));

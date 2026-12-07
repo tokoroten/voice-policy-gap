@@ -23,7 +23,7 @@ const isLocal = (u?: string) => {
     if (place === "this-pc") return "この PC の中";
     if (place === "lan") return "組織内の別の機器（この PC の外。声を送るなら、送り先として利用者の確認が要る）";
     const known = KNOWN_CLOUDS.find(([d]) => h === d || h.endsWith(`.${d}`));
-    return known ? `外（${known[1]}）` : "外（組織の中継か、ほかのサービス。名前は表示しない）";
+    return known ? `外（${known[1]}）` : "外（組織の中継か、ほかのサービス。接続先のホスト名は表示しない）";
   } catch { return "形が読めない"; }
 };
 const has = (k: string) => (process.env[k] !== undefined && process.env[k] !== "" ? "あり" : "なし");

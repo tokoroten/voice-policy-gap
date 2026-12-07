@@ -2,7 +2,7 @@
 - URL: https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html
 - 発行元: 厚生労働省（ハローワークインターネットサービス）
 - 取得日: 2026-11-27
-- 利用条件: 不明（ハローワークインターネットサービスのサイトの利用条件は未確認。厚生労働省本体のサイトは公共データ利用規約（第1.0版））
+- 利用条件: ハローワークインターネットサービス「サイトポリシー」：出所を明記すれば転載できる（画像と地図は除く）。https://www.hellowork.mhlw.go.jp/info/sitepolicy.html（2026-12-07 確認）
 - 台帳: REQ-002
 - 区分: 再配布可
 ---

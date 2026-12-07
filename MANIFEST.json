@@ -2,15 +2,15 @@
  "name": "voice-policy-gap",
  "version": "0.2.0",
  "build": "voice-policy-gap-0.2.0-20261207",
- "createdAt": "2026-12-07T09:12:14.813Z",
+ "createdAt": "2026-12-07T12:13:35.804Z",
  "node": "v22.15.0",
  "example": {
   "dir": "examples/policy-wiki-national",
   "excludedSources": 21
  },
- "files": 381,
- "bytes": 4569015,
- "contentSha256": "412ddf95ff198eaf",
+ "files": 382,
+ "bytes": 4578476,
+ "contentSha256": "aa4e8f6850699b51",
  "scanWarnings": [],
  "list": [
   {
@@ -27,6 +27,11 @@
    "path": ".env.example",
    "bytes": 690,
    "sha256": "0c466be326f91e234fb4d897390a0ab63ab82632e81c3746e4a75342bedb4257"
+  },
+  {
+   "path": ".gitattributes",
+   "bytes": 442,
+   "sha256": "dda4a7d05fdacfe7b14f3327f7cc8b8b79d042e3defd7175ae53411518d95b31"
   },
   {
    "path": ".github/workflows/ci.yml",
@@ -65,8 +70,8 @@
   },
   {
    "path": "agent/guide/knowhow.md",
-   "bytes": 21242,
-   "sha256": "e23e223b5ab5915be5011a117a549ebe0dd56f9e7e9847b0a644fc712ad1afea"
+   "bytes": 21823,
+   "sha256": "e403a908407f47197ca80c61e279b06cc8c4953ad202082e7adf809c7cc0e86d"
   },
   {
    "path": "agent/guide/procedures.md",
@@ -80,8 +85,8 @@
   },
   {
    "path": "agent/guide/tools.md",
-   "bytes": 33511,
-   "sha256": "f3547740026801eacc32ba3b12fc720808038cac73c7817dce3089502ab8e6f3"
+   "bytes": 33810,
+   "sha256": "5f4bb6b67548371a877050b6467288e3f077f9507f788d3d5e3e818649ec1944"
   },
   {
    "path": "agent/guide/wiki-format.md",
@@ -230,8 +235,8 @@
   },
   {
    "path": "agent/tools/wiki-from-example.ts",
-   "bytes": 7229,
-   "sha256": "256174adf57939ae74dc58023495b152a975f772af4c57d274b2f0ed97c02f7a"
+   "bytes": 7249,
+   "sha256": "555386c1eeed4dc66e435d1d47705bb87f4af14148e2b4db1fd90bdbe3696838"
   },
   {
    "path": "agent/tools/wiki-gaps.ts",
@@ -655,8 +660,8 @@
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-002_hellowork-kihon-teate.md",
-   "bytes": 5560,
-   "sha256": "2038c25af43085ee66b5c40fa1087e019207a1c1c9da764d3e157bb96b549623"
+   "bytes": 5606,
+   "sha256": "e51d0ea10d3af2c6ee0b78269f35d09e5a56d8c1816f8ecf1c355d514a202e63"
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-002_mhlw-koyou-hoken-qa.md",
@@ -750,8 +755,8 @@
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-009_gender-onestop-8891_koufukin.md",
-   "bytes": 3135,
-   "sha256": "d6ab3376c86429dbcb80f6d9bcd3164b2c7357006a0620734f56b50ed0e876c0"
+   "bytes": 3316,
+   "sha256": "cbc8e7a46b36b85f0035115a093da9f838280bce1db0b5fcbfc1fadf8d91024a"
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-009_houterasu-minji-houritsu-fujo_sougou-houritsu-shien-hou.md",
@@ -795,8 +800,8 @@
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-seikatsu-fukushi-shikin_youkou.md",
-   "bytes": 18665,
-   "sha256": "f019219cdd4e05486d0d6c3ae538a67c3f4b6d6854c846654db4c9ade0d32f6c"
+   "bytes": 18789,
+   "sha256": "28054259a63cf469db7ec2c5578f6ec4611f12041e9678505bbf305fafc85a42"
   },
   {
    "path": "examples/policy-wiki-national/policy_processed/REQ-009_mhlw-shuurou-ikou-shien_shougaisha-sougou-shien-hou.md",
@@ -1565,8 +1570,8 @@
   },
   {
    "path": "examples/policy-wiki-national/README.md",
-   "bytes": 1471,
-   "sha256": "30fde718dd61dbf1686c7886aa8080f896dabb74304aadba9b331441347175c4"
+   "bytes": 1865,
+   "sha256": "cd08d8c6e01972477b62c591f060fd0193ca6ef2b93c25db11b4975616691539"
   },
   {
    "path": "examples/policy-wiki-national/source-licenses.json",
@@ -1581,7 +1586,7 @@
   {
    "path": "package-lock.json",
    "bytes": 65324,
-   "sha256": "5cb52b9a66e4eb3cb29290177382d84839cd6b2effccfdf840de3b91fc17d9fb"
+   "sha256": "82eb4022d402685623d68442be6448d9e2ada8c98d7b5c2e78448a7a11a696a7"
   },
   {
    "path": "package.json",
@@ -1680,8 +1685,8 @@
   },
   {
    "path": "scripts/env-check.ts",
-   "bytes": 17607,
-   "sha256": "960a5746f909303ee122df0a2dd76058687ca226a91025530fa7beed22c4da3d"
+   "bytes": 17625,
+   "sha256": "59a7a3667536e057592ee48d414fb7c24e520667a5c4291051d3ce2fb25e0bdf"
   },
   {
    "path": "scripts/estimate.ts",
@@ -1700,8 +1705,8 @@
   },
   {
    "path": "scripts/funnel.ts",
-   "bytes": 20891,
-   "sha256": "8d2a7d8ac13e0ae167f4f7924d2ea4d85f2fdd7981d552631f2f07127a01f3c7"
+   "bytes": 21508,
+   "sha256": "895af9d92a7e290cc91aa86f73989a1ebb48d980efde37adba0d136dc4ad4101"
   },
   {
    "path": "scripts/kappa.ts",
@@ -1725,8 +1730,8 @@
   },
   {
    "path": "scripts/report-check.ts",
-   "bytes": 7129,
-   "sha256": "d84be611a77879522a6d5abf840d56916afe0bd0fb0f2f232f219eb76b4cc770"
+   "bytes": 7694,
+   "sha256": "191281712134a7bf8de538b15c1ee77937f5c2c14b8dc3c423d8fe180aa57863"
   },
   {
    "path": "scripts/report-data.ts",
@@ -1765,13 +1770,13 @@
   },
   {
    "path": "src/cli.ts",
-   "bytes": 22399,
-   "sha256": "7a014c314161c0d0dac68143c55c9685dd0a8b74d7d9fdf5795179842ff509fe"
+   "bytes": 22784,
+   "sha256": "dde9f75f6e94fce1edfe19b55b944bf0a8dc842349e7d575a025c37da0b8a94f"
   },
   {
    "path": "src/config.ts",
-   "bytes": 8108,
-   "sha256": "d7d9ce69f5ef9575a7281af80e20246fc679e7c5625bdc687366ec658d940806"
+   "bytes": 8131,
+   "sha256": "996862e19d6032aafef61a694ceedd661d7ae2041273c2ca5374c054e0187cfd"
   },
   {
    "path": "src/embed.ts",
@@ -1800,8 +1805,8 @@
   },
   {
    "path": "src/judge.ts",
-   "bytes": 19494,
-   "sha256": "f83566c72ab845c89ad3f62b01ac4b3008f3f3a14fc5930be7a35154d6078a39"
+   "bytes": 19662,
+   "sha256": "4c71ddb25c2aec0d6dd4e567b64ea85a9174adb114af6a3c5df559e5b6797e62"
   },
   {
    "path": "src/llm.ts",
@@ -1835,8 +1840,8 @@
   },
   {
    "path": "src/reportGuard.ts",
-   "bytes": 1811,
-   "sha256": "9027d18d5d0fd47d5dbc69795faacffdca85dc219105c1a43cf432a014ff9035"
+   "bytes": 4619,
+   "sha256": "938d54efdffa6d44a0c08f8077a3d023fd8eb7c49bf24f1ee9b9e1e8fc4a03bf"
   },
   {
    "path": "src/reverseHyde.ts",
@@ -1845,8 +1850,8 @@
   },
   {
    "path": "src/runRecord.ts",
-   "bytes": 6041,
-   "sha256": "71e4f787e528a04099749373baec8e9476ce450eea1d5ffdd87ce3ccc17e0908"
+   "bytes": 6243,
+   "sha256": "c7259c0e7dd6ff276747a845f1a7305caee3754f70564c4b34a1220e1a8c3cd0"
   },
   {
    "path": "src/search.ts",
@@ -1880,8 +1885,8 @@
   },
   {
    "path": "test/core.test.ts",
-   "bytes": 14405,
-   "sha256": "b3bef48458a058cf050248c117d61367ff7ea4b1db7a09f425811a9cde5087ed"
+   "bytes": 15589,
+   "sha256": "f5fcf8151eba5b054361da2fb5e930b6b082571bc8a067da0d866de1cb30a7bb"
   },
   {
    "path": "test/llm-provider.test.ts",
@@ -1895,8 +1900,8 @@
   },
   {
    "path": "test/report.test.ts",
-   "bytes": 6323,
-   "sha256": "ccbef5e4da4637bc1a01de9beeba798e6846768832f852b7c63d500237a765af"
+   "bytes": 7727,
+   "sha256": "9d9a88e2b5ea2719c94b3851318f4ce6fc2d9e59bb31a386ab1e64275591956d"
   },
   {
    "path": "test/scripts.test.ts",

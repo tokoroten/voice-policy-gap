@@ -25,7 +25,7 @@ export interface RunRecord {
   index: { dir: string; id: string; programs: number; docs: number; units: number; embeddingModel: string; dtype?: string; createdAt: string;
     /** 索引の元にした Wiki の版（wiki-to-programs.ts の wiki-source.json）。funnel・d-clusters が、同じ版のベクトルを探すのに使う */
     wiki?: { dir: string; snapshot?: string } };
-  voices: { name: string; file?: string; sha256?: string; count: number; sensitivity: string; publishable: boolean; license?: string };
+  voices: { name: string; file?: string; sha256?: string; count: number; sensitivity: string; publishable: boolean; license?: string; read?: { encoding?: string; columns?: { id?: string; text?: string; topic?: string } } };
   split: boolean;
   /** 固定した入力（困りごと、HyDE）。ファイルの場所とハッシュ。同じなら、分割と HyDE は同じ */
   fixed?: { units?: { file: string; sha256: string }; hyde?: { file: string; sha256: string } };
@@ -63,7 +63,7 @@ function toolVersion(): string {
 }
 
 export function buildRunRecord(a: {
-  config: Config; configPath?: string; ix: ProgramIndex; set: VoiceSet; voicesFile?: string;
+  config: Config; configPath?: string; ix: ProgramIndex; set: VoiceSet; voicesFile?: string; voicesRead?: { encoding?: string; columns?: { id?: string; text?: string; topic?: string } };
   split: boolean; searchOnly: boolean; results: number; llm: Llm; batch: boolean;
   unitsFile?: string; hydeFile?: string; rep?: string; agent?: RunRecord["agent"];
 }): RunRecord {
@@ -95,7 +95,7 @@ export function buildRunRecord(a: {
       createdAt: ix.meta.createdAt,
       wiki: wikiOf(ix.dir),
     },
-    voices: { name: set.name, file: a.voicesFile, sha256: a.voicesFile ? fileHash(a.voicesFile).slice(0, 16) : undefined, count: set.voices.length, sensitivity: set.sensitivity, publishable: set.publishable, license: set.license },
+    voices: { name: set.name, file: a.voicesFile, sha256: a.voicesFile ? fileHash(a.voicesFile).slice(0, 16) : undefined, count: set.voices.length, sensitivity: set.sensitivity, publishable: set.publishable, license: set.license, read: a.voicesRead },
     split: a.split,
     fixed: a.unitsFile || a.hydeFile ? { ...(a.unitsFile ? { units: { file: a.unitsFile, sha256: rawHash(a.unitsFile) } } : {}), ...(a.hydeFile ? { hyde: { file: a.hydeFile, sha256: rawHash(a.hydeFile) } } : {}) } : undefined,
     searchOnly: a.searchOnly,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { test } from "node:test";
 import { loadConfig } from "../src/config.ts";
 import { parseCsv } from "../src/ingest.ts";
@@ -190,4 +190,22 @@ test("判定 v5：制度の一覧が大きすぎれば（catalog: auto）、候�
   assert.ok(reqs[0]!.system!.startsWith("直渡しの指示") && !reqs[0]!.system!.includes("要件a"));
   assert.ok(reqs[0]!.prompt.includes("要件b") && !reqs[0]!.prompt.includes("要件a"));
   assert.equal(reqs[0]!.promptVersion, "v5d");
+});
+
+test("設定：プロンプトの改行が CRLF（Windows で取り出したとき）でも、LF に揃えて読み、判定の区切りが見つかる", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vpg-crlf-"));
+  mkdirSync(join(dir, "prompts"));
+  const raw = JSON.parse(readFileSync("vpg.config.json", "utf-8"));
+  if (typeof raw.reverseHyde?.personas === "string") raw.reverseHyde.personas = resolve(raw.reverseHyde.personas);
+  for (const v of Object.values(raw.prompts) as { file: string }[]) {
+    const to = join(dir, "prompts", basename(v.file));
+    writeFileSync(to, readFileSync(v.file, "utf-8").replace(/\r?\n/g, "\r\n"), "utf-8");
+    v.file = to;
+  }
+  writeFileSync(join(dir, "vpg.config.json"), JSON.stringify(raw), "utf-8");
+  const c = loadConfig(join(dir, "vpg.config.json"));
+  for (const [k, p] of Object.entries(c.prompts)) assert.ok(!p!.text.includes("\r"), `${k} に CR が残っている`);
+  const withUser = Object.values(c.prompts).filter((p) => p!.text.includes("<<<USER>>>"));
+  assert.ok(withUser.length > 0);
+  for (const p of withUser) assert.ok(p!.text.includes("<<<USER>>>\n"));
 });

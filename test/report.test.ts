@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { callCost } from "../src/pricing.ts";
 import { renderReport } from "../src/report.ts";
+import { findWindowLeaks } from "../src/reportGuard.ts";
 import type { VoiceResult } from "../src/types.ts";
 
 test("費用の見積もり：Haiku は 10万トークンを超えるプロンプトで 5倍、バッチは半額、知らないモデルは NaN", () => {
@@ -79,4 +80,18 @@ test("設定：古い名前（vpg.candidate.config.json）を、完全なパス�
   const { resolve } = await import("node:path");
   assert.equal(loadConfig(resolve("vpg.candidate.config.json")).embedding.model, loadConfig("vpg.config.json").embedding.model);
   assert.equal(loadConfig(resolve("vpg.candidate-api.config.json")).embedding.model, loadConfig("vpg.api.config.json").embedding.model);
+});
+
+test("レポートの確かめ：声の途中の一文を写したら当たる。3件以上の声に出る言い回しは数えない。短い声は文全体で見る", () => {
+  const voices = [
+    { id: "a1", text: "先月会社が倒産して仕事がなくなりました。次の仕事が見つかるまでの生活費が心配です。" },
+    { id: "a2", text: "どこに相談すればいいのか分かりません。息子が半年くらい学校に行けていません。" },
+    { id: "a3", text: "どこに相談すればいいのか分かりません。母が転んでから一人で買い物ができません。" },
+    { id: "a4", text: "どこに相談すればいいのか分かりません。家賃を二か月払えていません。" },
+    { id: "a5", text: "保育園の申し込み方が分からない" },
+  ];
+  assert.deepEqual(findWindowLeaks("<p>声の例：次の仕事が見つかるまでの生活費が心配です。</p>", voices), ["a1"]);
+  assert.deepEqual(findWindowLeaks("<p>どこに相談すればいいのか分かりません。という声が多い</p>", voices), []);
+  assert.deepEqual(findWindowLeaks("<p>保育園の申し込み方が分からない、という</p>", voices), ["a5"]);
+  assert.deepEqual(findWindowLeaks("<p>失業と子育ての困りごとが 3 未満</p>", voices), []);
 });

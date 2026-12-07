@@ -244,7 +244,8 @@ export async function judgeOnce(voiceText: string, candidates: Program[], sensit
 export { Refusal };
 
 const splitPrompt = (text: string, file: string): [string, string] => {
-  const [s, u] = text.split("<<<USER>>>\n");
+  // Windows で取り出すと改行が CRLF になることがある（Git の autocrlf など）。どちらでも区切れるようにする
+  const [s, u] = text.replace(/\r\n/g, "\n").split("<<<USER>>>\n");
   if (u === undefined) throw new Error(`判定のプロンプトに <<<USER>>> の区切りがありません: ${file}`);
   return [s!, u];
 };

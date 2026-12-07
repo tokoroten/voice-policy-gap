@@ -105,7 +105,7 @@ export function loadConfig(path: string): Config {
   const raw = readJson<RawConfig>(path);
   const personas = typeof raw.reverseHyde.personas === "string" ? readJson<Persona[]>(at(raw.reverseHyde.personas)) : raw.reverseHyde.personas;
   const prompts = Object.fromEntries(
-    Object.entries(raw.prompts).map(([k, v]) => [k, { ...v, text: readFileSync(at(v.file), "utf-8") }]),
+    Object.entries(raw.prompts).map(([k, v]) => [k, { ...v, text: readFileSync(at(v.file), "utf-8").replace(/\r\n/g, "\n") }]),
   ) as Config["prompts"];
   const hyde = { mode: "single" as const, count: 5, combine: "max" as const, ...raw.hyde };
   return { ...raw, judge: raw.judge ?? { style: "v3" }, split: raw.split ?? { enabled: false }, hyde, reverseHyde: { ...raw.reverseHyde, personas }, prompts };

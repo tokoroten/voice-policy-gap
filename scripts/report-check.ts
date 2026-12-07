@@ -4,39 +4,31 @@
 // 完成版（agent/voice_result/ の中のファイルか --final）は、id が1つでもあれば止める。下書きは id を数えるだけ
 // --bulk：大量の声の照合（guide/bulk.md）のレポート。<run> は設定の run（sample.jsonl・units.jsonl がある場所）。
 //   声の原文（20字の連なり。3件以上の声に出る言い回しは、よくある言い方として数えない）、一件ずつの言い換え（困りごとの文そのまま）、声と困りごとの id が入っていないかを見る
-// usage: npx tsx scripts/report-check.ts <analyze の出力フォルダ> [--html <レポート（既定は <run>/report.html）>] [--aggregate-only] [--text] [--final]
+// 分析の結果のレポートは、元の声（run.json の声のファイル）と困りごとの文の 20字の連なりも照らす（途中の一文を写したときも当たる）
+// usage: npx tsx scripts/report-check.ts <analyze の出力フォルダ> [--html <レポート（既定は <run>/report.html）>] [--aggregate-only] [--text] [--final] [--voices <声のファイル（移したとき）>]
 //        npx tsx scripts/report-check.ts --bulk <大量照合の run> --html <レポート（.md か .html）>
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { CATEGORIES } from "../src/types.ts";
-import { findLeaks, hasToken } from "../src/reportGuard.ts";
+import { findLeaks, findWindowLeaks, hasToken, runVoiceTexts } from "../src/reportGuard.ts";
 import { isUnderRepo } from "../src/privateOut.ts";
 
-const { positionals, values: o } = parseArgs({ allowPositionals: true, options: { html: { type: "string" }, "aggregate-only": { type: "boolean" }, text: { type: "boolean" }, bulk: { type: "string" }, final: { type: "boolean" } } });
+const { positionals, values: o } = parseArgs({ allowPositionals: true, options: { html: { type: "string" }, "aggregate-only": { type: "boolean" }, text: { type: "boolean" }, bulk: { type: "string" }, final: { type: "boolean" }, voices: { type: "string" } } });
 // 利用者に渡す完成版（agent/voice_result/ の中か --final）は、id が1つでもあれば止める
 const isFinal = (file: string) => !!o.final || isUnderRepo(file, "agent/voice_result");
 if (o.bulk) {
   if (!o.html) throw new Error("usage: report-check.ts --bulk <大量照合の run> --html <レポート>");
   const page = readFileSync(o.html, "utf-8");
-  const N = 20;
-  const windows = new Set<string>();
-  for (let k = 0; k + N <= page.length; k++) windows.add(page.slice(k, k + N));
   const jsonl = (p: string) => (existsSync(p) ? readFileSync(p, "utf-8").split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l)) : []);
   const posts = jsonl(join(o.bulk, "sample.jsonl")) as { sid?: string; text?: string }[];
   const units = jsonl(join(o.bulk, "units.jsonl")) as { uid?: string; sid?: string; t?: string }[];
   if (!posts.length || !units.length) throw new Error(`${o.bulk} に sample.jsonl と units.jsonl がそろっていません（設定の run を渡す。片方だけでは確かめられないので止める）`);
   let raw = 0, para = 0, idHit = 0;
-  // ページと重なる連なりを、声ごとに集める。3件以上の声に出る連なりは、よくある言い方（制度の名前や決まり文句）として外す
-  const shared = new Map<string, Set<string>>();
-  for (const p of posts) {
-    const t = p.text ?? "";
-    for (let k = 0; k + N <= t.length; k++) { const w = t.slice(k, k + N); if (windows.has(w)) { const set = shared.get(w) ?? new Set<string>(); set.add(p.sid ?? String(k)); shared.set(w, set); } }
-  }
-  const leaked = new Set<string>();
-  for (const [, who] of shared) if (who.size < 3) for (const sid of who) leaked.add(sid);
-  raw = leaked.size;
-  for (const sid of [...leaked].slice(0, 3)) console.log("原文の漏れ:", sid);
+  // ページと重なる 20字の連なりを、声ごとに集める。3件以上の声に出る連なりは、よくある言い方（制度の名前や決まり文句）として外す
+  const leaked = findWindowLeaks(page, posts.map((p, i) => ({ id: p.sid ?? `#${i + 1}`, text: p.text ?? "" })));
+  raw = leaked.length;
+  for (const sid of leaked.slice(0, 3)) console.log("原文の漏れ:", sid);
   for (const u of units) if (u.t && u.t.length >= 12 && page.includes(u.t)) { para++; if (para < 4) console.log("言い換えがそのまま:", u.uid); }
   const ids = new Set([...posts.map((p) => p.sid), ...units.flatMap((u) => [u.uid, u.sid])].filter((x): x is string => !!x));
   for (const id of ids) if (hasToken(page, id)) { idHit++; if (idHit < 4) console.log("id:", id); }
@@ -53,9 +45,13 @@ const res = JSON.parse(readFileSync(join(run, "results.json"), "utf-8"));
 const old = JSON.parse(readFileSync(join(run, "summary.json"), "utf-8"));
 // 原文（分割の文・文脈・引用・HyDE。8文字以上）と、困りごと・声の id
 const found = findLeaks(html, res);
-const leaks = found.leaks.length;
-for (const id of found.leaks.slice(0, 3)) console.log("LEAK:", id);
-console.log(`原文の照合 ${found.checked}件、ページに入っていた ${leaks}件`);
+// 元の声と困りごとの文の一部（20字の連なり）が写っていないか。文をそのまま写さず、途中の一文を写したときも当たる
+const vt = runVoiceTexts(run, res, o.voices);
+const partial = findWindowLeaks(html, vt.texts).filter((id) => !found.leaks.includes(id));
+const leaks = found.leaks.length + partial.length;
+for (const id of [...found.leaks, ...partial].slice(0, 3)) console.log("LEAK:", id);
+console.log(`原文の照合 ${found.checked}件、ページに入っていた ${found.leaks.length}件。声と困りごとの文の一部（20字の連なり）が写っていた ${partial.length}件`);
+if (!vt.rawFound) console.log(`注意: 元の声のファイルが見つからないので、困りごとの文だけで照らしました（${vt.rawFile ?? "run.json に記録なし"}）。声を移したときは --voices <声のファイル> で渡す`);
 const final = isFinal(htmlFile);
 const ids = o["aggregate-only"] || o.text || final ? found.ids.length : 0;
 if (o["aggregate-only"] || o.text || final) console.log(`困りごと・声の id が入っていた ${found.ids.length}件${found.ids.length ? (final || o["aggregate-only"] ? "（完成版には入れない）" : "（下書きなら止めない。完成版では消す）") : ""}`);
