@@ -43,5 +43,40 @@ test("レポート：集計だけ（aggregateOnly）では、判定の言い換�
   const { html } = renderReport(results, ix, undefined, { aggregateOnly: true });
   assert.ok(!html.includes("年齢で外れるという理由"));
   assert.ok(!html.includes("仕事の相談がしたい"));
-  assert.ok(html.includes("15歳から49歳まで")); // 要件の原文の引用は制度の側の文なので載せる
+  assert.ok(!html.includes("15歳から49歳まで")); // 件数が 3 未満の制度の行は伏せる
+  assert.ok(html.includes("本人が特定されないよう伏せています"));
+  const low = renderReport(results, ix, undefined, { aggregateOnly: true, minCount: 1 }).html;
+  assert.ok(low.includes("15歳から49歳まで")); // 要件の原文の引用は制度の側の文なので、伏せなければ載る
+  assert.ok(!low.includes("年齢で外れるという理由"));
+});
+
+test("レポート：伏せる基準は元の声の数。1つの声が3つの困りごとに分かれても1と数え、出典にも名前を出さない。帯は集計だけの版の文にする", () => {
+  const one = (k: number): VoiceResult => ({ id: `w1#${k}`, voiceId: "w1", category: "該当（要件不明）", unaware: false, searched: 20, candidates: [],
+    judgments: [{ id: "q", content_fit: "yes", eligibility: "unknown", failed_requirements: [], deciding: ["ひとりの事情"], reason: "x" }] });
+  const rs = [one(1), one(2), one(3)];
+  const { html, summary } = renderReport(rs, ix, { voices: { name: "相談記録_山田", count: 1, sensitivity: "confidential", publishable: false } } as never, { aggregateOnly: true, title: "run-20261207-01" });
+  assert.equal(summary.undecided[0]!.pairs, 3);
+  assert.equal(summary.undecided[0]!.voices, 1);
+  assert.equal(summary.undecided[0]!.deciding[0]!.voices, 1);
+  assert.ok(!html.includes("ひとりの事情"));
+  assert.ok(!html.includes("制度q")); // 出典の表にも出さない
+  assert.ok(!html.includes("相談記録_山田")); // 声のファイルの名前を題名にも実行の記録にも出さない
+  assert.ok(html.includes("run-20261207-01"));
+  assert.ok(html.includes("3 未満")); // 区分の小さな数
+  assert.ok(!html.includes("公開できないデータから作ったレポート")); // 集計だけの版には「配布しないで」の帯を出さない
+  assert.ok(html.includes("集計だけの版です"));
+});
+
+test("レポートの確かめ：id は前後の文字まで見て探す（a0001 が a00012 に当たらない）", async () => {
+  const { hasToken } = await import("../src/reportGuard.ts");
+  assert.ok(hasToken("番号 a0001 の声", "a0001"));
+  assert.ok(!hasToken("番号 a00012 の声", "a0001"));
+  assert.ok(hasToken("(survey#12)", "survey#12"));
+});
+
+test("設定：古い名前（vpg.candidate.config.json）を、完全なパスで渡されても今の名前で読む", async () => {
+  const { loadConfig } = await import("../src/config.ts");
+  const { resolve } = await import("node:path");
+  assert.equal(loadConfig(resolve("vpg.candidate.config.json")).embedding.model, loadConfig("vpg.config.json").embedding.model);
+  assert.equal(loadConfig(resolve("vpg.candidate-api.config.json")).embedding.model, loadConfig("vpg.api.config.json").embedding.model);
 });

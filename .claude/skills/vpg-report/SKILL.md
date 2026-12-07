@@ -10,9 +10,9 @@ description: 声と制度の照合の結果から、行政に向けたレポー�
 ## 0. 始める前に確かめる
 - 次がそろっているか。無ければ、guide/tools.md 5.0 の該当の番号を先に回す
   - 測定の実行：`data/local/runs/<名前>-r1/`（3）と、繰り返し（5。揺れの幅に使う）
-  - 正解：`data/local/funnel/gold-<名前>.json`（6）
-  - ふるい：`data/local/funnel/funnel-<名前>-k3.json`（8。k は 3）
-  - 抜け落ちのクラスタ：`npm run d-clusters -- --gold "data/local/funnel/gold-*.json" --vectors agent/policy_wiki_vectors/<版> --sim 0.6 --out data/local/funnel/d-clusters-<名前>`（9）
+  - 正解：`data/local/funnel/<名前>/gold-*.json`（6。この回のフォルダの中だけ）
+  - ふるい：`data/local/funnel/<名前>/funnel-k3.json`（8。k は 3）
+  - 抜け落ちのクラスタ：`npm run d-clusters -- --gold "data/local/funnel/<名前>/gold-*.json" --vectors agent/policy_wiki_vectors/<版> --sim 0.6 --out data/local/funnel/<名前>/d-clusters`（9）
     - `--sim` は、0.7・0.6・0.5 などでクラスタの数と中身を見て、読める大きさのクラスタになるものを選ぶ（細かすぎると声が少なくて伏せるクラスタばかりになり、粗すぎると別の要るものが混ざる）。選んだ値をレポートに書く
     - `--run` は付けない（判定の言い換えが混ざり、分母も変わる）
 - SITE.md の「照らす側の状態」：見本から始めて未検証のページが残っているなら、レポートは**試運転**と書く（文書のレポートは冒頭に、`vpg report` の HTML は `--banner "試運転：…"` で）
@@ -20,7 +20,7 @@ description: 声と制度の照合の結果から、行政に向けたレポー�
 
 ## 1. 層ごとの集計を作る
 ```
-npm run report-data -- --funnel data/local/funnel/funnel-<名前>-k3.json --d-clusters data/local/funnel/d-clusters-<名前>.json --out data/local/report/<名前>
+npm run report-data -- --funnel data/local/funnel/<名前>/funnel-k3.json --d-clusters data/local/funnel/<名前>/d-clusters.json --out data/local/report/<名前>
 ```
 - 出力：`data/local/report/<名前>/layers.md`（表）、`layers.json`（数）
 - 層は、探し手の大小の順に、**初めて届いた層**で数える（前の層で届いたものは後の層に数えない）
@@ -44,7 +44,7 @@ npm run report-data -- --funnel data/local/funnel/funnel-<名前>-k3.json --d-cl
 3. Wiki に無い制度について、名前や中身を記憶で断定しない。書くなら「要調査」と付ける
 
 ## 3. レポートを書く
-`agent/voice_result/report-<名前>.md` に、次の章立てで書く（書き込みが止められたとき（サブエージェントとして動いていて、報告のファイルを書けないなど）は、本文を親か利用者に返し、書いてもらう。書けないまま終えるなら、4 の確認をしていないことを報告に書く）。数字は `layers.md`・`layers.json`・funnel・stability の出力から写す（自分で数え直さない）。
+**下書き**を `data/local/report/<名前>/report.md` に、次の章立てで書く（完成版は 4 で確かめてから `agent/voice_result/` に置く。下書きを `agent/voice_result/` に書かない。書き込みが止められたとき（サブエージェントとして動いていて、報告のファイルを書けないなど）は、本文を親か利用者に返し、書いてもらう。書けないまま終えるなら、4 の確認をしていないことを報告に書く）。数字は `layers.md`・`layers.json`・funnel・stability の出力から写す（自分で数え直さない）。
 
 0. **要旨**（5行まで）：届いた割合の大小（単純 → ベクトル → 言い換え → エージェントの累積）、抜け落ちの割合と主なクラスタ、政策の案の柱
 1. **データと方法**：声の数・困りごとの数、k、Wiki の版、判定の繰り返しの回数、答えたエージェントとモデル（run.json の agent）、試運転かどうか（未検証のページの数）、正解はエージェントの下書きで③は未実施か済みか
@@ -101,11 +101,11 @@ HTML は `bulk.ts report` が書く（目次、図、4節のクラスタと6節�
 8. **限界**（guide/bulk.md 4.7.4）
 
 ## 4. 確かめる
-- `npm run report-check -- data/local/runs/<名前>-r1 --html agent/voice_result/report-<名前>.md --text`（`--html` は名前だけで、.md も渡せる） で、声の原文が入っていないかを確かめる（0件になるまで直す）
+- 下書きを確かめる：`npm run report-check -- data/local/runs/<名前>-r1 --html data/local/report/<名前>/report.md --text`（`--html` は名前だけで、.md も渡せる）で、声の原文が入っていないかを確かめる（0件になるまで直す）。大量の声の照合（3.1・3.2）なら `npm run report-check -- --bulk <設定の run> --html <下書き>`（声の原文、一件ずつの言い換え、id を見る）
 - 数字を、`layers.md`・funnel・stability の出力と突き合わせる
 - 置き換え漏れ：`${`・`undefined`・`NaN` が本文や図に残っていないか（knowhow 6.6 の 9）
 - 図の下の説明文に書いた数字が、表の数字と合っているか（説明文は手で書くので、データを変えたら直す）
-- 配る版：利用者が配ると決めたら、声が少ないクラスタ（伏せたもの）と困りごとの id を除いた版を別に作る
+- **完成版を作る**：下書きから、困りごとの id、声が少ないクラスタ・話題の中身（件数が 3 未満のものは、件数も「3 未満」とだけ書く）、一件ずつの困りごとの文を除き、まれな事情をぼかす。それを、まず `data/local/report/<名前>/final.md` に書き、`npm run report-check -- <同じ照合元> --html data/local/report/<名前>/final.md --text --final`（大量の声なら `--bulk <設定の run> --html …`）を通す（原文も id も 0件。照合元のファイルが欠けていれば止まる）。通った同じファイルを `agent/voice_result/report-<名前>.md` に写す。`agent/voice_result/` に置くのは、この完成版だけ（担当者は、ここにあるものをそのまま送ってよいものと受け取る）。題名やファイル名に、声のファイルの名前を使わない（実行の名前 `run-<年月日>-<連番>` を使う）
 
 ## 5. 図を作る
 **数字のある図は、表の数字から描く**（SVG。knowhow 6.5 の 8）。画像生成のモデルには描かせない。表と同じ文書の中で、表のすぐ下に置く。

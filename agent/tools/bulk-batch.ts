@@ -15,6 +15,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { callCost, type CallUsage } from "../../src/pricing.ts";
 import { ensureDir, readJson } from "./bulk-lib.ts";
+import { netPlace } from "../../src/netPlace.ts";
 
 export type BatchJob = {
   inDir: string;
@@ -35,6 +36,8 @@ export type LlmSetting = {
   provider?: "anthropic" | "openai" | "openrouter" | "local" | "openai-compatible";
   /** OpenAI 系の入口。既定は openai なら https://api.openai.com/v1、openrouter なら https://openrouter.ai/api/v1、local なら http://localhost:11434/v1（Ollama）。Azure は https://<名前>.openai.azure.com/openai、LM Studio は http://localhost:1234/v1 */
   baseURL?: string;
+  /** 手元の LLM（local）の入口が、この PC の外（組織内の別の機器）にあるとき、利用者が認めた記録（例 "2026-12-07 ○○課が確認"）。無ければ道具は送らずに止まる */
+  lanApproved?: string;
   /** 鍵を読む環境変数の名前（.env）。既定は anthropic なら ANTHROPIC_API_KEY（無ければ CLAUDE_API_KEY）、openai なら OPENAI_API_KEY、openrouter なら OPENROUTER_API_KEY。手元の LLM で鍵が要らなければ省く */
   apiKeyEnv?: string;
   /** 鍵を送るヘッダー。既定は authorization（Bearer）。Azure は api-key */
@@ -171,6 +174,12 @@ function oaiAccess() {
   const p = providerOf();
   const base = (LLM.baseURL ?? DEFAULT_BASE[p] ?? "").replace(/\/$/, "");
   if (!base) throw new Error("設定 llm.baseURL がありません（openai-compatible では入口の URL が要る）");
+  // 手元の LLM は、この PC の中だけ。組織内の別の機器なら、利用者が認めた記録（llm.lanApproved）が要る。外のサービスなら provider を替える
+  if (p === "local") {
+    const place = netPlace(base);
+    if (place === "outside" || place === "unknown") throw new Error(`手元の LLM（local）の入口（${base}）が、この PC の外のサービスに見えます。外のサービスなら provider を openai-compatible にし、送ってよいかを利用者に確かめる`);
+    if (place === "lan" && !LLM.lanApproved) throw new Error(`手元の LLM（local）の入口（${base}）は、この PC ではなく組織内の別の機器です。声がその機器に送られるので、利用者に確かめ、認めたら設定 llm.lanApproved に日付と確認者を書く`);
+  }
   const envName = LLM.apiKeyEnv ?? DEFAULT_KEY[p];
   const key = envName ? process.env[envName] : undefined;
   if (envName && !key) throw new Error(`鍵の環境変数 ${envName} がありません（.env に書く。値は表示しない）`);

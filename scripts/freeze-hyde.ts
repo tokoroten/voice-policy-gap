@@ -7,9 +7,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { VoiceResult } from "../src/types.ts";
 import { readJson, writeJson } from "../src/util.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 
 const [run, out] = process.argv.slice(2);
 if (!run || !out) throw new Error("usage: freeze-hyde.ts <run> <out.json>");
+assertPrivateOut(out, "書き出す先", "data/local/units/<名前>.json");
 const rs = readJson<VoiceResult[]>(join(run, "results.json"));
 const map = Object.fromEntries(rs.filter((r) => r.hyde !== undefined).map((r) => [r.id, r.hyde ?? null]));
 writeJson(out, map);

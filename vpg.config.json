@@ -1,31 +1,127 @@
 {
+  "$comment": "勧める設定。LLM の仕事（分割・HyDE・逆HyDE・判定）は、この一式を開いたエージェント（Claude Code・Codex・OpenCode など）が、依頼のファイルを読んで答える（provider: agent。guide/tools.md 5.0）。API で回すときは vpg.api.config.json。機密の声を扱うのは、初回の環境確認でエージェントの環境を認めたあと、providers.agent.allowConfidential を true にしてから。判定は、制度の一覧の全体（約27万字）を前置きに載せず、候補の制度の全文を依頼に入れる方式（judge.catalog: never、prompts/judge_v9h.txt。前置きは短い一覧だけ）。エージェントが依頼ごとに読む量を抑え、渡された文を全部読んで答えられるようにするため。API の設定（vpg.api.config.json）は一覧を前置きに載せる方式（judge_v9）なので、数字を比べるときは方式の違いに注意",
   "domain": {
     "expert": "国の福祉・労働・医療・子育て・教育・法律の制度に詳しい相談支援員",
     "scope": "国の制度や公的な相談窓口"
   },
   "llm": {
-    "reverseHyde": { "provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "medium", "maxTokens": 8000 },
-    "hyde": { "provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "low", "maxTokens": 2000 },
-    "split": { "provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "low", "maxTokens": 4000 },
-    "judge": { "provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "medium", "maxTokens": 8000 },
+    "reverseHyde": {
+      "provider": "agent",
+      "model": "agent"
+    },
+    "hyde": {
+      "provider": "agent",
+      "model": "agent"
+    },
+    "split": {
+      "provider": "agent",
+      "model": "agent"
+    },
+    "judge": {
+      "provider": "agent",
+      "model": "agent"
+    },
     "concurrency": 8,
     "providers": {
-      "anthropic": { "allowConfidential": false }
+      "agent": {
+        "type": "agent",
+        "allowConfidential": false
+      },
+      "anthropic": {
+        "allowConfidential": false
+      }
+    },
+    "chunk": {
+      "provider": "agent",
+      "model": "agent"
     }
   },
-  "embedding": { "model": "Xenova/multilingual-e5-small", "dtype": "q8", "e5Prefix": true },
-  "reverseHyde": { "plainCount": 12, "perPersona": 2, "personas": "config/personas.ja.json" },
-  "split": { "enabled": true },
-  "hyde": { "mode": "single", "count": 5, "combine": "max" },
-  "search": { "rrfK": 60, "judgeTopK": 10, "researchTopK": 30 },
-  "limits": { "maxLlmCallsPerRun": 3000 },
+  "embedding": {
+    "model": "Xenova/bge-m3",
+    "dtype": "q8",
+    "e5Prefix": false,
+    "pooling": "cls"
+  },
+  "reverseHyde": {
+    "plainCount": 12,
+    "perPersona": 2,
+    "personas": "config/personas.ja.json"
+  },
+  "split": {
+    "enabled": true,
+    "style": "v2"
+  },
+  "hyde": {
+    "mode": "single",
+    "count": 5,
+    "combine": "max"
+  },
+  "search": {
+    "rrfK": 60,
+    "judgeTopK": 20,
+    "researchTopK": 30,
+    "weights": {
+      "program": 0.25,
+      "rhyde": 1,
+      "hyde": 1
+    }
+  },
+  "limits": {
+    "maxLlmCallsPerRun": 3000
+  },
   "prompts": {
-    "reverseHydePlain": { "file": "prompts/reverse_hyde_plain.txt", "version": "v1" },
-    "reverseHydePersona": { "file": "prompts/reverse_hyde_persona.txt", "version": "v1" },
-    "split": { "file": "prompts/split.txt", "version": "v1" },
-    "splitV2": { "file": "prompts/split_v2.txt", "version": "v2" },
-    "hyde": { "file": "prompts/hyde.txt", "version": "v1" },
-    "hydeMulti": { "file": "prompts/hyde_multi.txt", "version": "v1" },
-    "judge": { "file": "prompts/judge.txt", "version": "v3" }
+    "reverseHydePlain": {
+      "file": "prompts/reverse_hyde_plain.txt",
+      "version": "v1"
+    },
+    "reverseHydePersona": {
+      "file": "prompts/reverse_hyde_persona.txt",
+      "version": "v1"
+    },
+    "split": {
+      "file": "prompts/split.txt",
+      "version": "v1"
+    },
+    "hyde": {
+      "file": "prompts/hyde.txt",
+      "version": "v1"
+    },
+    "hydeMulti": {
+      "file": "prompts/hyde_multi.txt",
+      "version": "v1"
+    },
+    "judge": {
+      "file": "prompts/judge_v9.txt",
+      "version": "v9"
+    },
+    "splitV2": {
+      "file": "prompts/split_v2.txt",
+      "version": "v2"
+    },
+    "chunk": {
+      "file": "prompts/chunk_program.txt",
+      "version": "c1"
+    },
+    "reverseHydeChunk": {
+      "file": "prompts/reverse_hyde_chunk.txt",
+      "version": "v1"
+    },
+    "judgeDirect": {
+      "file": "prompts/judge_v9h.txt",
+      "version": "v9h"
+    }
+  },
+  "judge": {
+    "style": "v5",
+    "batch": 20,
+    "reasonFirst": true,
+    "candidates": "units",
+    "catalog": "never",
+    "catalogMaxTokens": 96000
+  },
+  "index": {
+    "chunk": true,
+    "chunkVoices": 8,
+    "fullText": true
   }
 }

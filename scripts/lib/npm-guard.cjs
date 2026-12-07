@@ -5,7 +5,7 @@
 "use strict";
 // 道具の引数の名前（test/scripts.test.ts が、道具の parseArgs と食い違っていないかを確かめる）。npm 自身の設定と同じ名前（force、json、help）は入れない
 const OPTIONS = [
-  "agent-model", "agent-queue", "aggregate-only", "banner", "batch", "batch-size", "boot", "bulk-config", "cache-private", "cache-shared", "check-keys", "chunks", "config",
+  "agent-model", "agent-queue", "aggregate-only", "banner", "bulk", "final", "min-count", "overwrite", "batch", "batch-size", "boot", "bulk-config", "cache-private", "cache-shared", "check-keys", "chunks", "config",
   "d-clusters", "dir", "dry-run", "effort", "from", "encoding", "file", "funnel", "gold", "html", "hyde", "hyde-combine", "hyde-count", "hyde-mode", "id-col", "id-only", "index",
   "k", "kinds", "license", "limit", "min", "model", "n", "per", "format", "screen", "no-example", "no-home", "no-publish", "no-split", "no-wiki-vectors", "only", "out", "programs",
   "publish", "quiet", "rep", "run", "score", "search-only", "seed", "sensitivity", "show", "sim", "skip-checks", "split", "strict", "text",

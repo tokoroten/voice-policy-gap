@@ -59,7 +59,7 @@ test("テンプレート：値のない {name} は残す", () => {
 });
 
 test("秘匿データは許可されていないプロバイダに送らない（呼び出す前に止める）", async () => {
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   const dir = mkdtempSync(join(tmpdir(), "vpg-"));
   const llm = new Llm(config, new LlmCache({ shared: dir, private: dir }));
   await assert.rejects(llm.call({ stage: "hyde", prompt: "x", sensitivity: "confidential", bucket: "private", cacheInput: "x", promptVersion: "t" }), ConfidentialBlocked);
@@ -67,7 +67,7 @@ test("秘匿データは許可されていないプロバイダに送らない�
 });
 
 test("キャッシュ：同じ入力は呼び出さずに返し、拒否もキャッシュから再現する", async () => {
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   const dir = mkdtempSync(join(tmpdir(), "vpg-"));
   const cache = new LlmCache({ shared: dir, private: dir });
   const model = config.llm.hyde.model;
@@ -109,7 +109,7 @@ test("思考を切る指定：Sonnet 5.5 は between_tools、Haiku 5.5 は disab
 
 test("判定 v5：指示と制度の一覧を固定の前置き（system）にし、候補は id だけ渡す", async () => {
   const { judgeOnce } = await import("../src/judge.ts");
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   config.judge = { style: "v5" };
   config.prompts.judge = { file: "x", version: "v5", text: "指示 {expert}\n## 制度の一覧\n{catalog}\n<<<USER>>>\n## 困りごと\n{voice}\n## 候補\n{candidates}\n" };
   const prog = (id: string) => ({ id, name: `制度${id}`, summary: `本文${id}`, requirements: [], sources: [] }) as never;
@@ -127,7 +127,7 @@ test("判定 v5：指示と制度の一覧を固定の前置き（system）に�
 });
 
 test("バッチ：呼び出しをためて1つのバッチで送り、結果を呼び出しごとに返す（拒否も扱う）", async () => {
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   const dir = mkdtempSync(join(tmpdir(), "vpg-"));
   const cache = new LlmCache({ shared: dir, private: dir });
   const sent: { custom_id: string; params: { messages: { content: string }[]; fallbacks?: unknown } }[][] = [];
@@ -152,7 +152,7 @@ test("バッチ：呼び出しをためて1つのバッチで送り、結果を�
 
 test("制度のチャンキング：原文に無い引用は捨て、要件を番号で単位に割り当て、文脈を足す", async () => {
   const { chunkPrograms, chunkText } = await import("../src/chunk.ts");
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   config.prompts.chunk = { file: "x", version: "c1", text: "{name}\n{requirements}" };
   const p = { id: "p", name: "職場の調停", summary: "パワハラの調停と、パートの待遇の調停。", body: "パワハラの紛争を調停する。パートの待遇差を調停する。", requirements: [{ field: "other", operator: "text", raw_text: "紛争の当事者である労働者" }, { field: "employment", operator: "in", raw_text: "申請時点でパート・有期雇用労働者" }], sources: [] } as never;
   const units = [
@@ -175,7 +175,7 @@ test("制度のチャンキング：原文に無い引用は捨て、要件を�
 
 test("判定 v5：制度の一覧が大きすぎれば（catalog: auto）、候補の文章を毎回の入力に入れる（judgeDirect）", async () => {
   const { judgeOnce, useCatalog } = await import("../src/judge.ts");
-  const config = loadConfig("vpg.config.json");
+  const config = loadConfig("config/legacy/vpg.v0.config.json");
   config.prompts.judge = { file: "x", version: "v5", text: "指示\n{catalog}\n<<<USER>>>\n{voice}\n{candidates}\n" };
   config.prompts.judgeDirect = { file: "y", version: "v5d", text: "直渡しの指示 {expert}\n<<<USER>>>\n困りごと {voice}\n候補\n{candidates}\n" };
   const prog = (id: string) => ({ id, name: `制度${id}`, summary: "本文".repeat(50), requirements: [{ field: "age", operator: "le", raw_text: `要件${id}` }], sources: [] }) as never;

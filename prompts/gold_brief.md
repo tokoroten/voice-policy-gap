@@ -12,7 +12,7 @@
 
 ## 入力
 - 困りごとは、測定の実行で**固定したもの**（`data/local/units/<名前>.json`。scripts/freeze-units.ts が作る）。id（`<声の id>#<困りごとの番号>`）と文は、そのまま使う。声を分け直さない
-- 出力は `data/local/funnel/gold-<名前>.json`。補助のファイル（入力の一覧、スクリプト、メモ）は `data/local/funnel/work/` に置く。`gold-` で始まる名前にしない。`data/local/` の外に書かない
+- 出力は、依頼で伝えられた回のフォルダ `data/local/funnel/<名前>/` の中の `gold-<名前>.json`（分けて付けたら `gold-<名前>-1.json` など、同じフォルダに）。ほかの回のフォルダや、`data/local/funnel/` の直下には書かない。補助のファイル（入力の一覧、スクリプト、メモ）は `data/local/funnel/<名前>/work/` に置く。`gold-` で始まる名前にしない。`data/local/` の外に書かない
 - ファイルは UTF-8 で読み書きする（Windows の Python などを使うなら encoding="utf-8" を明示する）
 
 ## 探し方（エージェントの探索だけ）

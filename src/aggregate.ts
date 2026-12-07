@@ -12,8 +12,8 @@ export interface RequirementWall {
   pairs: number;
   /** 内容が合うと判定された（困りごと × 制度）の組の数。外れた割合の分母 */
   fitPairs: number;
-  /** 外れた要件の原文の引用と、その回数 */
-  requirements: { text: string; count: number }[];
+  /** 外れた要件の原文の引用と、その回数（組の数）と、元の声の数 */
+  requirements: { text: string; count: number; voices?: number }[];
   /** 外れた元の声の id（声の原文は持たない） */
   voiceIds: string[];
   /** 外れた困りごとの id */
@@ -34,7 +34,7 @@ export interface Summary {
   unmet: { voiceId: string; topic?: string; category: Category; need: string }[];
   topPrograms: { programId: string; programName: string; yes: number }[];
   /** 要件不明：内容は合う（yes / partial）のに要件を判定できなかった組を制度ごとに。deciding は判定が書いた「何が分かれば決まるか」 */
-  undecided: { programId: string; programName: string; pairs: number; deciding: { text: string; count: number }[] }[];
+  undecided: { programId: string; programName: string; pairs: number; voices?: number; deciding: { text: string; count: number; voices?: number }[] }[];
   /** ③（制度を知らない・どこに聞けばよいか分からない）の内訳。confirmed は要件も満たすと言えるもの、undetermined は内容は合うが決め手の事実が書かれていないもの */
   awareness: { confirmed: number; undetermined: number };
   researched: number;
@@ -52,7 +52,11 @@ export function summarize(results: VoiceResult[], ix: ProgramIndex, judgeTopK = 
   const unmet: Summary["unmet"] = [];
   const undecided = new Map<string, Summary["undecided"][number]>();
   const awareness = { confirmed: 0, undetermined: 0 };
+  // 元の声の数（1つの声が複数の困りごとに分かれても1と数える。少ない行を伏せる基準に使う）
+  const voicesOf = new WeakMap<object, Set<string>>();
+  const addVoice = (o: object, v: string) => { const set = voicesOf.get(o) ?? new Set<string>(); set.add(v); voicesOf.set(o, set); };
   for (const r of results) {
+    const vid0 = r.voiceId ?? r.id;
     if (r.category === "③") awareness.confirmed++;
     else if (r.unaware && r.category === "該当（要件不明）") awareness.undetermined++;
     byCategory[r.category]++;
@@ -63,10 +67,12 @@ export function summarize(results: VoiceResult[], ix: ProgramIndex, judgeTopK = 
       if ((j.content_fit === "yes" || j.content_fit === "partial") && j.eligibility === "unknown") {
         const u = undecided.get(j.id) ?? { programId: j.id, programName: ix.byId.get(j.id)?.name ?? j.id, pairs: 0, deciding: [] };
         u.pairs++;
+        addVoice(u, vid0);
         for (const t of j.deciding ?? []) {
-          const e = u.deciding.find((x) => x.text === t);
+          let e = u.deciding.find((x) => x.text === t);
           if (e) e.count++;
-          else u.deciding.push({ text: t, count: 1 });
+          else u.deciding.push((e = { text: t, count: 1 }));
+          addVoice(e, vid0);
         }
         undecided.set(j.id, u);
       }
@@ -79,9 +85,10 @@ export function summarize(results: VoiceResult[], ix: ProgramIndex, judgeTopK = 
         if (!w.voiceIds.includes(vid)) { w.voiceIds.push(vid); w.count++; }
         if (r.needs) w.needs.push(r.needs);
         for (const t of j.failed_requirements) {
-          const e = w.requirements.find((x) => x.text === t);
+          let e = w.requirements.find((x) => x.text === t);
           if (e) e.count++;
-          else w.requirements.push({ text: t, count: 1 });
+          else w.requirements.push((e = { text: t, count: 1 }));
+          addVoice(e, vid0);
         }
         walls.set(j.id, w);
       }
@@ -107,7 +114,8 @@ export function summarize(results: VoiceResult[], ix: ProgramIndex, judgeTopK = 
   }
   const requirementWalls = [...walls.values()].sort((a, b) => b.count - a.count || b.pairs - a.pairs);
   for (const w of requirementWalls) w.fitPairs = fitN.get(w.programId) ?? 0;
-  for (const w of requirementWalls) w.requirements.sort((a, b) => b.count - a.count);
+  for (const w of requirementWalls) { for (const q of w.requirements) q.voices = voicesOf.get(q)?.size ?? 0; w.requirements.sort((a, b) => b.count - a.count); }
+  for (const u of undecided.values()) { u.voices = voicesOf.get(u)?.size ?? 0; for (const d of u.deciding) d.voices = voicesOf.get(d)?.size ?? 0; }
   return {
     total: results.length,
     voices: vids.size,

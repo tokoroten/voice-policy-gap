@@ -1,6 +1,6 @@
-// 設定ファイル（vpg.config.json）。工程ごとのモデル、埋め込み、ペルソナ、プロンプト、費用の上限を外に出す。
+// 設定ファイル（vpg.config.json。API で回すなら vpg.api.config.json、試作の初めの設定は config/legacy/vpg.v0.config.json）。工程ごとのモデル、埋め込み、ペルソナ、プロンプト、費用の上限を外に出す。
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, isAbsolute, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import type { Persona } from "./types.ts";
 import { readJson } from "./util.ts";
 
@@ -85,8 +85,21 @@ interface RawConfig extends Omit<Config, "prompts" | "reverseHyde" | "split" | "
   prompts: Record<PromptKey, { file: string; version: string }> & Partial<Record<OptionalPromptKey, { file: string; version: string }>>;
 }
 
+/** 0.2 で名前を変えた設定（古い実行記録や手順のメモに残る名前を、今の名前に読み替える） */
+export const RENAMED_CONFIGS: Record<string, string> = {
+  "vpg.candidate.config.json": "vpg.config.json",
+  "vpg.candidate-api.config.json": "vpg.api.config.json",
+};
+
 export function loadConfig(path: string): Config {
-  if (!existsSync(path)) throw new Error(`設定ファイルがありません: ${path}`);
+  if (!existsSync(path)) {
+    // フォルダはそのままに、最後のファイルの名前だけを読み替える（道具は完全なパスにしてから渡す）
+    const renamed = RENAMED_CONFIGS[basename(path)];
+    const now = renamed ? join(dirname(path), renamed) : undefined;
+    if (!now || !existsSync(now)) throw new Error(`設定ファイルがありません: ${path}`);
+    console.error(`注意: 設定 ${path} は名前が変わりました。${now} を読みます`);
+    path = now;
+  }
   const base = dirname(resolve(path));
   const at = (p: string) => (isAbsolute(p) ? p : resolve(base, p));
   const raw = readJson<RawConfig>(path);

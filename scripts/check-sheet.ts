@@ -8,7 +8,7 @@
 //   6 一致                判定と正解が合うと一致した組（一致しても正しいとは限らないので、抜き取りで確かめる）
 // 表には声から作った困りごとの文が入る。data/local/ の外に出さない。配布しない
 // usage:
-//   npx tsx scripts/check-sheet.ts --run <analyze の出力> --gold "data/local/funnel/gold-*.json" [--n 15] [--out data/local/funnel/check-sheet.csv]
+//   npx tsx scripts/check-sheet.ts --run <analyze の出力> --gold "data/local/funnel/<名前>/gold-*.json" [--n 15] [--out data/local/funnel/<名前>/check-sheet.csv]
 //   npx tsx scripts/check-sheet.ts --score <記入した表.csv>
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -17,9 +17,10 @@ import { loadIndex } from "../src/programIndex.ts";
 import type { VoiceResult } from "../src/types.ts";
 import { readJson } from "../src/util.ts";
 import { csvCell, parseCsv } from "./lib/csv.ts";
-import { loadGold, type Gold } from "./lib/gold.ts";
+import { freshName, goldDir, loadGold, type Gold } from "./lib/gold.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 
-const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, n: { type: "string", default: "15" }, out: { type: "string", default: "data/local/funnel/check-sheet.csv" }, seed: { type: "string", default: "20261127" }, score: { type: "string" } } });
+const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, n: { type: "string", default: "15" }, out: { type: "string" }, seed: { type: "string", default: "20261127" }, score: { type: "string" } } });
 
 const HEAD = ["番号", "種類", "抽出率", "困りごとの id", "困りごと（声から。配布しない）", "この人の事情", "制度の id", "制度の名前", "判定（システム）", "判定の理由", "正解（エージェント）", "正解の理由", "相談員：内容（合う／一部合う／聞くだけ／合わない／分からない）", "相談員：要件（満たす／満たさない／分からない）", "相談員：ほかに合う制度・メモ"];
 if (o.score) {
@@ -44,6 +45,9 @@ if (o.score) {
 }
 
 if (!o.run || !o.gold) throw new Error("usage: check-sheet.ts --run <dir> --gold <glob> か --score <csv>");
+// 既定は正解と同じ回のフォルダ。記入済みの表を上書きしないよう、同じ名前があれば -2 などを付ける
+const outFile = freshName(o.out ?? `${goldDir(o.gold!)}/check-sheet.csv`);
+assertPrivateOut(outFile, "--out（相談員の確かめの表）", "--out data/local/funnel/<案件>/<実行>/check-sheet.csv");
 const { gold } = loadGold(o.gold);
 const ix = loadIndex(readJson<{ index: { dir: string } }>(join(o.run, "run.json")).index.dir);
 const names = new Map(ix.programs.map((p) => [p.id, p.name]));
@@ -85,5 +89,5 @@ for (const k of kinds) {
     lines.push([++no, k, `${picked.length}/${all.length}`, it.r.id, it.r.unit!.text, it.r.unit!.context, it.pid, it.pid ? names.get(it.pid) ?? "" : "（合う制度は本当に無いか。あれば「合う」とし、メモに制度名）", jl, j?.reason ?? "", gl, f?.reason ?? "", "", "", ""].map(csvCell).join(","));
   }
 }
-writeFileSync(o.out!, "﻿" + lines.join("\r\n") + "\r\n", "utf-8");
-console.log(`書き出しました: ${o.out}（${no}行。Excel で開ける。声から作った文が入るので、data/local の外に出さない）`);
+writeFileSync(outFile, "﻿" + lines.join("\r\n") + "\r\n", "utf-8");
+console.log(`書き出しました: ${outFile}（${no}行。Excel で開ける。声から作った文が入るので、data/local の外に出さない）`);

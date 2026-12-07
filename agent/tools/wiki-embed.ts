@@ -1,6 +1,6 @@
 // LLM Wiki をチャンクごとに手元でベクトルにして保存する（wiki-vectors.ts）。Wiki を変えたら回す。
 // 文が変わっていないチャンクは前のベクトルを使い回すので、2回目からは速い。
-// usage: npx tsx agent/tools/wiki-embed.ts [--wiki <Wiki か版の写しのフォルダ>] [--out <保存先>] [--config vpg.candidate.config.json]
+// usage: npx tsx agent/tools/wiki-embed.ts [--wiki <Wiki か版の写しのフォルダ>] [--out <保存先>] [--config vpg.config.json]
 //   既定：今の Wiki（policy_wiki/）→ policy_wiki_vectors/。版の写し（policy_wiki_snapshots/<版>）を渡すと、保存先は policy_wiki_vectors/<版>/（funnel・d-clusters は実行の記録の版から、この場所を探す）
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";

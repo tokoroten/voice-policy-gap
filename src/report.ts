@@ -14,6 +14,10 @@ export interface ReportOptions {
   /** ページの上に出す注意（試運転、見本の未検証のページの数など） */
   banner?: string;
   judgeTopK?: number;
+  /** 集計だけのレポートで、件数がこれ未満の行（制度、要件、決め手の事実）を伏せる。既定 3 */
+  minCount?: number;
+  /** 集計だけの版の題名に使う名前（実行の名前など。声のファイルの名前は使わない） */
+  title?: string;
 }
 
 const DESCRIPTIONS: Record<Category, string> = {
@@ -66,12 +70,12 @@ function rows(results: VoiceResult[], ix: ProgramIndex, aggregateOnly: boolean):
   }));
 }
 
-function runSection(run: Partial<RunRecord> | undefined): string {
+function runSection(run: Partial<RunRecord> | undefined, hideName = false): string {
   if (!run) return "<p>実行の記録（run.json）がありません。</p>";
   const kv: [string, unknown][] = [
     ["作成", run.createdAt],
     ["ツール", run.tool ? `${run.tool.name} ${run.tool.version}（Node ${run.tool.node}）` : "（記録なし）"],
-    ["声のデータ", run.voices ? `${run.voices.name}（${n(run.voices.count)}件、${run.voices.sensitivity}${run.voices.publishable ? "、公開可" : "、公開不可"}${run.voices.license ? `、${run.voices.license}` : ""}）` : ""],
+    ["声のデータ", run.voices ? `${hideName ? "（ファイルの名前は伏せる）" : run.voices.name}（${n(run.voices.count)}件、${run.voices.sensitivity}${run.voices.publishable ? "、公開可" : "、公開不可"}${run.voices.license ? `、${run.voices.license}` : ""}）` : ""],
     ["声のファイルのハッシュ", run.voices?.sha256 ?? "（記録なし）"],
     ["索引", run.index ? `${run.index.dir}（ID ${run.index.id ?? "記録なし"}、制度 ${run.index.programs}件、文書 ${run.index.docs ?? "?"}件、単位 ${run.index.units ?? "?"}件、${run.index.embeddingModel}${run.index.dtype ? ` ${run.index.dtype}` : ""}）` : ""],
     ["設定", run.config ? `${run.config.path ?? ""}（ハッシュ ${run.config.sha256.slice(0, 16)}）` : "（記録なし）"],
@@ -98,11 +102,15 @@ ${llm ? `<h3>LLM の呼び出し（この実行で新たに呼んだ分。キャ
 ${llm.byStage.map((s) => `<tr><td>${esc(s.stage)}</td><td>${esc(s.model)}</td><td class="num">${n(s.calls)}</td><td class="num">${n(s.input)}</td><td class="num">${n(s.output)}</td><td class="num">${n(s.cacheWrite)}</td><td class="num">${n(s.cacheRead)}</td><td class="num">${n(s.longCalls)}</td><td class="num">${s.costUsd.toFixed(3)}</td></tr>`).join("")}</table>` : ""}`;
 }
 
-function sourcesSection(s: Summary, results: VoiceResult[], ix: ProgramIndex): string {
-  const used = new Set<string>([...s.requirementWalls.map((w) => w.programId), ...s.undecided.map((u) => u.programId)]);
-  for (const r of results) for (const j of r.judgments) if (j.content_fit === "yes" || j.content_fit === "partial") used.add(j.id);
+function sourcesSection(s: Summary, results: VoiceResult[], ix: ProgramIndex, min = 1): string {
+  // 制度ごとに、内容が合うと判定された元の声の数（少ない制度は、集計だけの版では名前も出さない）
+  const voices = new Map<string, Set<string>>();
+  const add = (id: string, v: string) => voices.set(id, (voices.get(id) ?? new Set<string>()).add(v));
+  for (const r of results) for (const j of r.judgments) if (j.content_fit === "yes" || j.content_fit === "partial") add(j.id, r.voiceId ?? r.id);
+  const used = new Set<string>([...voices.keys()].filter((id) => (voices.get(id)?.size ?? 0) >= min));
+  const hiddenN = voices.size - used.size;
   const ps = [...used].flatMap((id) => ix.byId.get(id) ?? []).sort((a, b) => a.name.localeCompare(b.name, "ja"));
-  return `<p>このレポートで、内容が合うと判定された制度（${ps.length}件）。制度データの全体は ${ix.programs.length}件。</p>
+  return `<p>このレポートで、内容が合うと判定された制度（${ps.length}件${hiddenN ? `。声が ${min} 未満の制度 ${hiddenN}件は伏せる` : ""}）。制度データの全体は ${ix.programs.length}件。</p>
 <table><tr><th>制度</th><th>出典</th></tr>${ps.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.sources.map((src) => `<a href="${esc(src.url)}" rel="noopener noreferrer">${esc(src.title ?? src.url)}</a>${src.fetched_at ? `（取得 ${esc(src.fetched_at)}）` : ""}`).join("<br>")}</td></tr>`).join("")}</table>`;
 }
 
@@ -110,10 +118,19 @@ export function renderReport(results: VoiceResult[], ix: ProgramIndex, run: Part
   const s = summarize(results, ix, opt.judgeTopK ?? run?.config?.settings.search.judgeTopK ?? 10);
   const aggregateOnly = !!opt.aggregateOnly;
   const publishable = run?.voices?.publishable ?? false;
-  const title = `照合のレポート：${run?.voices?.name ?? "（名前なし）"}`;
+  const title = `照合のレポート：${(aggregateOnly ? opt.title : run?.voices?.name) ?? "（名前なし）"}`;
   // 集計だけのレポートには、困りごとごとの行（id・主題・区分・判定）を入れない（配る前提のため）
   const data = aggregateOnly ? "[]" : JSON.stringify(rows(results, ix, false)).replace(/</g, "\\u003c");
   const fitTotal = s.requirementWalls.reduce((a, w) => a + w.pairs, 0);
+  // 集計だけのレポートは配る前提なので、件数の少ない行を伏せる（少数の事情は本人が特定されやすい）
+  const MIN = aggregateOnly ? Math.max(1, opt.minCount ?? 3) : 1;
+  // 伏せる基準は、元の声の数（1つの声が複数の困りごとに分かれても1と数える）
+  const walls = s.requirementWalls.filter((w) => w.count >= MIN).map((w) => ({ ...w, requirements: w.requirements.filter((r) => (r.voices ?? r.count) >= MIN) }));
+  const undecided = s.undecided.filter((u) => (u.voices ?? u.pairs) >= MIN).map((u) => ({ ...u, deciding: u.deciding.filter((d) => (d.voices ?? d.count) >= MIN) }));
+  // 区分の表の小さな数は「N 未満」と書く（集計だけの版）
+  const cnt = (v: number | undefined) => (v && v < MIN ? `${MIN} 未満` : n(v ?? 0));
+  const share = (v: number | undefined, t: number) => (v && v < MIN ? "—" : pct(v ?? 0, t));
+  const hidden = (k: number) => (MIN > 1 ? `<p class="muted">声が ${MIN} 人未満の行（制度 ${n(k)}件と、${MIN} 人未満の要件・事実）は、本人が特定されないよう伏せています。</p>` : "");
 
   const html = `<!doctype html>
 <html lang="ja">
@@ -154,42 +171,44 @@ ul.j { margin: 0; padding-left: 1.1em; }
 <body>
 <main>
 <h1>${esc(title)}</h1>
-<p class="lead">人々の声と国の制度を照合し、漏れの候補を出した結果です。判定は「漏れの候補」で、対象と確定するものではありません。最後は人が確かめてください。</p>
-${publishable ? "" : `<div class="banner"><strong>公開できないデータから作ったレポートです。</strong>このファイルを配布・公開しないでください（声のデータの利用条件）。</div>`}
+<p class="lead">人々の声と制度を照合し、漏れの候補を出した結果です。判定は「漏れの候補」で、対象と確定するものではありません。最後は人が確かめてください。</p>
+${aggregateOnly ? "" : publishable ? "" : `<div class="banner"><strong>公開できないデータから作ったレポートです。</strong>このファイルを配布・公開しないでください（声のデータの利用条件）。</div>`}
 ${opt.banner ? `<div class="banner">${esc(opt.banner)}</div>` : ""}
-${aggregateOnly ? `<div class="banner">集計だけのレポートです。判定の言い換え（困りごとの要約、判定の理由）は載せていません。</div>` : ""}
+${aggregateOnly ? `<div class="banner">集計だけの版です。声の原文、一件ずつの困りごとの言い換え、判定の理由は載せていません。声が ${MIN} 人未満の行は伏せています。渡してよい範囲（庁内だけ、など）は、現場の決まりに従ってください。</div>` : ""}
 
 <div class="cards">
   <div class="card"><div class="v">${n(s.voices)}</div><div class="k">声</div></div>
   <div class="card"><div class="v">${n(s.total)}</div><div class="k">${s.byVoice ? "困りごと（と、困りごとのなかった声）" : "照合した声"}</div></div>
   <div class="card"><div class="v">${n(s.requirementWalls.length)}</div><div class="k">要件の壁が出た制度</div></div>
-  <div class="card"><div class="v">${n(s.refused)}</div><div class="k">判定不能</div></div>
+  <div class="card"><div class="v">${cnt(s.refused)}</div><div class="k">判定不能</div></div>
 </div>
 
 <h2>1. 区分ごとの件数</h2>
 <p class="muted">区分は判定の結果から規則で決めています（設計書 3章）。${s.byVoice ? "「声の件数」は、その区分の困りごとを1つでも含む声の数です（1つの声に複数の困りごとがあるため、足しても声の数になりません）。" : ""}</p>
 <table><tr><th>区分</th><th>意味</th><th class="num">件数</th><th class="num">割合</th>${s.byVoice ? `<th class="num">声の件数</th>` : ""}</tr>
-${CATEGORIES.filter((c) => s.byCategory[c] || s.byVoice?.containing[c]).map((c) => `<tr><td>${esc(c)}</td><td>${esc(DESCRIPTIONS[c])}</td><td class="num">${n(s.byCategory[c])}</td><td class="num">${pct(s.byCategory[c], s.total)}</td>${s.byVoice ? `<td class="num">${n(s.byVoice.containing[c])}</td>` : ""}</tr>`).join("")}
+${CATEGORIES.filter((c) => s.byCategory[c] || s.byVoice?.containing[c]).map((c) => `<tr><td>${esc(c)}</td><td>${esc(DESCRIPTIONS[c])}</td><td class="num">${cnt(s.byCategory[c])}</td><td class="num">${share(s.byCategory[c], s.total)}</td>${s.byVoice ? `<td class="num">${cnt(s.byVoice.containing[c])}</td>` : ""}</tr>`).join("")}
 </table>
 <p class="muted">候補を広げて判定し直したもの: ${n(s.researched)}件（漏れになりそうなときは、検索の件数を増やして判定し直します）。</p>
 
 <h2>2. 要件の壁</h2>
 <p class="muted">内容は合うのに、要件で外れると判定された制度です。「声」は外れた元の声の数、「組」は外れた（困りごと × 制度）の数と、内容が合うと判定された組の数です。外れた要件は、判定が制度の要件の原文から引用したものです。</p>
-${s.requirementWalls.length ? `<table><tr><th>制度</th><th class="num">声</th><th class="num">組（外れた / 合った）</th><th>外れた要件（多い順）</th></tr>
-${s.requirementWalls.map((w) => `<tr><td>${esc(w.programName)}</td><td class="num">${n(w.count)}</td><td class="num">${n(w.pairs)} / ${n(w.fitPairs)}（${pct(w.pairs, w.fitPairs)}）</td><td><ul class="j">${w.requirements.slice(0, 4).map((r) => `<li>${esc(r.text)}（${n(r.count)}）</li>`).join("")}</ul></td></tr>`).join("")}
-</table><p class="muted">外れた組の合計: ${n(fitTotal)}</p>` : "<p>要件の壁は出ませんでした。</p>"}
+${walls.length ? `<table><tr><th>制度</th><th class="num">声</th><th class="num">組（外れた / 合った）</th><th>外れた要件（多い順）</th></tr>
+${walls.map((w) => `<tr><td>${esc(w.programName)}</td><td class="num">${n(w.count)}</td><td class="num">${n(w.pairs)} / ${n(w.fitPairs)}（${pct(w.pairs, w.fitPairs)}）</td><td><ul class="j">${w.requirements.slice(0, 4).map((r) => `<li>${esc(r.text)}（${n(r.count)}）</li>`).join("")}</ul></td></tr>`).join("")}
+</table><p class="muted">外れた組の合計: ${n(fitTotal)}</p>` : s.requirementWalls.length ? "" : "<p>要件の壁は出ませんでした。</p>"}
+${hidden(s.requirementWalls.length - walls.length)}
 
 <h2>3. 要件不明：何が分かれば決まるか</h2>
 <p class="muted">内容は合うのに、要件を満たすかを決める事実が書かれていなかった組です。判定が書いた「何が分かれば決まるか」を、多い順に並べています。支援者が追加で聞くべきことの候補になります。</p>
-${s.undecided.length ? `<table><tr><th>制度</th><th class="num">組</th><th>何が分かれば決まるか（多い順）</th></tr>
-${s.undecided.slice(0, 30).map((u) => `<tr><td>${esc(u.programName)}</td><td class="num">${n(u.pairs)}</td><td><ul class="j">${u.deciding.slice(0, 4).map((d) => `<li>${esc(d.text)}（${n(d.count)}）</li>`).join("")}</ul></td></tr>`).join("")}
-</table>${s.undecided.length > 30 ? `<p class="muted">ほか ${n(s.undecided.length - 30)}件の制度</p>` : ""}` : "<p>要件不明の組はありませんでした。</p>"}
+${undecided.length ? `<table><tr><th>制度</th><th class="num">組</th><th>何が分かれば決まるか（多い順）</th></tr>
+${undecided.slice(0, 30).map((u) => `<tr><td>${esc(u.programName)}</td><td class="num">${n(u.pairs)}</td><td><ul class="j">${u.deciding.slice(0, 4).map((d) => `<li>${esc(d.text)}（${n(d.count)}）</li>`).join("")}</ul></td></tr>`).join("")}
+</table>${undecided.length > 30 ? `<p class="muted">ほか ${n(undecided.length - 30)}件の制度</p>` : ""}` : s.undecided.length ? "" : "<p>要件不明の組はありませんでした。</p>"}
+${hidden(s.undecided.length - undecided.length)}
 
 <h2>4. ③ 認知の漏れの内訳</h2>
 <p class="muted">本人が制度を知らない、どこに聞けばよいか分からないと書いている困りごとです（声の中の表現から検出）。判定は、書かれていない事実を補って「対象になる」とすることがあるため、言い切れるものと、決め手の事実が書かれていないものを分けています。</p>
 <table><tr><th>内訳</th><th class="num">件数</th></tr>
-<tr><td>対象と言い切れる（区分 ③）</td><td class="num">${n(s.awareness.confirmed)}</td></tr>
-<tr><td>内容は合うが、要件を決める事実が書かれていない</td><td class="num">${n(s.awareness.undetermined)}</td></tr>
+<tr><td>対象と言い切れる（区分 ③）</td><td class="num">${cnt(s.awareness.confirmed)}</td></tr>
+<tr><td>内容は合うが、要件を決める事実が書かれていない</td><td class="num">${cnt(s.awareness.undetermined)}</td></tr>
 </table>
 
 ${aggregateOnly ? "" : `<h2>5. ① 中身のある制度が見つからなかった困りごと</h2>
@@ -207,10 +226,10 @@ ${aggregateOnly ? `<p>集計だけのレポートなので、困りごとごと�
 
 <h2>${aggregateOnly ? "6" : "7"}. 実行の記録</h2>
 <p class="muted">同じ結果を作り直すための記録です。設定・プロンプト・索引・声のファイルのハッシュが同じなら、同じ手順で照合しています。</p>
-${runSection(run)}
+${runSection(run, aggregateOnly)}
 
 <h2>${aggregateOnly ? "7" : "8"}. 制度の出典</h2>
-${sourcesSection(s, results, ix)}
+${sourcesSection(s, results, ix, MIN)}
 
 <h2>${aggregateOnly ? "8" : "9"}. 限界</h2>
 <ul>

@@ -6,9 +6,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { VoiceResult, VoiceUnit } from "../src/types.ts";
 import { readJson, writeJson } from "../src/util.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 
 const [run, out] = process.argv.slice(2);
 if (!run || !out) throw new Error("usage: freeze-units.ts <run> <out.json>");
+assertPrivateOut(out, "書き出す先", "data/local/units/<名前>.json");
 const units: VoiceUnit[] = readJson<VoiceResult[]>(join(run, "results.json"))
   .filter((r) => r.unit)
   .map((r) => ({ id: r.id, voiceId: r.voiceId ?? r.id.split("#")[0]!, topic: r.topic, ...(r.unit as Omit<VoiceUnit, "id" | "voiceId" | "topic">) }));

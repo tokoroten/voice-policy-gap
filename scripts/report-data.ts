@@ -9,7 +9,7 @@
 // 出力：<out>/layers.json（集計と、困りごとごとの層。文は入れない）、<out>/layers.md（レポートに貼る表）
 // 声の文（分割の文・文脈・引用・HyDE）は入れない。載せるのは制度の名前、件数、主題、正解づけが行政の言葉で書いた要るもの（40字未満）だけ。
 // それでも声から作った集計なので、data/local の外に出すのは、声が少ないクラスタを伏せた layers.md だけにする（--min 未満のクラスタは伏せる）
-// usage: npx tsx scripts/report-data.ts --funnel data/local/funnel/funnel-<名前>-k3.json [--d-clusters data/local/funnel/d-clusters.json] [--out data/local/report/<名前>] [--min 3] [--top 8]
+// usage: npx tsx scripts/report-data.ts --funnel data/local/funnel/<名前>/funnel-k3.json [--d-clusters data/local/funnel/<名前>/d-clusters.json] [--out data/local/report/<名前>] [--min 3] [--top 8]
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -17,9 +17,11 @@ import { loadIndex } from "../src/programIndex.ts";
 import type { VoiceResult } from "../src/types.ts";
 import { summarize, type Summary } from "../src/aggregate.ts";
 import { readJson, writeJson } from "../src/util.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 
 const { values: o } = parseArgs({ options: { funnel: { type: "string" }, "d-clusters": { type: "string" }, out: { type: "string" }, min: { type: "string", default: "3" }, top: { type: "string", default: "8" } } });
 if (!o.funnel) throw new Error("usage: report-data.ts --funnel <funnel の出力.json> [--d-clusters <d-clusters.json>] [--out <フォルダ>] [--min 3]");
+if (o.out) assertPrivateOut(o.out, "--out", "--out data/local/report/<名前>");
 const MIN = Number(o.min), TOP = Number(o.top);
 type Row = { id: string; voice: string; stage: string; gold: string[]; reach: Record<string, boolean>; need?: string; ng: string[]; judged: string[] };
 const fn = readJson<{ k: number; run: string; gold: string[]; index: string; rows: Row[] }>(o.funnel);

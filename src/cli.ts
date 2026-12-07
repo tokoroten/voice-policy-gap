@@ -1,5 +1,5 @@
 #!/usr/bin/env -S npx tsx
-// 開発・保守用の CLI（design.md 7章）。利用者の入口は MCP サーバーで、ここは制度の取り込み・索引・評価・一括分析の確認に使う。
+// 測定の道具の CLI（design.md 7章）。利用者の入口はエージェント（一番上の AGENTS.md から agent/AGENTS.md）で、エージェントがこの道具を回す。制度の取り込み・索引・照合・レポートに使う。
 //
 //   vpg index   --programs data/programs --out data/work/index
 //   vpg eval    --index data/work/index
@@ -7,7 +7,7 @@
 //   vpg summary --run data/local/runs/x
 //   vpg report  --run data/local/runs/x
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { summarize, printSummary } from "./aggregate.ts";
 import { analyze } from "./analyze.ts";
@@ -25,28 +25,29 @@ import type { HydeDoc } from "./hyde.ts";
 import type { ProgramChunk, Sensitivity, VoiceResult, VoiceUnit } from "./types.ts";
 import { AgentPending, log, readJson, writeJson } from "./util.ts";
 import { DEFAULT_QUEUE, queueStatus } from "./agentQueue.ts";
-import { assertPrivateOut } from "./privateOut.ts";
+import { assertPrivateOut, isUnderRepo } from "./privateOut.ts";
+import { findLeaks, hasToken } from "./reportGuard.ts";
 
 const USAGE = `使い方:
   vpg index   --programs <ファイルかフォルダ> --out <索引のフォルダ>
   vpg eval    --index <索引のフォルダ> [--out <結果の JSON>]
   vpg analyze --index <索引のフォルダ> --voices <声のファイル> --out <出力のフォルダ>
-              --sensitivity public|confidential [--publish | --no-publish] [--license <文字列>]
+              --sensitivity public|confidential [--publish | --no-publish] [--license <文字列>] [--overwrite（終わった実行の結果を作り直すときだけ）]
               [--id-col id] [--text-col text] [--topic-col topic] [--encoding utf-8|shift_jis]
               [--limit N] [--search-only] [--split | --no-split]
               [--units <固定した困りごと.json>] [--hyde <固定した HyDE.json>]（再現性のため。freeze-units.ts・freeze-hyde.ts が作る）
               [--rep <名前>]（同じ入力で判定を繰り返すとき、回ごとに変える。判定のキャッシュを回ごとに分ける。例：--rep 2）
   vpg agent-status [--agent-queue data/local/agent-queue] [--batch-size N]（提供者が agent のとき、答えを待っている依頼。--batch-size でサブエージェントに渡す組を <置き場所>/work/batch-*.txt に書く）
   vpg summary --run <analyze の出力フォルダ>
-  vpg report  --run <analyze の出力フォルダ> [--index <索引のフォルダ（既定は run.json の索引）>] [--out <HTML（既定は <run>/report.html）>] [--aggregate-only]
+  vpg report  --run <analyze の出力フォルダ> [--index <索引のフォルダ（既定は run.json の索引）>] [--out <HTML（既定は <run>/report.html）>] [--aggregate-only（集計だけ。agent/voice_result/ に書くときは必ずこの形）] [--min-count 3（集計だけの形で、件数がこれ未満の行を伏せる）]
 共通: [--agent-queue <依頼の置き場所（既定 data/local/agent-queue）>] [--agent-model <答えたエージェントとモデル。run.json に残す。例 "claude-code 2.1 / claude-opus-5-5">]
-      [--batch（Message Batches API で送る。料金が半分、結果は数分〜最大24時間）] [--config vpg.candidate.config.json] [--hyde-mode single|types|types+assume] [--hyde-count 5] [--hyde-combine max|mean] [--cache-shared data/work/cache] [--cache-private data/local/cache]`;
+      [--batch（Message Batches API で送る。料金が半分、結果は数分〜最大24時間）] [--config vpg.config.json] [--hyde-mode single|types|types+assume] [--hyde-count 5] [--hyde-combine max|mean] [--cache-shared data/work/cache] [--cache-private data/local/cache]`;
 
 const { positionals, values: a } = parseArgs({
   allowPositionals: true,
   options: {
-    // 既定は勧める設定（判定 v9、bge-m3）。vpg.config.json は試作の初めの設定で、比べるときだけ使う
-    config: { type: "string", default: "vpg.candidate.config.json" },
+    // 既定は勧める設定（判定 v9、bge-m3）。試作の初めの設定は config/legacy/vpg.v0.config.json（比べるときだけ使う）
+    config: { type: "string", default: "vpg.config.json" },
     // analyze：判定を繰り返す回の名前。判定のキャッシュのキーに入れ、回ごとに LLM を呼び直す（揺れを測るため）
     rep: { type: "string" },
     // 提供者が agent のとき：依頼の置き場所と、答えたエージェント（run.json に残す）
@@ -71,6 +72,7 @@ const { positionals, values: a } = parseArgs({
     sensitivity: { type: "string" },
     publish: { type: "boolean" },
     "no-publish": { type: "boolean" },
+    overwrite: { type: "boolean" },
     license: { type: "string" },
     "id-col": { type: "string" },
     "text-col": { type: "string" },
@@ -86,6 +88,7 @@ const { positionals, values: a } = parseArgs({
     "no-split": { type: "boolean" },
     help: { type: "boolean", short: "h" },
     "aggregate-only": { type: "boolean" },
+    "min-count": { type: "string" },
   },
 });
 
@@ -150,12 +153,26 @@ async function main() {
     const indexDir = a.index ?? run?.index?.dir;
     if (!indexDir) throw new Error("索引のフォルダが分かりません。--index で指定してください");
     const ix = loadIndex(indexDir);
-    const { html, summary } = renderReport(readJson<VoiceResult[]>(join(dir, "results.json")), ix, run, { aggregateOnly: !!a["aggregate-only"], banner: a.banner });
     const out = a.out ?? join(dir, "report.html");
     assertPrivateOut(out, "--out（レポートの置き場所）", "--out agent/voice_result/report-<名前>.html", ["data/local", "agent/voice_result"]);
+    // 利用者に渡す場所（agent/voice_result/）には、集計だけの形しか書かない（困りごとごとの言い換えと理由を載せない）
+    const toResult = isUnderRepo(out, "agent/voice_result");
+    if (toResult && !a["aggregate-only"]) log("注意: agent/voice_result/ に書くので、集計だけの形にします（困りごとごとの根拠つきの版は、--out を data/local/ の下にして作る）");
+    const aggregateOnly = toResult || !!a["aggregate-only"];
+    const results = readJson<VoiceResult[]>(join(dir, "results.json"));
+    // 集計だけの版の題名は、実行の名前（声のファイルの名前は、相談者や施設の名前を含みうるので使わない）
+    const { html, summary } = renderReport(results, ix, run, { aggregateOnly, banner: a.banner, minCount: a["min-count"] ? Number(a["min-count"]) : undefined, title: basename(resolve(dir)).replace(/-r[0-9]+$/, "") });
+    // 利用者に渡す場所に書く前に、声の原文と id が入っていないかを確かめる（通らなければ書かない）
+    if (toResult) {
+      const found = findLeaks(html, results);
+      // 声のファイルの名前（短すぎる名前は、ほかの文と偶然重なるので見ない）
+      const name = run?.voices?.name && run.voices.name.length >= 4 && hasToken(html, run.voices.name) ? run.voices.name : undefined;
+      if (found.leaks.length || found.ids.length || name)
+        throw new Error(`レポートに、声の原文 ${found.leaks.length}件、困りごと・声の id ${found.ids.length}件${name ? "、声のファイルの名前" : ""}が入っていたので、${out} には書きませんでした（--banner などに声の文や id を書いていないか確かめる）`);
+    }
     mkdirSync(dirname(resolve(out)), { recursive: true });
     writeFileSync(out, html, "utf-8");
-    log(`レポートを書き出しました: ${out}（結果 ${summary.total}件、要件の壁 ${summary.requirementWalls.length}制度${run?.voices && !run.voices.publishable ? "。公開できないデータから作ったので、配布しないでください" : ""}）`);
+    log(`レポートを書き出しました: ${out}（結果 ${summary.total}件、要件の壁 ${summary.requirementWalls.length}制度${aggregateOnly ? "。集計だけの版" : run?.voices && !run.voices.publishable ? "。根拠つきの版で、公開できないデータから作ったので、配布しないでください" : ""}）`);
     return;
   }
 
@@ -167,6 +184,9 @@ async function main() {
   if (a["hyde-count"]) config.hyde.count = Number(a["hyde-count"]);
   if (a["hyde-combine"]) config.hyde.combine = a["hyde-combine"] as Config["hyde"]["combine"];
   if (!["single", "types", "types+assume"].includes(config.hyde.mode)) throw new Error("--hyde-mode は single / types / types+assume です");
+  // 声の入る置き場所（依頼の置き場所、非公開のキャッシュ）を、書き始める前に確かめる
+  assertPrivateOut(a["cache-private"]!, "--cache-private（声の入るキャッシュ）", "--cache-private data/local/cache");
+  assertPrivateOut(a["agent-queue"]!, "--agent-queue（エージェントへの依頼の置き場所）", "--agent-queue data/local/agent-queue");
   const cache = new LlmCache({ shared: a["cache-shared"]!, private: a["cache-private"]! });
   // --batch：Message Batches API で送る（料金が半分。工程ごとに呼び出しをためて、まとめて送る）
   if (a.batch) config.llm.concurrency = 1_000_000;
@@ -234,7 +254,11 @@ async function main() {
       if (a.limit) set.voices = set.voices.slice(0, Number(a.limit));
       const out = need("out");
       assertPrivateOut(out, "--out（測定の結果の置き場所）", "--out data/local/runs/<名前>");
-      if (existsSync(join(out, "results.json"))) log(`上書きします: ${out}`);
+      // 終わった実行の結果を、うっかり上書きしない（同じ名前で測り直すと、前の結果と比べられなくなる）
+      if (existsSync(join(out, "results.json"))) {
+        if (!a.overwrite) throw new Error(`${out} には、終わった実行の結果があります。新しい名前（例 ${out.replace(/[\\/]+$/, "")}-2）にしてください。作り直すと決めたときだけ --overwrite を付けます`);
+        log(`上書きします: ${out}`);
+      }
       const results: VoiceResult[] = await analyze(set, ix, config, llm, embedder, { searchOnly: a["search-only"], split: a.split ? true : a["no-split"] ? false : undefined, units: a.units ? readJson<VoiceUnit[]>(a.units) : undefined, hyde: a.hyde ? readJson<Record<string, HydeDoc[] | null>>(a.hyde) : undefined });
       const summary = summarize(results, ix, config.search.judgeTopK);
       writeJson(join(out, "results.json"), results);

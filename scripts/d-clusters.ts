@@ -5,7 +5,7 @@
 // 入力：エージェントの正解（need_if_none）。--run を足すと、判定が「話を聞く窓口だけ」「中身のある制度なし」とした困りごとの unmet_need も使う
 // 声の数が --min 未満のクラスタは、公開する報告では伏せる（声の提供元の基準で決める）
 // 出力の CSV には、声から作った要約が入る。data/local/ の外に出さない
-// usage: npx tsx scripts/d-clusters.ts --gold "data/local/funnel/gold-*.json" [--run <analyze の出力>] [--sim 0.7] [--min 3] [--out data/local/funnel/d-clusters]
+// usage: npx tsx scripts/d-clusters.ts --gold "data/local/funnel/<名前>/gold-*.json" [--run <analyze の出力>] [--sim 0.7] [--min 3] [--out data/local/funnel/<名前>/d-clusters]
 //          [--vectors <Wiki のベクトル（既定は --run の Wiki の版から探す）>] [--no-wiki-vectors]
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,11 +14,15 @@ import { Embedder } from "../src/embed.ts";
 import type { VoiceResult } from "../src/types.ts";
 import { readJson } from "../src/util.ts";
 import { embeddingConfig, findVectors, searchVectors } from "../agent/tools/wiki-vectors.ts";
-import { loadGold } from "./lib/gold.ts";
+import { goldDir, loadGold } from "./lib/gold.ts";
 import { toCsv } from "./lib/csv.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 
-const { values: o } = parseArgs({ options: { gold: { type: "string" }, run: { type: "string" }, sim: { type: "string", default: "0.7" }, min: { type: "string", default: "3" }, out: { type: "string", default: "data/local/funnel/d-clusters" }, boot: { type: "string", default: "2000" }, config: { type: "string" }, vectors: { type: "string" }, "no-wiki-vectors": { type: "boolean" } } });
+const { values: o } = parseArgs({ options: { gold: { type: "string" }, run: { type: "string" }, sim: { type: "string", default: "0.7" }, min: { type: "string", default: "3" }, out: { type: "string" }, boot: { type: "string", default: "2000" }, config: { type: "string" }, vectors: { type: "string" }, "no-wiki-vectors": { type: "boolean" } } });
 if (!o.gold && !o.run) throw new Error("usage: d-clusters.ts --gold <glob> [--run <dir>] [--sim 0.7] [--min 3]");
+// 既定は正解と同じ回のフォルダ
+o.out ??= o.gold ? `${goldDir(o.gold)}/d-clusters` : "data/local/funnel/d-clusters";
+assertPrivateOut(o.out!, "--out", "--out data/local/funnel/<案件>/<実行>/d-clusters");
 const SIM = Number(o.sim), MIN = Number(o.min);
 
 type Item = { id: string; voice: string; need: string; source: "正解" | "判定" };

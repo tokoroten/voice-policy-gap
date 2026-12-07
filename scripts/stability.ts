@@ -3,7 +3,7 @@
 //   入力が同じか      困りごとの文、HyDE（run.json の fixed）、候補の並び
 //   一つひとつの揺れ  区分が変わった割合、「合う」の組の一致（Jaccard）、yes の組の一致
 //   集計の揺れ        区分ごとの件数（実行ごと）。--gold を付けると、正解に対する届く割合・選ぶ割合も
-// usage: npx tsx scripts/stability.ts <実行 A> <実行 B> [<実行 C> ...] [--gold "data/local/funnel/gold-*.json"] [--k 3]
+// usage: npx tsx scripts/stability.ts <実行 A> <実行 B> [<実行 C> ...] [--gold "data/local/funnel/<名前>/gold-*.json"] [--k 3]
 import { readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";

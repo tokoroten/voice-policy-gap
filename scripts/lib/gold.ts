@@ -1,5 +1,5 @@
 // 正解（gold）のファイルを読む。funnel・check-sheet・stability・d-clusters で共通。
-// - 指定はファイルか、名前に * を1つ含む型（例："data/local/funnel/gold-*.json"）
+// - 指定はファイルか、名前に * を1つ含む型（例："data/local/funnel/<名前>/gold-*.json"）
 // - 型に合ったファイルが正解の形（{id, fits[]} の配列）でなければ止める。補助のファイル（入力の一覧など）を黙って正解として読まないため
 // - 同じ困りごとの id が2つのファイルにあれば止める（どちらを使うか決められないため）
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -24,6 +24,8 @@ const isGold = (x: unknown): x is Gold => !!x && typeof x === "object" && typeof
 
 export function loadGold(pattern: string): { files: string[]; gold: Map<string, Gold> } {
   const files = goldFiles(pattern);
+  // 回をまたいだ指定（data/local/funnel/gold-*.json）は、前の回の正解が混ざるので注意を出す（guide/tools.md 5.0）
+  if (/(^|[\\/])data[\\/]local[\\/]funnel[\\/]gold-[^\\/]*\*/.test(pattern)) console.error(`注意: 正解の指定（${pattern}）が回ごとのフォルダの外です。前の回の正解が混ざらないよう、data/local/funnel/<名前>/gold-*.json にしてください（読んだファイル ${files.length}）`);
   const gold = new Map<string, Gold>();
   const from = new Map<string, string>();
   for (const f of files) {
@@ -38,4 +40,16 @@ export function loadGold(pattern: string): { files: string[]; gold: Map<string, 
     }
   }
   return { files, gold };
+}
+
+/** 正解の指定（ファイルか型）が置かれた回のフォルダ。出力先を省いたときの既定に使う（guide/tools.md 5.0） */
+export function goldDir(pattern: string): string {
+  return dirname(pattern.replace(/\\/g, "/"));
+}
+
+/** 同じ名前のファイルがあれば、-2、-3 … を付けた名前にする（記入済みの表などを上書きしない） */
+export function freshName(file: string): string {
+  if (!existsSync(file)) return file;
+  const m = /^(.*?)(\.[^./\\]+)?$/.exec(file)!;
+  for (let i = 2; ; i++) { const f = `${m[1]}-${i}${m[2] ?? ""}`; if (!existsSync(f)) return f; }
 }

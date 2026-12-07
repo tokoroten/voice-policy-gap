@@ -7,7 +7,7 @@
 //   D：エージェントでも合う制度が無い（話を聞く窓口だけ／何も無い）→ 台帳で調べる（内容的なズレの候補）
 // LLM は使わない（埋め込みは手元。HyDE は実行の結果から）。割合には、声の単位のブートストラップで 95% 区間を付ける。
 //
-// usage: npx tsx scripts/funnel.ts --run <analyze の出力> --gold "data/local/funnel/gold-*.json" [--k 3] [--out data/local/funnel/funnel.json]
+// usage: npx tsx scripts/funnel.ts --run <analyze の出力> --gold "data/local/funnel/<名前>/gold-*.json" [--k 3] [--out data/local/funnel/<名前>/funnel-k3.json]
 //          [--config <設定（既定は run.json の設定）>] [--vectors <Wiki のベクトル（既定は run.json の Wiki の版から探す）>] [--no-wiki-vectors]
 //          [--voices <声のファイル（既定は run.json の場所。声を voice_processed/ に移したあとは指定する）>]
 // 探し手の材料（Wiki のベクトル、声のファイル）が見つからないときは止める（黙って 0% と出さない）。Wiki の探し手を使わないときは --no-wiki-vectors
@@ -23,17 +23,21 @@ import { ROUTES } from "../src/search.ts";
 import { unitText } from "../src/split.ts";
 import type { VoiceResult } from "../src/types.ts";
 import { readJson, writeJson } from "../src/util.ts";
+import { assertPrivateOut } from "../src/privateOut.ts";
 import { findVectors, searchVectors } from "../agent/tools/wiki-vectors.ts";
-import { loadGold } from "./lib/gold.ts";
+import { goldDir, loadGold } from "./lib/gold.ts";
 
-const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, k: { type: "string", default: "3" }, config: { type: "string" }, voices: { type: "string" }, "no-wiki-vectors": { type: "boolean" }, out: { type: "string", default: "data/local/funnel/funnel.json" }, boot: { type: "string", default: "2000" }, vectors: { type: "string" } } });
+const { values: o } = parseArgs({ options: { run: { type: "string" }, gold: { type: "string" }, k: { type: "string", default: "3" }, config: { type: "string" }, voices: { type: "string" }, "no-wiki-vectors": { type: "boolean" }, out: { type: "string" }, boot: { type: "string", default: "2000" }, vectors: { type: "string" } } });
 if (!o.run || !o.gold) throw new Error("usage: funnel.ts --run <dir> --gold <file or glob>");
+// 既定は正解と同じ回のフォルダ
+o.out ??= `${goldDir(o.gold)}/funnel-k${o.k}.json`;
+assertPrivateOut(o.out!, "--out", "--out data/local/funnel/<案件>/<実行>/funnel.json");
 const K = Number(o.k);
 if (existsSync(".env")) process.loadEnvFile(".env");
 type RunJson = { config?: { path?: string }; index: { dir: string; wiki?: { dir: string; snapshot?: string } }; voices?: { file?: string } };
 const runJson = readJson<RunJson>(join(o.run, "run.json"));
 // 埋め込みは実行と同じ設定で計算する（既定は run.json に残った設定）
-const config = loadConfig(o.config ?? runJson.config?.path ?? "vpg.candidate.config.json");
+const config = loadConfig(o.config ?? runJson.config?.path ?? "vpg.config.json");
 const ix = loadIndex(runJson.index.dir);
 const { files: goldFiles, gold } = loadGold(o.gold);
 const known = new Set(ix.programs.map((p) => p.id));
