@@ -154,7 +154,7 @@ Everything else is used by the agent, and you can leave it alone.
 
 ## Support
 
-Developed with the support of OVA, a specified nonprofit corporation in Japan.
+Developed with the support of [OVA](https://ova-japan.org/), a specified nonprofit corporation in Japan.
 
 ## License
 
