@@ -152,6 +152,10 @@ Everything else is used by the agent, and you can leave it alone.
 - Topic discovery and summarization draw on TopicGPT, LLooM, GoalEx, TnT-LLM, Google Jigsaw's Sensemaker, and divcon (`agent/guide/bulk.md` 4.7.1)
 - The policy wiki follows the idea of an LLM-maintained wiki (`docs/wiki-design.md`)
 
+## Support
+
+Developed with the support of OVA, a specified nonprofit corporation in Japan.
+
 ## License
 
 [MIT](LICENSE) for the code and the playbook. The source documents under `examples/*/policy_processed/` are copies of documents published by their issuers and are not covered by the MIT License; each file states its source and terms of use at the top.

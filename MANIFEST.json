@@ -1,16 +1,16 @@
 {
  "name": "voice-policy-gap",
  "version": "0.2.0",
- "build": "voice-policy-gap-0.2.0-20261207",
- "createdAt": "2026-12-07T12:13:35.804Z",
+ "build": "voice-policy-gap-0.2.0-20261209",
+ "createdAt": "2026-12-08T18:38:38.803Z",
  "node": "v22.15.0",
  "example": {
   "dir": "examples/policy-wiki-national",
   "excludedSources": 21
  },
  "files": 382,
- "bytes": 4578476,
- "contentSha256": "aa4e8f6850699b51",
+ "bytes": 4578656,
+ "contentSha256": "16c8fa871f6a945a",
  "scanWarnings": [],
  "list": [
   {
@@ -1665,13 +1665,13 @@
   },
   {
    "path": "README.en.md",
-   "bytes": 15989,
-   "sha256": "3669554740b88c4b44e1899cd2c27f20db895de0acd2a90f1b856dd66ffbd0b2"
+   "bytes": 16081,
+   "sha256": "f9db8593b0b77e51ba5471a3b08bc0f092597b78db2c18e8079ac22597fd85a1"
   },
   {
    "path": "README.md",
-   "bytes": 17355,
-   "sha256": "c1fe9f34d009c0e0b705d83d4873ca819a27808bb9b8d1219331fecbd0f76148"
+   "bytes": 17443,
+   "sha256": "c87a9bc90fb622dfaa65a2806243864725bf41c9f2c378793a70e54f4d421173"
   },
   {
    "path": "scripts/check-sheet.ts",

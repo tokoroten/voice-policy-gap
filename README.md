@@ -150,6 +150,10 @@ flowchart TB
 - 話題づくりと要約：TopicGPT、LLooM、GoalEx、TnT-LLM、Google Jigsaw の Sensemaker、divcon の考え方を参考にしています（`agent/guide/bulk.md` 4.7.1）
 - 制度の Wiki：LLM が保守する Wiki の考え方（`docs/wiki-design.md`）
 
+## 謝辞
+
+特定非営利活動法人OVAの支援を受けて開発されました。
+
 ## ライセンス
 
 [MIT](LICENSE)（コードと手順書）。`examples/*/policy_processed/` の原本は、各発行元の文書の写しで、MIT の対象外です。各ファイルの先頭に、出典と利用条件を書いています。
