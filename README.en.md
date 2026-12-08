@@ -154,7 +154,7 @@ Everything else is used by the agent, and you can leave it alone.
 
 ## Support
 
-Developed with the support of [OVA](https://ova-japan.org/), a specified nonprofit corporation in Japan, as part of its joint research project "[Can data capture the gap between people's voices and policy?](https://ova-japan.org/?p=10378)" (Japanese).
+This project was developed with the support of [OVA](https://ova-japan.org/), a specified nonprofit corporation in Japan.
 
 ## License
 

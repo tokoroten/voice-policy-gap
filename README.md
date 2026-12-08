@@ -152,7 +152,7 @@ flowchart TB
 
 ## 謝辞
 
-[特定非営利活動法人OVA](https://ova-japan.org/)の共同研究「[現場の声と制度の「ズレ」を、データで捉えられるか](https://ova-japan.org/?p=10378)」として、OVA の支援を受けて開発されました。
+本プロジェクトは[特定非営利活動法人OVA](https://ova-japan.org/)の支援を受けて開発されました。
 
 ## ライセンス
 
